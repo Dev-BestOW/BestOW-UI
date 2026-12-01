@@ -59,7 +59,7 @@
 
 ### 사람이 할 일
 - [x] **브랜치 흐름 첫 PR 확인(GitHub Flow, ruleset·병합 설정은 2026-11-20 적용 끝 — PR #40~#42 squash 머지, 11/24 확인)**: 다음 작업부터 브랜치 + PR(squash). 첫 PR 에서 필수 검사(9개 — CI 나누기 PR 이후)가 Required 로 잡히는지, 머지 뒤 봇의 시각 회귀 기준 이미지 커밋이 main 에 들어가는지 확인(release App 우회 — actor_id 5326267).
-- [ ] **bestow-ui.com 마무리**: 도메인 자동 갱신 유지(Cloudflare 에 bestow-ui.com 방문이 잡히는 것은 2026-11-23 API 로 확인). 12월 초 네이버 서치어드바이저의 옛 `https://dev-bestow.github.io` 등록 삭제(루트 저장소는 2026-11-20 에 bestow-ui.com 으로 바로 보내게 고침 — 등록을 지운 뒤 그 저장소의 `naver*.html` 도 삭제). (Search Console·네이버 소유확인·sitemap 제출은 2026-11-14 끝남)
+- [ ] **bestow-ui.com 마무리**: 도메인 자동 갱신 유지(Cloudflare 에 bestow-ui.com 방문이 잡히는 것은 2026-11-23 API 로 확인). 네이버 서치어드바이저의 옛 `https://dev-bestow.github.io` 등록과 조직 루트 저장소 `dev-bestow.github.io` 는 2026-12-01 삭제 끝(루트 주소는 404, 옛 `/BestOW-UI/…` 는 BestOW-UI 저장소 Pages 가 계속 301). (Search Console·네이버 소유확인·sitemap 제출은 2026-11-14 끝남)
 - [ ] velog 게시 · 요즘IT 기고 제안 · 발표 지원(CFP 공고 때) · 접근성 커뮤니티 글 — 초안: 알리기 준비물 Artifact https://claude.ai/artifact/LvPgoSsmGKHjLd34FP789u
 - [ ] 12월 초 GEO 첫 기록: `docs/GEO-CHECK.md` 의 질문 5개를 ChatGPT·Perplexity·Gemini 에 넣고 결과·Search Console·Cloudflare AI 유입을 알려 주기(Claude 가 표에 적음).
 - [ ] Figma: 요금제 올릴지(다크 모드·라이브러리 게시·페이지 제한), Community 공개 여부 — `docs/FIGMA.md`.
@@ -193,3 +193,4 @@
 | 2026-12-01 | 기준값: 스타 4 · 포크 0 · 이슈 열림 4/닫힘 0 · Discussions ?(GITHUB_TOKEN 없음) · npm 평일 중앙값(최근 28일, 배포일·다음날 제외) react 6/일(15일) · korean-utils 4/일(15일) · tokens 4/일(16일) · icons 4/일(17일). main CI 녹색, 버전 PR #35 열림(12/3 머지) |
 | 2026-12-01 | ⑦ GEO 첫 기록(`GEO-CHECK.md`, Search Console 칸만 남음): ChatGPT 0/4(Q5 안 물음)·Gemini 0/5·Perplexity 3/5 인용(Q3~Q5 — 첫 화면·GitHub·Context7 llms.txt·GeekNews, Q3 "일반 민간 서비스는 BestOW UI"). 문서 쪽 인용 0, 틀린 설명 1(AgreementGroup 항목 키 `id` — 우리 문서는 `value` 로 맞음). Gemini Q4 는 HANUI 1순위. Cloudflare(11/14~12/1, sampleInterval 10 — 받은 기록 47건): AI 유입 0, 바깥 유입 google 2(11/17 `/storybook/`·11/25 `/components/`)·github 1·bing 1. 공유 링크는 시스템 Chrome 으로 읽음(정적 가져오기는 빈 쪽), 다음 달부터 질문마다 새 대화 |
 | 2026-12-01 | Search Console(사용자 내보내기): 실적 지난 28일 노출 160·클릭 3(11/23 의 16·1 에서 늘어남, 11/26 하루 56) — 노출 쪽 bank-account 48(22.5위)·`/components/resident-number-input/` 43(5.1위)·resident-number 32. 검색어는 이름 `bestow` 5(처음)·"○○은행 계좌번호 형식" 묶음 11(부산·경남·새마을금고·전북, 10위 안팎 — 쪽에 은행별 형식이 없음)·주민번호 정보 검색. 색인(11/27) 30·안 됨 15(중복 5·대체 4·리디렉션 3·발견됨 2·크롤링됨 1). ⑦ 끝 |
+| 2026-12-01 | 사용자: 네이버 서치어드바이저의 옛 `https://dev-bestow.github.io` 등록 삭제, 조직 루트 저장소 `dev-bestow.github.io` 삭제(보관은 Pages 가 남아 확인 파일도 남으므로). 확인: 저장소 API 404·확인 파일 404, 옛 `/BestOW-UI/`·`?path=` 는 bestow-ui.com 으로 301 그대로(루트는 CDN 캐시 10분 뒤 404). landing E2E 주석 갱신 |

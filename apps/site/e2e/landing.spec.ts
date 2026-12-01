@@ -186,7 +186,7 @@ test('Google 소유 확인 파일', async ({ request }) => {
 });
 
 // 네이버 서치어드바이저 소유 확인 파일(https://bestow-ui.com) — 받은 그대로 루트에서 열려야 확인이 유지된다.
-// 옛 주소(dev-bestow.github.io)의 확인 파일은 조직 루트 저장소에 있다
+// 옛 주소(dev-bestow.github.io) 등록과 조직 루트 저장소는 2026-12-01 에 지웠다
 test('네이버 소유 확인 파일', async ({ request }) => {
   const response = await request.get('/naverdbb94071b934e2519ccd47042ba23ee1.html');
   expect(response.status()).toBe(200);
