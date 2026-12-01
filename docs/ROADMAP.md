@@ -10,7 +10,7 @@
 
 **지금 상태**
 - **2026-11-23 세션:** ③ 방문 통계(Cloudflare API — 10% 표본이라 신호 부족) → Search Console 실적·색인으로 ⑥ 고름. PR #40 Storybook `iframe.html` noindex·indexifembedded, PR #41 함수 문서 주민번호 뒷자리 표·은행 코드표 기준 달·쪽별 `modified`. 개인 스킬 korean-seo 0.5.1(색인 사유별 대응·iframe noindex)로 정리·설치.
-  ⑤ Figma 정리 2건도 끝(`FIGMA.md`). 문서 쪽 화면 날짜도 끝(브랜치 `feat/site-visible-dates` — 머지 확인). 한국 키트 쪽별 `modified` 도 끝(11/24, 브랜치 `feat/kit-page-modified` — 머지 확인). IndexNow 도 끝(11/24, 브랜치 `feat/indexnow` — 머지 뒤 첫 배포가 키 파일을 올림, 다음 배포부터 바뀐 쪽을 보냄). 문서 쪽별 OG 이미지도 끝(11/24, 브랜치 `feat/site-page-og-images` — 머지 확인). 11/25 사업자등록번호 쪽에 가운데 두 자리 표(PR #46 — 머지 뒤 배포에서 IndexNow 첫 전송 성공, 11/26 확인). **다음: 12/1~2 ⑦ GEO**. 12/3 버전 PR #35 머지, 12월 중순 Cloudflare·Search Console 한 달치 재확인.
+  ⑤ Figma 정리 2건도 끝(`FIGMA.md`). 문서 쪽 화면 날짜도 끝(브랜치 `feat/site-visible-dates` — 머지 확인). 한국 키트 쪽별 `modified` 도 끝(11/24, 브랜치 `feat/kit-page-modified` — 머지 확인). IndexNow 도 끝(11/24, 브랜치 `feat/indexnow` — 머지 뒤 첫 배포가 키 파일을 올림, 다음 배포부터 바뀐 쪽을 보냄). 문서 쪽별 OG 이미지도 끝(11/24, 브랜치 `feat/site-page-og-images` — 머지 확인). 11/25 사업자등록번호 쪽에 가운데 두 자리 표(PR #46 — 머지 뒤 배포에서 IndexNow 첫 전송 성공, 11/26 확인). ⑦ GEO 첫 기록 끝(12/1 — Perplexity 3/5 인용, ChatGPT·Gemini 0, Search Console 노출 160·클릭 3·색인 30). **다음: 12/3 배포 뒤 새 스프린트 고르기**(후보: bank-account 쪽 은행별 계좌번호 형식 — 검색어 11회 노출). 12/3 버전 PR #35 머지, 12월 중순 Cloudflare·Search Console 한 달치 재확인.
   Search Console(11/24 사용자): 4쪽(`/components/`·`/compare/`·`/korean-utils/resident-number/`·`/korean-utils/bank-account/`) 색인 생성 요청 끝, "표준 없는 중복 페이지" 수정사항 확인 접수 중(보통 2주 — 12월 중순 통계 때 결과 확인). 네이버 수집 요청도 끝(`/components/`·`/compare/` 11/17, `resident-number`·`bank-account` 11/24 — 표를 더한 뒤).
 - 2026-11-22 세션: GitHub Flow 도입(main ruleset·squash, 작업 브랜치는 Claude 가 만들고 커밋·PR 은 사용자), CI 7분 → 4.3분(PR #36·#37·#38), ④ `/changelog/`(PR #39). 블로그·velog 작업은 개인 스킬 `blog-velog`(비공개 저장소 Dev-BestOW/blog-velog-skill).
 - 2026-11-20 세션: 첫 정기 배포 확인, 스프린트 ①② 끝, 네이버·구글 검색 기준 점검 → 개인 스킬 `korean-seo`(GitHub Dev-BestOW/korean-seo-skill, 설치됨)로 정리. 사이트·블로그 작업은 이 스킬 기준. **다음: 11/21 방문 통계(③)**. 구글 기준 남은 3건은 11/20 끝(배포 뒤 Search Console 에서 파비콘·사이트 이름 반영 확인 — 며칠~몇 주).
@@ -67,7 +67,7 @@
 - [ ] 이 라이브러리로 만든 실제 서비스가 생기면 알려 주기 — README "사용 사례".
 
 ### Claude 가 확인할 것 (push·배포 뒤)
-- [ ] 12월 중순: Search Console "표준 없는 중복 페이지" 수정사항 확인 결과(11/24 접수)와 4쪽 색인 여부를 사용자에게 물어 기록.
+- [ ] 12월 중순: Search Console "표준 없는 중복 페이지" 수정사항 확인 결과(11/24 접수 — 12/1 내보내기에서 3 → 5쪽, 유효성 검사 "시작됨")와 4쪽 색인 여부를 사용자에게 물어 기록. 이때 사유별 주소 목록(중복 5·대체 4·발견됨 2·크롤링됨 1)과 sitemap 으로 거른 색인 수도 받는다.
 - [x] IndexNow 첫 전송 확인(11/26): #46 배포(run 45735809452)에서 "Notify IndexNow" success·경고 annotation 0 — 바뀐 쪽은 `/korean-utils/business-number/` 하나(sitemap lastmod 11/25). 네이버 서치어드바이저에는 IndexNow 기록 메뉴가 없다(요청 › 웹 페이지 수집·검색 제외·RSS·사이트맵 제출뿐, 웹 페이지 수집 내역은 직접 요청만) — 앞으로 전송 확인은 deploy job 결과·annotation 으로만.
 - [ ] 12월 중순 Cloudflare 방문 통계 한 달치 다시 읽기(API — 사용자 토큰 `~/.config/bestow/cloudflare.env`, Account Analytics Read·12/23 만료. GraphQL `rumPageloadEventsAdaptiveGroups`, siteTag `6f3d59147f9b4a9f83b7e3e68b4719d2`). 표본 간격(sampleInterval)부터 보고 숫자를 10배 추정인지 구분.
 
@@ -76,7 +76,7 @@
   - 1주차: [x] ① AI 도구 문서에 2.2.0 반영(`docs/ai/bestow-ui.md`·`llms.txt`·`context7.json` — MultiCombobox·초성 검색·빠른 금액)
     [x] ② 첫 화면 데모·korean-utils README 에 초성 검색(npm `초성` 11위) [x] ③ 방문 통계 읽기(신호 부족 — 11/23)
   - 2주차: [x] ④ 사이트 `/changelog/`(패키지 CHANGELOG 를 빌드 때 읽어 한국어 변경 기록 쪽) [x] ⑤ 28번 Figma 정리 2건(11/23)
-    [x] ⑥ 통계로 고르는 작업 하나(Search Console 실적 기준 — 주민번호·은행 코드 표, 11/23) [ ] ⑦ 12/1~2 GEO 첫 기록(`GEO-CHECK.md`, 사용자가 AI 답변 전달)
+    [x] ⑥ 통계로 고르는 작업 하나(Search Console 실적 기준 — 주민번호·은행 코드 표, 11/23) [x] ⑦ GEO 첫 기록(`GEO-CHECK.md`, 12/1)
   - 하지 않음: 새 컴포넌트(외부 요청 없음)·3.0 준비·의존성 2차(대기 중).
 - 28번 다음 컴포넌트(요청 시): Select·RadioGroup·Switch·AgreementGroup·Alert·Modal, 아이콘 컴포넌트(Button 아이콘 자리).
 - **외부 요청이 생기면:** Tag 입력(MultiCombobox 와 칩 공유), Combobox 비동기 검색.
@@ -190,3 +190,6 @@
 | 2026-11-25 | IndexNow 첫 전송을 겸한 문서 보강(브랜치 `docs/site-page-refresh`): `/korean-utils/business-number/` 에 "번호 구성과 가운데 두 자리 표"(개인 과세 01~79·면세 90~99·80·89·영리법인 본점 81·86·87·88·지점 85·비영리 82·국가 83·외국법인 84 — korean-utils 에 없는 참고 자료라 Tables.tsx 에 값으로, 국세청 원문(사업자등록 사무처리규정)은 law.go.kr 에서 못 읽어 안내 자료 여러 곳이 같은 값인 것으로 확인), 알아 둘 점 한 줄, 그 쪽만 `modified` 11/25, E2E 1. 제목·설명은 그대로. Search Console 신호가 있는 두 쪽은 11/23 에 고쳐 결과를 기다리는 중이라 건드리지 않음 |
 | 2026-11-26 | 검색 콘솔 점검(korean-seo `check-site.py`, Yeti UA): bestow-ui.com 30쪽·jiwon-seok.com 57쪽 robots·301·404·파비콘·메타 오류 0 — `/storybook/` 본문 0자·h1 없음(JS 로 그림, 검색용은 `/components/`·`/korean-utils/`)과 og.png 2쪽 공유는 그대로. `/korean-utils/business-number/` 네이버 수집 요청·Search Console 색인 생성 요청(사용자, 11/26). 블로그 쪽 결과는 astro-blog 에 |
 | 2026-11-26 | Search Console "발견됨 - 현재 색인이 생성되지 않음"(사용자 내보내기, 차트는 11/16 까지): 9쪽 모두 크롤링 전(최종 크롤링 1970-01-01) — `/korean-utils/` 목록·business-number·extra-address·korean-date·phone-number 와 playground 4쪽(`/playground/`·interactive·navigation·signup). playground 는 이미 `noindex, follow`(데모라 사이트맵 밖) → 크롤링되면 noindex 제외로 옮겨 가는 게 정상, 할 일 없음. 함수 문서 4쪽 색인 생성 요청 + 아직 안 한 쪽 네이버 수집 요청 21쪽(사용자, 11/26 끝). 11/17 이후 만든 쪽은 보고서 기간 밖 |
+| 2026-12-01 | 기준값: 스타 4 · 포크 0 · 이슈 열림 4/닫힘 0 · Discussions ?(GITHUB_TOKEN 없음) · npm 평일 중앙값(최근 28일, 배포일·다음날 제외) react 6/일(15일) · korean-utils 4/일(15일) · tokens 4/일(16일) · icons 4/일(17일). main CI 녹색, 버전 PR #35 열림(12/3 머지) |
+| 2026-12-01 | ⑦ GEO 첫 기록(`GEO-CHECK.md`, Search Console 칸만 남음): ChatGPT 0/4(Q5 안 물음)·Gemini 0/5·Perplexity 3/5 인용(Q3~Q5 — 첫 화면·GitHub·Context7 llms.txt·GeekNews, Q3 "일반 민간 서비스는 BestOW UI"). 문서 쪽 인용 0, 틀린 설명 1(AgreementGroup 항목 키 `id` — 우리 문서는 `value` 로 맞음). Gemini Q4 는 HANUI 1순위. Cloudflare(11/14~12/1, sampleInterval 10 — 받은 기록 47건): AI 유입 0, 바깥 유입 google 2(11/17 `/storybook/`·11/25 `/components/`)·github 1·bing 1. 공유 링크는 시스템 Chrome 으로 읽음(정적 가져오기는 빈 쪽), 다음 달부터 질문마다 새 대화 |
+| 2026-12-01 | Search Console(사용자 내보내기): 실적 지난 28일 노출 160·클릭 3(11/23 의 16·1 에서 늘어남, 11/26 하루 56) — 노출 쪽 bank-account 48(22.5위)·`/components/resident-number-input/` 43(5.1위)·resident-number 32. 검색어는 이름 `bestow` 5(처음)·"○○은행 계좌번호 형식" 묶음 11(부산·경남·새마을금고·전북, 10위 안팎 — 쪽에 은행별 형식이 없음)·주민번호 정보 검색. 색인(11/27) 30·안 됨 15(중복 5·대체 4·리디렉션 3·발견됨 2·크롤링됨 1). ⑦ 끝 |

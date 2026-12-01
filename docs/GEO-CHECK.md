@@ -8,6 +8,8 @@
 ### 1. AI 답변 — 같은 질문 5개
 
 각 서비스에서 **로그인하지 않은 새 창**(또는 기록·개인화를 끈 상태)으로 아래 질문을 그대로 넣는다. 답이 날마다 달라지므로 한 번씩만 묻고 그대로 적는다.
+**질문마다 새 대화**로 묻는다 — 한 대화에 이어 묻거나 여러 질문을 한 번에 넣으면 앞 답이 뒤 답에 섞인다(2026-12-01 첫 기록에서 그랬다).
+결과는 공유 링크로 받는다(Claude 가 시스템 Chrome 으로 열어 읽음). Perplexity 는 공유 버튼에서 "링크가 있는 사람" 으로 바꿔야 보이고, 출처는 "링크" 탭에 있다.
 
 | # | 질문 |
 |---|---|
@@ -41,4 +43,4 @@ AI 앱은 referrer 를 보내지 않을 때가 많아 실제보다 적게 잡힌
 
 | 날짜 | Q1 | Q2 | Q3 | Q4 | Q5 | Search Console(노출·클릭·색인) | AI 유입(Cloudflare) | 메모 |
 |---|---|---|---|---|---|---|---|---|
-| | | | | | | | | 첫 기록은 문서 쪽 배포 2~4주 뒤(2026-12 초) |
+| 2026-12-01 | - / - / - | - / - / - | - / 인 / - | - / 인 / - | ? / 인 / - | 지난 28일(데이터 11/29 까지): 노출 160·클릭 3(`/storybook/` 2·`/components/` 1) · 상위 검색어 `bestow` 5·`부산은행 계좌번호 형식` 5·`생년월일 성별` 4 · 노출 많은 쪽 bank-account 48·`/components/resident-number-input/` 43·resident-number 32 · 색인(11/27, 알려진 모든 페이지) 30·안 됨 15 — 표준 없는 중복 5(유효성 검사 시작됨)·대체 페이지(표준 태그 있음) 4·리디렉션 3·발견됨 2·크롤링됨 1. sitemap 은 30쪽 | 0 (11/14~12/1 표본 47건, 바깥 유입 google 2·github 1·bing 1) | 첫 기록. Perplexity 인용: 첫 화면·GitHub·Context7 `llms.txt`·GeekNews(news.hada.io 36655) — 문서 쪽(`/components/`·`/korean-utils/`·`/compare/`)은 아직 없음. Q3 "일반 민간 서비스는 BestOW UI, 공공은 HANUI". 틀린 설명: AgreementGroup 항목 키를 `id` 로 씀(실제 `value` — 우리 문서는 맞음, 답 안의 직접 구현 코드와 섞인 것으로 봄). 잡음: 출처에 bestow.com(Bestow Inc). ChatGPT 는 직접 구현·react-imask·React Aria, Gemini 는 KRDS·SEED·TDS·HANUI(Q4 1순위, hanui.io 인용) — 한국 자료는 Gemini·Perplexity 만 인용. 조건: 세 서비스 모두 한 대화에 이어 물었고 Perplexity 는 Q3~Q5 를 한 번에, ChatGPT 는 Q5 안 물음 |
