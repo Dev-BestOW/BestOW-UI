@@ -6,11 +6,11 @@
 >
 > **갱신 규칙:** 작업을 끝내면 "남은 일" 을 고치고 맨 아래 "진행 기록" 에 한 줄 추가한다. 끝난 항목의 상세 메모는 ROADMAP-HISTORY 로 옮기고 여기에는 남기지 않는다.
 
-## 🔁 다음 세션 시작하기 (인수인계 — 2026-11-23 기준)
+## 🔁 다음 세션 시작하기 (인수인계 — 2026-12-03 기준)
 
 **지금 상태**
 - **2026-11-23 세션:** ③ 방문 통계(Cloudflare API — 10% 표본이라 신호 부족) → Search Console 실적·색인으로 ⑥ 고름. PR #40 Storybook `iframe.html` noindex·indexifembedded, PR #41 함수 문서 주민번호 뒷자리 표·은행 코드표 기준 달·쪽별 `modified`. 개인 스킬 korean-seo 0.5.1(색인 사유별 대응·iframe noindex)로 정리·설치.
-  ⑤ Figma 정리 2건도 끝(`FIGMA.md`). 문서 쪽 화면 날짜도 끝(브랜치 `feat/site-visible-dates` — 머지 확인). 한국 키트 쪽별 `modified` 도 끝(11/24, 브랜치 `feat/kit-page-modified` — 머지 확인). IndexNow 도 끝(11/24, 브랜치 `feat/indexnow` — 머지 뒤 첫 배포가 키 파일을 올림, 다음 배포부터 바뀐 쪽을 보냄). 문서 쪽별 OG 이미지도 끝(11/24, 브랜치 `feat/site-page-og-images` — 머지 확인). 11/25 사업자등록번호 쪽에 가운데 두 자리 표(PR #46 — 머지 뒤 배포에서 IndexNow 첫 전송 성공, 11/26 확인). ⑦ GEO 첫 기록 끝(12/1 — Perplexity 3/5 인용, ChatGPT·Gemini 0, Search Console 노출 160·클릭 3·색인 30). 12/3 배포(korean-utils 0.5.1)·ws 보안 대응(#51) 끝, bank-account 쪽에 "은행마다 계좌번호 형식이 다른 이유" 절(브랜치 `docs/bank-account-formats` — 머지 확인, 은행별 형식 표는 공식 자료가 없어 싣지 않음). **다음: 새 스프린트 고르기**, 12월 중순 Cloudflare·Search Console 한 달치 재확인(이때 bank-account 의 "○○은행 계좌번호 형식" 검색어 노출·순위도 본다).
+  ⑤ Figma 정리 2건도 끝(`FIGMA.md`). 문서 쪽 화면 날짜도 끝(브랜치 `feat/site-visible-dates` — 머지 확인). 한국 키트 쪽별 `modified` 도 끝(11/24, 브랜치 `feat/kit-page-modified` — 머지 확인). IndexNow 도 끝(11/24, 브랜치 `feat/indexnow` — 머지 뒤 첫 배포가 키 파일을 올림, 다음 배포부터 바뀐 쪽을 보냄). 문서 쪽별 OG 이미지도 끝(11/24, 브랜치 `feat/site-page-og-images` — 머지 확인). 11/25 사업자등록번호 쪽에 가운데 두 자리 표(PR #46 — 머지 뒤 배포에서 IndexNow 첫 전송 성공, 11/26 확인). ⑦ GEO 첫 기록 끝(12/1 — Perplexity 3/5 인용, ChatGPT·Gemini 0, Search Console 노출 160·클릭 3·색인 30). 12/3 배포(korean-utils 0.5.1)·ws 보안 대응(#51) 끝, bank-account 쪽에 "은행마다 계좌번호 형식이 다른 이유" 절(브랜치 `docs/bank-account-formats` — 머지 확인, 은행별 형식 표는 공식 자료가 없어 싣지 않음). **다음: 스프린트 12/3~12/17 ① 첫 사용 점검**(아래 "Claude 가 할 일"), 12/15 무렵 ② 통계 읽기(bank-account 의 "○○은행 계좌번호 형식" 검색어 노출·순위도 본다).
   Search Console(11/24 사용자): 4쪽(`/components/`·`/compare/`·`/korean-utils/resident-number/`·`/korean-utils/bank-account/`) 색인 생성 요청 끝, "표준 없는 중복 페이지" 수정사항 확인 접수 중(보통 2주 — 12월 중순 통계 때 결과 확인). 네이버 수집 요청도 끝(`/components/`·`/compare/` 11/17, `resident-number`·`bank-account` 11/24 — 표를 더한 뒤).
 - 2026-11-22 세션: GitHub Flow 도입(main ruleset·squash, 작업 브랜치는 Claude 가 만들고 커밋·PR 은 사용자), CI 7분 → 4.3분(PR #36·#37·#38), ④ `/changelog/`(PR #39). 블로그·velog 작업은 개인 스킬 `blog-velog`(비공개 저장소 Dev-BestOW/blog-velog-skill).
 - 2026-11-20 세션: 첫 정기 배포 확인, 스프린트 ①② 끝, 네이버·구글 검색 기준 점검 → 개인 스킬 `korean-seo`(GitHub Dev-BestOW/korean-seo-skill, 설치됨)로 정리. 사이트·블로그 작업은 이 스킬 기준. **다음: 11/21 방문 통계(③)**. 구글 기준 남은 3건은 11/20 끝(배포 뒤 Search Console 에서 파비콘·사이트 이름 반영 확인 — 며칠~몇 주).
@@ -72,12 +72,17 @@
 - [ ] 12월 중순 Cloudflare 방문 통계 한 달치 다시 읽기(API — 사용자 토큰 `~/.config/bestow/cloudflare.env`, Account Analytics Read·12/23 만료. GraphQL `rumPageloadEventsAdaptiveGroups`, siteTag `6f3d59147f9b4a9f83b7e3e68b4719d2`). 표본 간격(sampleInterval)부터 보고 숫자를 10배 추정인지 구분.
 
 ### Claude 가 할 일
-- **스프린트 11/19 ~ 12/3 (다음 배포일까지, 2026-11-19 사용자 결정)** — 2.2.0 새 기능을 발견 경로에 싣는다. 작업마다 커밋 확인 후 다음.
-  - 1주차: [x] ① AI 도구 문서에 2.2.0 반영(`docs/ai/bestow-ui.md`·`llms.txt`·`context7.json` — MultiCombobox·초성 검색·빠른 금액)
-    [x] ② 첫 화면 데모·korean-utils README 에 초성 검색(npm `초성` 11위) [x] ③ 방문 통계 읽기(신호 부족 — 11/23)
-  - 2주차: [x] ④ 사이트 `/changelog/`(패키지 CHANGELOG 를 빌드 때 읽어 한국어 변경 기록 쪽) [x] ⑤ 28번 Figma 정리 2건(11/23)
-    [x] ⑥ 통계로 고르는 작업 하나(Search Console 실적 기준 — 주민번호·은행 코드 표, 11/23) [x] ⑦ GEO 첫 기록(`GEO-CHECK.md`, 12/1)
+- **스프린트 12/3 ~ 12/17 (다음 배포일까지, 2026-12-03 사용자 결정)** — 근거: npm 평일 react 14(11/15) → 5/일(12/3)로 줄고, 검색 노출은 늘었지만(28일 16 → 160)
+  11/23·12/3 에 고친 쪽은 결과를 기다리는 중 → 이번엔 **"찾은 뒤 첫 사용"** 경로. 작업마다 커밋 확인 후 다음.
+  - 1주차: [ ] ① 첫 사용 점검 — 빈 Next.js(App Router)·Vite 프로젝트에 **npm 배포본**(react 2.2.0)을 README·사이트 "시작 방법"만 보고 설치해
+    첫 화면까지(설치·CSS 넣기·ThemeProvider·서버 컴포넌트·한국 키트 입력 하나). 막히는 곳·오류 문구를 기록하고 고친다(문서 먼저, 코드는 changeset).
+    `examples/` 4개(vite·shadcn·next-starter·StackBlitz 링크)가 배포본으로 실행되는지도. 결과는 진행 기록에 "걸린 시간·막힌 곳" 으로.
+    [ ] ② 12/15 무렵 통계 읽기 — Search Console(중복 페이지 검증 결과·4쪽 색인·사유별 주소·bank-account 새 절 뒤 "○○은행 계좌번호 형식" 노출·순위)
+    + Cloudflare 한 달치(API 토큰 **12/23 만료 전**, 아래 "Claude 가 확인할 것"). `GEO-CHECK.md` Search Console 칸에도.
+  - 2주차: [ ] ③ 통계로 고르는 작업 하나(②의 결과로) — 예: `/components/resident-number-input/` 평균 5.1위인데 클릭 거의 0 → 검색어와 설명·본문이 맞는지
+    (제목은 바꾸지 않는다 — korean-seo). [ ] ④ (여유가 되면) good first issue #31~#34 정리 — 3주째 외부 참여 0, 설명을 구체적으로 하거나 일부 직접.
   - 하지 않음: 새 컴포넌트(외부 요청 없음)·3.0 준비·의존성 2차(대기 중).
+  - 사람(효과 큰 것): velog 게시(글에 `/korean-utils/…` 문서 쪽 링크 — 색인 전 쪽의 바깥 링크, AI 인용 경로), bank-account 쪽 네이버 수집·Search Console 색인 요청, Cloudflare API 토큰 갱신(12/23 전).
 - 28번 다음 컴포넌트(요청 시): Select·RadioGroup·Switch·AgreementGroup·Alert·Modal, 아이콘 컴포넌트(Button 아이콘 자리).
 - **외부 요청이 생기면:** Tag 입력(MultiCombobox 와 칩 공유), Combobox 비동기 검색.
 - **막혀 있거나 시점을 기다림:** 의존성 2차(TypeScript 7 — typescript-eslint 지원 대기, ESLint 10 — jsx-a11y 지원 대기, jsdom 30 — Node ≥22.22.2, CI Ubuntu 26 — Playwright `-resolute` 이미지와 모든 workflow 함께).
@@ -196,3 +201,4 @@
 | 2026-12-01 | 사용자: 네이버 서치어드바이저의 옛 `https://dev-bestow.github.io` 등록 삭제, 조직 루트 저장소 `dev-bestow.github.io` 삭제(보관은 Pages 가 남아 확인 파일도 남으므로). 확인: 저장소 API 404·확인 파일 404, 옛 `/BestOW-UI/`·`?path=` 는 bestow-ui.com 으로 301 그대로(루트는 CDN 캐시 10분 뒤 404). landing E2E 주석 갱신 |
 | 2026-12-03 | 12/3 정기 배포: 버전 PR #35·cross-spawn #50 머지(사용자). Dependabot 보안 경고 ws 8.22.0(GHSA-37g9-w4hg-h9qr, high — pong 응답 메모리 DoS, 12/1 공개)는 자동 업데이트가 실패(로그 못 읽음, `pnpm update` 도 @vitest/browser 쪽은 그대로) → `pnpm-workspace.yaml` overrides `ws@8: ^8.23.0`(lockfile 모두 8.23.1, 브랜치 `fix/ws-security`). 개발 도구만이라 changeset 없음. 검증 전부 통과(test 850·stories 678·E2E 89+64) |
 | 2026-12-03 | 배포 확인: korean-utils 0.5.1(설명·README patch 만 — react·tokens·icons 는 그대로) npm·태그·GitHub Release·사이트 `/changelog/` 반영. bank-account 쪽 보강(브랜치 `docs/bank-account-formats`): Search Console 의 "○○은행 계좌번호 형식" 검색어(부산·경남·새마을금고·전북)에 답하려 했으나 은행 공식 형식 안내가 없고 자료(2006·2019 정리글 — 서로 같은 표, 2017 이데일리, 나무위키는 자동 접근 403)가 오래되고 어긋나서(전북 자료 없음, 경남 2016 나무위키뿐) 사용자 결정으로 표 대신 "은행마다 계좌번호 형식이 다른 이유" 절 — 지점·상품 코드, 같은 은행도 시기별로 다름(신한 11→12·국민 12→14, 자료 셋이 일치), 평생계좌번호, 확인 방법(통장·앱, 예금주 조회·1원 인증), 숫자만 받는 이유. 그 쪽만 `modified` 12/3, 제목·설명 그대로, E2E 1. 참고: 블로그 글 하나가 경남은행 평생계좌번호를 8~11자리로 적음 — 사실이면 `isValidAccountNumber`(10~16)가 거절한다, 공식 확인 전이라 코드는 그대로 |
+| 2026-12-03 | 기준값: 스타 4 · 포크 0 · 이슈 열림 4/닫힘 0 · Discussions ?(GITHUB_TOKEN 없음) · npm 평일 중앙값(최근 28일, 배포일·다음날 제외) react 5/일(16일) · korean-utils 5/일(16일) · tokens 3/일(17일) · icons 3/일(17일). 스프린트 12/3~12/17 정함(① 첫 사용 점검 ② 통계 ③ 통계로 고르는 작업 ④ good first issue) — 11/19~12/3 스프린트 ①~⑦ 은 ROADMAP-HISTORY 로. 평생계좌번호 자릿수 재확인: 신한 10~14·우리 10~11·IBK 8자리 지정 + 은행 2자리(기사·공지) → `isValidAccountNumber`(10~16) 그대로 |

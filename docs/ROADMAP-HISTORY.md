@@ -429,6 +429,13 @@ Radix 패키지를 추가할 때는 개별 패키지(`@radix-ui/react-*`)를 `pa
 - **재발 방지 S16~S19:** 폼 공통 계약 테스트(`form-contract.test.tsx`), 실제 브라우저 IME E2E, 커버리지 보고(`pnpm test:coverage`), 누락 테스트 보강(카카오 스크립트 재시도 버그 발견).
 - **런칭 전 완료 조건(모두 충족, 2026-11-05):** 1~7단계·main CI 녹색, 2.0 배포(11-04), 사람 확인(ResidentNumberInput VoiceOver·iOS Safari 가상 키보드 — NVDA·Android 는 런칭 뒤로), README 비교표 갱신. → 2026-11-05 GeekNews 런칭.
 
+## 스프린트 11/19 ~ 12/3 (react·tokens 2.2.0 배포 뒤 — 2.2.0 새 기능을 발견 경로에)
+
+- 1주차: ① AI 도구 문서에 2.2.0 반영(`docs/ai/bestow-ui.md`·`llms.txt`·`context7.json` — MultiCombobox·초성 검색·빠른 금액), ② 첫 화면 데모·korean-utils README 에 초성 검색(npm `초성` 11위), ③ 방문 통계 읽기(Cloudflare 10% 표본 — 신호 부족, 11/23).
+- 2주차: ④ 사이트 `/changelog/`(PR #39), ⑤ 28번 Figma 정리 2건(11/23), ⑥ Search Console 실적으로 고른 작업 — 주민번호 뒷자리 표·은행 코드표 기준 달·쪽별 `modified`(PR #41, 11/23), ⑦ GEO 첫 기록(`GEO-CHECK.md`, 12/1).
+- 덤: Storybook `iframe.html` noindex(PR #40), 문서 쪽 화면 날짜·쪽별 OG 이미지·IndexNow(11/24), 사업자등록번호 가운데 두 자리 표(PR #46), ws 보안 대응(#51), bank-account "형식이 다른 이유" 절(#52 — 은행별 형식 표는 공식 자료가 없어 싣지 않음).
+- 12/3 배포는 korean-utils 0.5.1(설명·README patch)뿐 — 이 기간 작업은 사이트·문서 중심이라 패키지 버전 변화가 적었다.
+
 ## 로드맵 계획 절 보관 (2026-11-14 정리 전 ROADMAP 의 인수인계·다음 플랜·현재 상태 그대로)
 
 > 2026-10-21 ~ 11-14 의 계획·인수인계 메모. 제목 단계만 하나씩 내렸다. 사용자 유치 플랜 23~30번의 상세 기록도 여기에 있다.
