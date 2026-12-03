@@ -6,7 +6,7 @@ import { componentHref, koreanUtilsHref, links, storybookHref } from '../../link
 import { pageMetadata } from '../../seo';
 import { breadcrumbItems, docArticle, JsonLd } from '../../structured-data';
 import { findGuide, guideDatesFor, guides } from '../guides';
-import { BankCodeTable, BusinessCodeTable, ResidentCodeTable } from '../Tables';
+import { AccountFormatSection, BankCodeTable, BusinessCodeTable, ResidentCodeTable } from '../Tables';
 import { Try } from '../Try';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -91,6 +91,7 @@ export default async function Page({ params }: Props) {
       </section>
 
       {guide.slug === 'resident-number' && <ResidentCodeTable />}
+      {guide.slug === 'bank-account' && <AccountFormatSection />}
       {guide.slug === 'bank-account' && <BankCodeTable />}
       {guide.slug === 'business-number' && <BusinessCodeTable />}
 
