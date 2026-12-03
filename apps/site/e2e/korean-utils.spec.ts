@@ -90,6 +90,15 @@ test('은행 코드 표: KOREAN_BANKS 전부', async ({ page }) => {
   await expect(table.getByRole('row', { name: '090 카카오뱅크' })).toBeVisible();
 });
 
+test('계좌번호 형식 절: 표 없이 이유와 확인 방법', async ({ page }) => {
+  await page.goto(`${LIST}bank-account/`);
+  const section = page.getByRole('region', { name: '은행마다 계좌번호 형식이 다른 이유' });
+  await expect(section).toBeVisible();
+  // 은행별 형식은 공식 자료가 없어 표로 싣지 않는다(Tables.tsx 주석) — 쪽의 표는 은행 코드표 하나
+  await expect(section.getByRole('table')).toHaveCount(0);
+  await expect(section.getByText('국내 계좌 범위(10~16자리)')).toBeVisible();
+});
+
 test('사업자등록번호 가운데 두 자리 표', async ({ page }) => {
   await page.goto(`${LIST}business-number/`);
   const table = page.getByRole('table', { name: '사업자등록번호 가운데 두 자리' });

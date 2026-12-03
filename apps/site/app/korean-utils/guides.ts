@@ -226,7 +226,7 @@ isValidCorporateNumber('130111-0006247'); // false`,
   },
   {
     slug: 'bank-account',
-    modified: '2026-11-23',
+    modified: '2026-12-03',
     title: '은행 코드 목록과 계좌번호 확인',
     summary: '국내 은행 26곳의 금융결제원 표준 코드(카카오뱅크 090, 토스뱅크 092 등)와 계좌번호 자릿수 확인.',
     problem: [
