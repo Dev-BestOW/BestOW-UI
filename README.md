@@ -76,12 +76,14 @@ import type { ReactNode } from 'react';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider theme="light">
+    <ThemeProvider theme="light" style={{ minHeight: '100vh' }}>
       <ToastProvider>{children}</ToastProvider>
     </ThemeProvider>
   );
 }
 ```
+
+`minHeight` 를 주면 테마 배경이 화면 끝까지 채워져요(다크 모드에서 아래쪽이 비지 않아요).
 
 **2. 레이아웃에서 스타일을 한 번 불러오고 감싸요.**
 
@@ -93,7 +95,7 @@ import { Providers } from './providers';
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
-      <body>
+      <body style={{ margin: 0 }}>
         <Providers>{children}</Providers>
       </body>
     </html>
@@ -103,6 +105,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 `styles.css` 의 스타일은 CSS 레이어 `bestow` 안에 있어서, 레이어 밖에 쓴 CSS(`className` 등)가 선택자 우선순위와 관계없이 이겨요.
 리셋 CSS·Tailwind 와 함께 쓸 때는 Storybook **Guides › Tailwind 와 함께 쓰기** 를 보세요(리셋은 `@layer base` 에).
+
+**`create-next-app`·Vite 기본 템플릿으로 만든 프로젝트라면** 두 가지를 먼저 해요.
+
+- **Tailwind(create-next-app 기본)를 쓰면** `app/globals.css` 맨 위에 한 줄을 넣어요. 없으면 `globals.css` 를 `styles.css` 보다 먼저 불러올 때
+  `className="px-8"` 같은 Tailwind 클래스가 컴포넌트에 적용되지 않아요.
+
+  ```css
+  @layer theme, base, bestow, components, utilities;
+  @import 'tailwindcss';
+  ```
+
+- **템플릿이 넣어 둔 전역 스타일을 지워요.** `globals.css` 의 `body` 배경·글자색과 `@media (prefers-color-scheme: dark)` 규칙(OS 가 다크면 페이지만 검게 돼요),
+  Vite `src/index.css` 의 `h1`·`#root`(가운데 정렬) 규칙은 레이어 밖에 있어서 컴포넌트를 덮거나 테마와 어긋나요. 남길 리셋은 `@layer base { … }` 로 감싸요.
 이미 shadcn/ui 를 쓰고 있다면 한국 입력만 얹을 수 있어요 — **Guides › shadcn·Tailwind 프로젝트에 한국 키트만 쓰기**, [StackBlitz 예제](https://stackblitz.com/github/Dev-BestOW/BestOW-UI/tree/main/examples/shadcn-starter?file=src%2Fbestow-theme.ts).
 
 **3. 컴포넌트를 써요.** 상태가 없는 표시용 컴포넌트(`Card`, `Typography`, `Stack`, `Grid` 등)는 서버 컴포넌트에서 그대로 렌더링돼요.

@@ -69,6 +69,12 @@ Next.js App Router 에서는 Provider 를 `'use client'` 파일로 분리해 `ap
 
 `styles.css` 의 스타일은 CSS 레이어 `bestow` 안에 있어요. 레이어 밖에 쓴 CSS(`className` 등)가 선택자 우선순위와 관계없이 이기고,
 리셋 CSS 는 `@layer base { … }` 에 넣어요. Tailwind 와 함께 쓰는 법은 Storybook **Guides › Tailwind 와 함께 쓰기**.
+
+`create-next-app`·Vite 기본 템플릿으로 만든 프로젝트라면:
+
+- Tailwind 를 쓰면 전역 CSS 맨 위에 `@layer theme, base, bestow, components, utilities;` 를 넣어요. 없으면 전역 CSS 를 `styles.css` 보다 먼저 불러올 때 Tailwind 클래스가 컴포넌트에 적용되지 않아요.
+- 템플릿의 전역 스타일(`body` 배경·`prefers-color-scheme` 다크 규칙, Vite `index.css` 의 `h1`·`#root` 가운데 정렬)은 지워요. 레이어 밖이라 컴포넌트를 덮거나 테마와 어긋나요.
+- 테마 배경이 화면 끝까지 채워지게 `<ThemeProvider style={{ minHeight: '100vh' }}>`, `<body style={{ margin: 0 }}>` 로 둬요.
 shadcn/ui 프로젝트에 한국 입력만 얹는 법은 **Guides › shadcn·Tailwind 프로젝트에 한국 키트만 쓰기**([StackBlitz 예제](https://stackblitz.com/github/Dev-BestOW/BestOW-UI/tree/main/examples/shadcn-starter?file=src%2Fbestow-theme.ts)).
 
 0.x 에서 올리시나요? [마이그레이션 가이드](https://github.com/Dev-BestOW/BestOW-UI/blob/main/docs/MIGRATION-1.0.md)를 보세요.
