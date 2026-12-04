@@ -10,13 +10,13 @@
 
 **지금 상태**
 - **2026-11-23 세션:** ③ 방문 통계(Cloudflare API — 10% 표본이라 신호 부족) → Search Console 실적·색인으로 ⑥ 고름. PR #40 Storybook `iframe.html` noindex·indexifembedded, PR #41 함수 문서 주민번호 뒷자리 표·은행 코드표 기준 달·쪽별 `modified`. 개인 스킬 korean-seo 0.5.1(색인 사유별 대응·iframe noindex)로 정리·설치.
-  ⑤ Figma 정리 2건도 끝(`FIGMA.md`). 문서 쪽 화면 날짜도 끝(브랜치 `feat/site-visible-dates` — 머지 확인). 한국 키트 쪽별 `modified` 도 끝(11/24, 브랜치 `feat/kit-page-modified` — 머지 확인). IndexNow 도 끝(11/24, 브랜치 `feat/indexnow` — 머지 뒤 첫 배포가 키 파일을 올림, 다음 배포부터 바뀐 쪽을 보냄). 문서 쪽별 OG 이미지도 끝(11/24, 브랜치 `feat/site-page-og-images` — 머지 확인). 11/25 사업자등록번호 쪽에 가운데 두 자리 표(PR #46 — 머지 뒤 배포에서 IndexNow 첫 전송 성공, 11/26 확인). ⑦ GEO 첫 기록 끝(12/1 — Perplexity 3/5 인용, ChatGPT·Gemini 0, Search Console 노출 160·클릭 3·색인 30). 12/3 배포(korean-utils 0.5.1)·ws 보안 대응(#51) 끝, bank-account 쪽에 "은행마다 계좌번호 형식이 다른 이유" 절(브랜치 `docs/bank-account-formats` — 머지 확인, 은행별 형식 표는 공식 자료가 없어 싣지 않음). 12/4 ① 첫 사용 점검 끝(브랜치 `docs/first-use-setup` — README·Storybook 시작하기에 기본 템플릿 안내). **다음: 12/15 무렵 ② 통계 읽기**(bank-account 의 "○○은행 계좌번호 형식" 검색어 노출·순위도 본다).
+  ⑤ Figma 정리 2건도 끝(`FIGMA.md`). 문서 쪽 화면 날짜도 끝(브랜치 `feat/site-visible-dates` — 머지 확인). 한국 키트 쪽별 `modified` 도 끝(11/24, 브랜치 `feat/kit-page-modified` — 머지 확인). IndexNow 도 끝(11/24, 브랜치 `feat/indexnow` — 머지 뒤 첫 배포가 키 파일을 올림, 다음 배포부터 바뀐 쪽을 보냄). 문서 쪽별 OG 이미지도 끝(11/24, 브랜치 `feat/site-page-og-images` — 머지 확인). 11/25 사업자등록번호 쪽에 가운데 두 자리 표(PR #46 — 머지 뒤 배포에서 IndexNow 첫 전송 성공, 11/26 확인). ⑦ GEO 첫 기록 끝(12/1 — Perplexity 3/5 인용, ChatGPT·Gemini 0, Search Console 노출 160·클릭 3·색인 30). 12/3 배포(korean-utils 0.5.1)·ws 보안 대응(#51) 끝, bank-account 쪽에 "은행마다 계좌번호 형식이 다른 이유" 절(브랜치 `docs/bank-account-formats` — 머지 확인, 은행별 형식 표는 공식 자료가 없어 싣지 않음). 12/4 ① 첫 사용 점검 끝(PR #53 — README·Storybook 시작하기에 기본 템플릿 안내, #55 예제 favicon). 12/4 벤치마크 비교로 다음 두 스프린트(AlertDialog·TimePicker → 바텀시트·List) 정함. **다음: 12/15 무렵 ② 통계 읽기**(bank-account 의 "○○은행 계좌번호 형식" 검색어 노출·순위도 본다).
   Search Console(11/24 사용자): 4쪽(`/components/`·`/compare/`·`/korean-utils/resident-number/`·`/korean-utils/bank-account/`) 색인 생성 요청 끝, "표준 없는 중복 페이지" 수정사항 확인 접수 중(보통 2주 — 12월 중순 통계 때 결과 확인). 네이버 수집 요청도 끝(`/components/`·`/compare/` 11/17, `resident-number`·`bank-account` 11/24 — 표를 더한 뒤).
 - 2026-11-22 세션: GitHub Flow 도입(main ruleset·squash, 작업 브랜치는 Claude 가 만들고 커밋·PR 은 사용자), CI 7분 → 4.3분(PR #36·#37·#38), ④ `/changelog/`(PR #39). 블로그·velog 작업은 개인 스킬 `blog-velog`(비공개 저장소 Dev-BestOW/blog-velog-skill).
 - 2026-11-20 세션: 첫 정기 배포 확인, 스프린트 ①② 끝, 네이버·구글 검색 기준 점검 → 개인 스킬 `korean-seo`(GitHub Dev-BestOW/korean-seo-skill, 설치됨)로 정리. 사이트·블로그 작업은 이 스킬 기준. **다음: 11/21 방문 통계(③)**. 구글 기준 남은 3건은 11/20 끝(배포 뒤 Search Console 에서 파비콘·사이트 이름 반영 확인 — 며칠~몇 주).
 - npm: react 2.2.0 · tokens 2.2.0(react 와 linked) · korean-utils 0.5.0 · icons 0.2.1 (2026-11-19 첫 정기 배포). 다음 배포 12/3.
 - **배포 주기: 격주 목요일**(11/19 → 12/3 → 12/17, SUPPORT.md). 보안·심각한 버그만 바로 patch. 작업을 끝내면 다음 배포일을 함께 알린다.
-- 방향(2026-11-11 결정): 기능보다 **발견 → 신뢰 → 첫 사용** 경로. 새 컴포넌트는 외부 요청이 생길 때까지 미룬다. 사용자 유치 플랜 23~30번은 Claude 몫을 모두 끝냈다(상세는 ROADMAP-HISTORY).
+- 방향(2026-11-11 결정): 기능보다 **발견 → 신뢰 → 첫 사용** 경로. 새 컴포넌트는 외부 요청이 생길 때까지 미룬다 → **2026-12-04 수정: 외부 요청을 기다리는 것은 한국 키트(한국 서비스 전용 입력)만, 다른 DS 가 대부분 갖춘 기본 컴포넌트는 요청 없이 추가해도 된다**(근거: 12/4 벤치마크 비교, 아래 다음 스프린트). 사용자 유치 플랜 23~30번은 Claude 몫을 모두 끝냈다(상세는 ROADMAP-HISTORY).
 - 기준값(2026-11-15): 스타 4 · 포크 0 · 외부 이슈 0(good first issue #31~#34 는 직접 등록) · npm 평일 react 14/일. 방문 통계(Cloudflare Web Analytics)는 11/14 부터 집계 — **일주일 쌓이면 읽히는 문서·유입 경로를 보고 다음 작업을 고른다.**
 - **한국 키트 강화 끝(2026-11-18, [`KOREAN-KIT-PLAN.md`](KOREAN-KIT-PLAN.md) Task 1~3):** 초성 검색(korean-utils `matchesKorean`·`getChoseong`, Combobox 기본 필터), AmountInput 빠른 금액(`quickAmounts`·`showMaxButton`), AgreementGroup 하위 항목(`children`) + Calendar 선택된 토요일 대비 수정. changeset 4개(react minor·korean-utils minor) — 11/19 버전 PR 머지 전에 main 에 있으면 함께, 아니면 12/3 배포. korean-utils 전체 크기 한도 2.7 kB(사용자 결정).
 - **SEO·GEO 끝(2026-11-17, Task 1~6):** 소개 사이트 `/components/`(목록 + 한국 키트 13쪽)·`/compare/`·JSON-LD(리치 결과 경고 0), README 링크를 사이트 쪽으로. 이제는 한 달에 한 번 [`GEO-CHECK.md`](GEO-CHECK.md) 기록(첫 기록 12월 초).
@@ -81,10 +81,25 @@
     + Cloudflare 한 달치(API 토큰 **12/23 만료 전**, 아래 "Claude 가 확인할 것"). `GEO-CHECK.md` Search Console 칸에도.
   - 2주차: [ ] ③ 통계로 고르는 작업 하나(②의 결과로) — 예: `/components/resident-number-input/` 평균 5.1위인데 클릭 거의 0 → 검색어와 설명·본문이 맞는지
     (제목은 바꾸지 않는다 — korean-seo). [ ] ④ (여유가 되면) good first issue #31~#34 정리 — 3주째 외부 참여 0, 설명을 구체적으로 하거나 일부 직접.
-  - 하지 않음: 새 컴포넌트(외부 요청 없음)·3.0 준비·의존성 2차(대기 중).
-  - 사람(효과 큰 것): velog 게시(글에 `/korean-utils/…` 문서 쪽 링크 — 색인 전 쪽의 바깥 링크, AI 인용 경로), bank-account 쪽 네이버 수집·Search Console 색인 요청, Cloudflare API 토큰 갱신(12/23 전).
-- 28번 다음 컴포넌트(요청 시): Select·RadioGroup·Switch·AgreementGroup·Alert·Modal, 아이콘 컴포넌트(Button 아이콘 자리).
-- **외부 요청이 생기면:** Tag 입력(MultiCombobox 와 칩 공유), Combobox 비동기 검색.
+  - 하지 않음: 새 컴포넌트(다음 스프린트부터)·3.0 준비·의존성 2차(대기 중).
+  - 사람(효과 큰 것): bank-account 쪽 네이버 수집·Search Console 색인 요청, Cloudflare API 토큰 갱신(12/23 전).
+- **다음 스프린트 12/17 ~ 12/31 (2026-12-04 사용자 결정 — 배포 12/31, 연말이라 1/7 로 미룰지는 그때)** — 근거: 12/4 벤치마크 비교
+  (npm 배포본 Vapor UI 1.7.1·HANUI 0.3.1·SEED 3.6.0·MUI 9.6 + lab·토스 TDS Mobile 2.5.1(앱인토스 미니앱용, 라이선스 표기 없음 — 공개 이름 목록만 대조), shadcn 레지스트리 65종 — 6곳. 이름이 달라도 같은 기능은 있음으로 봄: Callout=Alert·Snackbar=Toast·InputGroup=adornment·QuantityPicker·NumericSpinner=NumberInput·SplitTextField=VerificationCodeInput·ProgressStepper=Stepper.
+  TDS 에도 약관 동의 모듈 여러 벌·인증번호·DatePicker 가 있어 한국 키트 방향이 맞다는 근거로 봄).
+  컴포넌트마다 CLAUDE.md 체크리스트(스토리·테스트·ssr·form-contract·componentA11y·README 표·AI 규칙·context7·Guides 선택 기준·changeset). 시작할 때 설계부터(brainstorming).
+  - [ ] ① **AlertDialog**(확인 대화상자 — 6곳 중 5곳, TDS 는 AlertDialog·ConfirmDialog 둘, 지금은 Modal 로 직접 만들고 `role="alertdialog"` 없음): Radix AlertDialog, 처음 포커스 "취소", 바깥 눌러도 안 닫힘,
+    확인 버튼 danger, 기본 문구 `useMessages`(취소·확인), Modal 과 스타일 공유. "오버레이" 번들 조합 크기부터 확인.
+  - [ ] ② **TimePicker(한국 키트)**(SEED WheelPicker·TDS Wheel·MUI X 3곳 — 시간 전용은 MUI X 뿐, DatePicker 는 있는데 시간이 빔, 예약·배송 시간): 값 `'HH:mm'` 문자열, 오전/오후 표시, `step`(분 단위),
+    `isTimeDisabled`(운영 시간·마감 슬롯). 슬롯 버튼 목록 vs 휠은 설계 때 결정(슬롯 쪽이 키보드·스크린리더·예약 화면에 유력). `/components/` 키트 14번째 쪽(kit.ts).
+- **그다음 스프린트 1/7 ~ 1/21 (계획):**
+  - [ ] ③ **바텀시트** — Drawer `side="bottom"` 에 손잡이·끌어 닫기·높이 맞춤(SEED·TDS·shadcn·MUI 4곳, 모바일 옵션·필터). 새 컴포넌트가 아니라 prop(minor).
+  - [ ] ④ **List·ListItem** — 설정·내 정보 행, 링크·버튼·Switch 를 얹는 행(HANUI·SEED·TDS(ListRow)·MUI·shadcn 5곳, DescriptionList 로는 누르는 행이 안 됨).
+  - [ ] ⑤ (여유가 되면) **ToggleGroup**(필터 칩 여러 개 고르기·`aria-pressed` 토글, Vapor·SEED·TDS(Chip)·MUI·shadcn 5곳 — SegmentedControl 은 하나만. 지금 Tag 는 표시용).
+- **기본 컴포넌트 후보(뒤로):** 하단 고정 버튼(TDS BottomCTA·FixedBottomCTA, SEED·Vapor 떠 있는 버튼 — 모바일 가입·결제 화면의 "다음"; 컴포넌트로 할지 Patterns 예시로 할지 설계 때, 가상 키보드·safe-area 주의),
+  결과 화면(TDS Result — 완료·실패, EmptyState 확장으로 될지 먼저 봄), RadioCard(요금제·배송 방법, Vapor), 내비게이션 틀(헤더·사이드바 — 5곳 모두지만 화면 틀이라 Patterns 조립 예시가 먼저), Rating(MUI·TDS, 요청 시).
+  하지 않음: 가상·보안 키패드(TDS — 웹은 OS 키보드·보조기기·자동 완성을 써야 함), 캐러셀(접근성)·차트·명령 팔레트·크기 조절 패널·타임라인·트리·Kbd·ScrollArea — 대상(한국 서비스 입력)과 멀다.
+- 28번 Figma 다음 컴포넌트(요청 시): Select·RadioGroup·Switch·AgreementGroup·Alert·Modal, 아이콘 컴포넌트(Button 아이콘 자리).
+- **외부 요청이 생기면(한국 키트·큰 기능):** Tag 입력(MultiCombobox 와 칩 공유), Combobox 비동기 검색.
 - **막혀 있거나 시점을 기다림:** 의존성 2차(TypeScript 7 — typescript-eslint 지원 대기, ESLint 10 — jsx-a11y 지원 대기, jsdom 30 — Node ≥22.22.2, CI Ubuntu 26 — Playwright `-resolute` 이미지와 모든 workflow 함께).
   3.0 준비 — 후보가 쌓이면 `MIGRATION-3.0.md`(지금 후보: `strongInputBorders` 제거). 출시 시점은 사용자와 결정.
 - 번들 조합 한도는 여유가 약 10% — 큰 기능 전에 어느 조합에 들어가는지 보고 필요하면 한도를 사용자와 정한다.
@@ -205,3 +220,4 @@
 | 2026-12-04 | 기준값: 스타 4 · 포크 0 · 이슈 열림 4/닫힘 0 · Discussions ?(GITHUB_TOKEN 없음) · npm 평일 중앙값(최근 28일, 배포일·다음날 제외) react 4/일(17일) · korean-utils 5/일(16일) · tokens 3/일(18일) · icons 3/일(17일). main CI 녹색, 열린 PR 없음 |
 | 2026-12-04 | ① 첫 사용 점검(브랜치 `docs/first-use-setup`): 빈 `create-next-app`(기본값 — Next 16.5.0·React 19.3·Tailwind 4·Cache Components 켬)·`create-vite` react-ts 에 npm 배포본 react 2.2.0 을 README 만 보고 설치 → 첫 화면(서버 컴포넌트 Card·Typography + PhoneNumberInput·AgreementGroup·Toast)까지 각 1분 안팎(사람 기준이 아닌 Claude 실행 시간), 빌드·콘솔 오류 0. 막힌 곳은 모두 **템플릿 전역 CSS**: (1) create-next-app `globals.css` 를 `styles.css` 보다 먼저 불러오면 Tailwind 클래스가 컴포넌트에 안 먹음(`bestow` 가 마지막 레이어 — Guides 에만 있던 `@layer theme, base, bestow, components, utilities;` 로 해결 확인), (2) 템플릿 `body` 다크 배경 + README `theme="light"` → OS 다크에서 검은 페이지에 흰 카드(README 예시에 `minHeight: '100vh'`·`body margin 0` 이 없었음 — Storybook·예제엔 있음), (3) Vite `index.css` 의 `h1`·`#root` 가운데 정렬이 Typography·라벨·Toast 를 덮음. README 두 개·Storybook 시작하기에 "기본 템플릿이라면" 안내 + react patch changeset(npm README). 예제: vite·shadcn·next-starter 와 README 의 `create-next-app --example` 모두 배포본으로 설치·빌드·라이트/다크 콘솔 오류 0, StackBlitz 링크 2곳 파일 있음. 남은 소음: Vite 예제 두 개 `favicon.ico` 404(첫 방문 콘솔) |
 | 2026-12-04 | 예제 favicon(브랜치 `fix/example-favicons`): ① 에서 남은 vite-starter·shadcn-starter 첫 방문 콘솔 `favicon.ico` 404 — next-starter 와 같은 아이콘을 `public/favicon.svg` + `<link rel="icon">` 로. 배포본으로 다시 빌드해 라이트·다크 콘솔 기록 0·`/favicon.svg` 200 확인. 예제만이라 changeset 없음 |
+| 2026-12-04 | 벤치마크 컴포넌트 비교(npm 배포본 Vapor UI 1.7.1·HANUI 0.3.1·SEED 3.6.0·MUI 9.6.0 + lab 9.0.0-beta.11, shadcn 레지스트리 65종 + 토스 TDS Mobile 2.5.1(공개 이름 126개) vs 우리 61종): 없는 것(6곳 중) — AlertDialog(5)·List(5)·토글/ToggleGroup(5)·바텀시트(4, Drawer bottom 은 있음)·TimePicker(3, 시간 전용은 MUI X 뿐 — 한국 키트 빈 자리)·하단 고정 버튼(3)·내비게이션 틀(6)·Rating(2)·결과 화면(1)·RadioCard(1). 사용자 결정: 외부 요청을 기다리는 것은 한국 키트만, 기본 컴포넌트는 요청 없이 추가 가능 → 다음 스프린트 12/17~12/31 AlertDialog·TimePicker, 1/7~1/21 바텀시트·List·(ToggleGroup) |

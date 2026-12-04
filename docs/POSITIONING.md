@@ -102,6 +102,8 @@
   ([문서](https://vapor-ui.goorm.io/docs/getting-started/principles), [jsDelivr](https://www.jsdelivr.com/package/npm/@vapor-ui/core)).
 - **HANUI** — KRDS(정부 디자인 시스템) 기반 공공 웹사이트용, Radix + Tailwind, 코드 복사(CLI)·npm `@hanui/react`, MIT
   ([GitHub](https://github.com/oddodd-io/hanui)). 공공은 KRDS 를 따라야 해 겹치지 않는다 — README 에서 공공이면 HANUI 를 안내한다.
+- **TDS Mobile (토스)** — 앱인토스 미니앱용 `@toss/tds-mobile`(2026-12-04 확인 2.5.1, Emotion, peer React 16.8~18, npm 에 라이선스 표기 없음 — 코드는 참고하지 않고 공개 이름 목록만 비교)
+  ([문서](https://tossmini-docs.toss.im/tds-mobile/)). 약관 동의 모듈·인증번호·바텀시트·하단 고정 버튼(BottomCTA)·휠 선택 등 한국 모바일 서비스 부품이 많다 — 토스 앱 안에서만 쓰는 것이라 겹치지 않는다.
 - **Bezier (채널톡)** — `bezier-react`, 채널톡 전용으로 만들어져 확장성 한계로 재설계 진행 중이라는 이슈
   ([GitHub](https://github.com/channel-io/bezier-react), [이슈 #1578](https://github.com/channel-io/bezier-react/issues/1578)).
 
