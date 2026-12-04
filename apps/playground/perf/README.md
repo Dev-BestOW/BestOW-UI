@@ -1,0 +1,30 @@
+# 성능 측정 (실험실)
+
+PR 마다 상호작용 반응 시간과 페이지 로딩을 재서 main 과 비교한다. CI 는 `.github/workflows/perf.yml`(PR 코멘트 "⏱️ 성능 측정"), 로컬은 `pnpm test:perf`
+(먼저 `pnpm build && pnpm build-playground && pnpm build-site`, 로컬은 시스템 Chrome, 3회).
+
+- `measure.mjs` — 측정. 조건: CPU 4배 느리게, 412×823, 로딩은 느린 모바일 네트워크(150ms·1.6 Mbps). `--target 이름=저장소 루트` 를 여러 개 주면 회차마다 번갈아 잰다.
+- `report.mjs` — 결과 JSON → 마크다운 표. ⚠️ 구글 "좋음" 기준 넘음(상호작용 200ms·LCP 2.5초·CLS 0.1·TBT 200ms), 🔺 base 보다 20% 넘게(그리고 최소 차이 넘게) 나빠짐.
+- `../app/perf` — 측정용 쪽(Combobox·MultiCombobox 5,000개, Table 500행, DatePicker, AmountInput). 메뉴에 없다.
+
+## 규칙
+
+- **보고만 하고 실패하지 않는다**(필수 검사 아님). 흔들림 폭을 몇 주 본 뒤 한도를 정한다.
+- 항목 수·쪽·조작을 바꾸면 그 PR 은 main 과 비교가 어긋난다 — PR 설명에 적는다. 측정은 PR 쪽 도구로 base 도 잰다.
+- 새 컴포넌트·큰 목록을 다루는 컴포넌트는 `/perf` 에 넣고 `INTERACTIONS` 에 조작을 더한다.
+- 실험실 값은 실제 사용자 기기와 다르다. 실제 방문자 값(Cloudflare Web Analytics 의 Web Vitals)은 따로 본다.
+
+## 처음 측정 (2026-12-04, 로컬 Mac·시스템 Chrome, 5회 중앙값)
+
+| 조작 | 값 | 회차 범위 |
+|---|---|---|
+| Combobox 5,000개 — 목록 열기 | 608 ms ⚠️ | 584~632 |
+| Combobox 5,000개 — 한 글자 입력 | 416 ms ⚠️ | 408~432 |
+| Combobox 5,000개 — 열린 목록에서 ↓ | 88 ms | 72~96 |
+| MultiCombobox 5,000개 — 한 글자 입력 | 408 ms ⚠️ | 400~432 |
+| Table 500행 — 모두 선택 | 464 ms ⚠️ | 440~464 |
+| Table 500행 — 한 행 선택 | 176 ms | 176~192 |
+| DatePicker — 달력 열기 | 296 ms ⚠️ | 280~304 |
+| AmountInput — 숫자 입력 | 152 ms | 144~152 |
+
+로딩: 소개 사이트 LCP 2.74~2.96초 ⚠️(4쪽 모두), playground 0.75~0.82초, CLS 0, TBT 60~100ms(가끔 한 회차만 130~210ms — 중앙값을 쓴다).

@@ -18,6 +18,7 @@
     "benchmark",
     "benchmarks",
     "benches",
+    "apps/playground/perf",
     "i18n/zh*",
     "i18n/es*",
     "i18n/fr*",

@@ -91,6 +91,9 @@ apps/
                                e2e/ — Playwright E2E(`pnpm test:e2e`, 포트 3107): 콘솔·hydration 오류 0(fixtures 의 자동 검사),
                                mobile.spec.ts 는 `<브라우저>-mobile` 프로젝트(Pixel 7·iPhone 15, 터치·좁은 화면)에서만 — 탭 조작·리플로(가로 스크롤 없음),
                                axe(라이트·다크+브랜드), portal 테마, 키보드 시나리오, 서버 컴포넌트에서 부른 함수.
+                               perf/ — 성능 측정(`pnpm test:perf`, README.md): /perf(큰 목록·표·달력, 메뉴 밖)의 상호작용 반응 시간(Event Timing)과
+                               사이트·playground 대표 쪽 LCP·CLS·TBT 를 CPU 4배 느리게 잰다. CI 는 perf.yml(PR·base 번갈아 5회 → 코멘트, 보고만).
+                               **새 컴포넌트·목록을 다루는 컴포넌트는 /perf 와 measure.mjs 의 INTERACTIONS 에 넣는다**, 완료 보고에 바뀐 값을 적는다.
 examples/
   next-starter/                `create-next-app --example` 로 받는 Next.js 템플릿(26번): 3단계 가입·로그인·내 정보, react-hook-form + zod.
                                lib/schemas.ts 를 클라이언트·서버 액션이 함께 씀, 저장소·세션·인증번호는 예제용(⚠️ 주석). npm 배포본만. CI 밖 — 바꾸면 build + 브라우저로 흐름 확인.
@@ -115,6 +118,8 @@ examples/
                                새 스토리(기준 이미지 없음)는 자동 생성 → main push 면 봇이 커밋(--update-snapshots=missing).
                                기존 화면이 바뀌면 실패 → 수동 실행 + update 체크 → 기준 이미지 갱신 후 그 브랜치에 봇이 커밋.
                                update 실행은 별도 concurrency 그룹이라 도중에 push 가 와도 취소되지 않고, 커밋 시 브랜치가 앞서 있으면 rebase 후 push
+  workflows/perf.yml           PR: 성능 측정(apps/playground/perf)을 base 와 같은 기계에서 번갈아 재 PR 코멘트 하나로 보고(push 마다 갱신). 측정은 Playwright 이미지 job,
+                               코멘트는 일반 러너 job. 필수 검사가 아니고 실패하지 않는다. base 폴더는 `perf-base`(점으로 시작하지 않음)
   workflows/size.yml           PR: 번들 크기를 base 와 비교해 PR 코멘트 하나로 보고(push 마다 갱신, scripts/size-report.mjs).
                                보고만 하고 실패하지 않음(한도 검사는 ci.yml). 포크·Dependabot PR 은 Summary 에만(토큰이 읽기 전용). 버전 PR 은 건너뜀
   dependabot.yml               보안 업데이트 PR 만(npm·github-actions, open-pull-requests-limit 0 으로 버전 올리기 PR 은 끔), 커밋 접두어 ⬆️.
@@ -255,6 +260,7 @@ pnpm build-storybook
 pnpm playground                      # http://localhost:3000 (packages 를 build 한 뒤. dist 를 쓰므로 패키지 수정 후 다시 build)
 pnpm build-playground
 pnpm site / pnpm build-site          # 소개 사이트 dev(http://localhost:3002/) / 정적 export(apps/site/out)
+pnpm test:perf                       # 성능 측정(상호작용·로딩, 3회 중앙값 표). build + build-playground + build-site 먼저. UI 를 바꿨으면 돌려 완료 보고에 적는다
 pnpm test:e2e                        # playground(3107) + 소개 사이트(3108) E2E (build + build-playground + build-site 먼저). 로컬은 시스템 Chrome
 pnpm --filter @bestow-ui/icons generate
 pnpm changeset                       # 변경 내역 기록 (대화형) — 비대화형이면 .changeset/<이름>.md 를 직접 작성
