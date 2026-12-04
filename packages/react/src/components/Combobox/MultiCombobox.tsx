@@ -23,7 +23,9 @@ const PENDING_TIMEOUT = 1000;
 const sameValues = (a: string[], b: string[]) => a.length === b.length && a.every((v, i) => v === b[i]);
 
 export interface MultiComboboxProps {
-  /** 선택지 목록 */
+  /**
+   * 선택지 목록. 펼친 목록은 맞는 항목을 모두 그린다 — 수천 개면 열기·입력이 느려지니(5,000개에 수백 ms, 성능 측정) 앞 칸으로 먼저 좁힌다.
+   */
   options: ComboboxOption[];
   /** 고른 값들 (제어 모드). 칩은 이 순서대로 보인다. options 에 없는 값은 값 그대로 이름이 된다 */
   value?: string[];

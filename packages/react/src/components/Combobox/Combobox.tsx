@@ -19,7 +19,9 @@ export interface ComboboxOption {
 }
 
 export interface ComboboxProps {
-  /** 선택지 목록 */
+  /**
+   * 선택지 목록. 펼친 목록은 맞는 항목을 모두 그린다 — 수천 개면 열기·입력이 느려지니(5,000개에 수백 ms, 성능 측정) 앞 칸으로 먼저 좁힌다.
+   */
   options: ComboboxOption[];
   /** 선택된 값 (제어 모드). undefined 면 선택 없음 */
   value?: string;

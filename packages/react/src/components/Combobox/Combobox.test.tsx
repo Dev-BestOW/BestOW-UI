@@ -246,4 +246,14 @@ describe('Combobox', () => {
       expect(screen.queryByRole('button', { name: '선택 지우기' })).toBeNull();
     });
   });
+
+  it('글자를 한 번 바꾸면 거르기는 항목마다 한 번만 돈다 — 큰 목록에서 입력이 느려지지 않게', () => {
+    // 같은 함수(참조)를 넘겨야 렌더링마다 다시 거르지 않는다
+    const filter = vi.fn((option: ComboboxOption, query: string) => option.label.includes(query));
+    render(<Combobox label="과일" options={fruits} filter={filter} />);
+    filter.mockClear();
+    fireEvent.change(input(), { target: { value: '바' } });
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['바나나']);
+    expect(filter).toHaveBeenCalledTimes(fruits.length);
+  });
 });

@@ -13,6 +13,22 @@ export const defaultComboboxFilter = (option: ComboboxOption, query: string) => 
 export const isComposingKey = (event: KeyboardEvent<HTMLInputElement>) =>
   event.nativeEvent.isComposing || event.keyCode === 229;
 
+// 마지막으로 거른 결과(목록 배열마다 하나). 입력이 바뀔 때 changeQuery 가 활성 항목을 정하려고 거른 것을
+// 바로 다음 렌더링이 다시 거르지 않게 한다 — 큰 목록에서 한 글자 입력에 거르기가 두 번 돌았다(2026-12-04 성능 측정).
+const lastFiltered = new WeakMap<
+  ComboboxOption[],
+  { filter: Params['filter']; query: string; list: ComboboxOption[] }
+>();
+
+function filterOptions(options: ComboboxOption[], filter: Params['filter'], query: string | null) {
+  if (!query) return options;
+  const cached = lastFiltered.get(options);
+  if (cached && cached.filter === filter && cached.query === query) return cached.list;
+  const list = options.filter((o) => filter(o, query));
+  lastFiltered.set(options, { filter, query, list });
+  return list;
+}
+
 interface Params {
   id?: string;
   options: ComboboxOption[];
@@ -40,7 +56,7 @@ export function useComboboxList({ id, options, filter, disabled, isSelected, isD
   const [query, setQuery] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  const filtered = useMemo(() => (query ? options.filter((o) => filter(o, query)) : options), [options, filter, query]);
+  const filtered = useMemo(() => filterOptions(options, filter, query), [options, filter, query]);
 
   const firstEnabled = (list: ComboboxOption[], from = 0, step = 1) => {
     for (let i = from; i >= 0 && i < list.length; i += step) if (!skip(list[i]!)) return i;
@@ -73,7 +89,7 @@ export function useComboboxList({ id, options, filter, disabled, isSelected, isD
 
   /** 입력창 글자가 바뀌었을 때 */
   const changeQuery = (nextQuery: string) => {
-    const nextList = nextQuery ? options.filter((o) => filter(o, nextQuery)) : options;
+    const nextList = filterOptions(options, filter, nextQuery);
     setQuery(nextQuery);
     setOpen(true);
     // 모두 지웠을 때는 아무 항목도 가리키지 않는다 — 그대로 Enter 를 누르면 첫 항목이 고르지 않는다
