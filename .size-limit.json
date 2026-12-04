@@ -35,9 +35,9 @@
     "limit": "4.3 kB"
   },
   {
-    "name": "react: 오버레이 세트 (Modal·Drawer·Popover·Tooltip·DropdownMenu·Toast)",
+    "name": "react: 오버레이 세트 (Modal·AlertDialog·Drawer·Popover·Tooltip·DropdownMenu·Toast)",
     "path": "packages/react/dist/index.js",
-    "import": "{ Modal, Drawer, Popover, Tooltip, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, ToastProvider, useToast }",
+    "import": "{ Modal, AlertDialog, Drawer, Popover, Tooltip, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, ToastProvider, useToast }",
     "ignore": ["react", "react-dom"],
     "limit": "38 kB"
   },

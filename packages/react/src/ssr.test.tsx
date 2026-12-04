@@ -7,6 +7,7 @@ import {
   AddressInput,
   AgreementGroup,
   Alert,
+  AlertDialog,
   AmountInput,
   Avatar,
   Badge,
@@ -183,6 +184,8 @@ function Everything() {
               </TableRow>
             </TableBody>
           </Table>
+          <AlertDialog title="삭제할까요?" trigger={<Button>삭제</Button>} />
+          <AlertDialog title="열린 확인" defaultOpen description="설명" />
           <Modal title="대화상자" trigger={<Button>열기</Button>}>
             내용
           </Modal>

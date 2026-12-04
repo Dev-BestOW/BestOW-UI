@@ -159,13 +159,19 @@ export const choosing: ChoiceGroup[] = [
   },
   {
     group: '위에 띄우기 · 알리기',
-    rule: '결정이 필요하면 Modal, 옆에서 길게 보면 Drawer, 짧은 추가 정보는 Popover, 결과 알림은 Toast, 페이지에 남겨야 하면 Alert.',
+    rule: '되돌리기 어려운 일의 확인은 AlertDialog, 그 밖의 결정·짧은 입력은 Modal, 옆에서 길게 보면 Drawer, 짧은 추가 정보는 Popover, 결과 알림은 Toast, 페이지에 남겨야 하면 Alert.',
     items: [
+      {
+        name: 'AlertDialog',
+        path: docs('components-alertdialog'),
+        when: '삭제·탈퇴·결제 취소처럼 되돌리기 어려운 일 앞에서 한 번 더 물을 때. 처음 포커스는 취소, 바깥을 눌러도 안 닫힘.',
+        avoid: '입력이 필요한 확인(→ Modal), 되돌릴 수 있는 일(→ 바로 하고 Toast 로 되돌리기 안내).',
+      },
       {
         name: 'Modal',
         path: docs('components-modal'),
-        when: '흐름을 멈추고 확인·짧은 입력이 필요할 때(삭제 확인, 초대).',
-        avoid: '긴 내용·참고용 상세 (→ Drawer).',
+        when: '흐름을 멈추고 결정·짧은 입력이 필요할 때(초대, 등록 폼).',
+        avoid: '긴 내용·참고용 상세 (→ Drawer), 단순 삭제 확인 (→ AlertDialog).',
       },
       {
         name: 'Drawer',

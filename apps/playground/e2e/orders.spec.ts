@@ -79,9 +79,43 @@ test('여러 건을 골라 한 번에 취소하면 상태가 바뀌고 선택이
     .check();
   await expect(page.getByText('2건 선택됨')).toBeVisible();
   await page.getByRole('button', { name: '선택한 주문 취소' }).click();
+  const dialog = page.getByRole('alertdialog', { name: '주문 2건을 취소할까요?' });
+  await dialog.getByRole('button', { name: '주문 취소' }).click();
   await expect(page.getByText('주문 2건을 취소했어요').first()).toBeVisible();
   await expect(page.getByText('2건 선택됨')).toBeHidden();
   await expect(rows.nth(1).getByRole('cell').nth(4)).toHaveText('취소');
+  // 버튼이 든 카드가 사라지므로 포커스는 body 가 아니라 "이 페이지 모두 선택" 으로 간다
+  await expect(page.getByRole('checkbox', { name: '이 페이지 모두 선택' })).toBeFocused();
+});
+
+test('행 메뉴 → 주문 취소는 확인을 받는다: 처음 포커스는 닫기, Esc 면 그대로·메뉴 버튼으로 돌아감, 확인하면 취소', async ({
+  page,
+}) => {
+  const row = table(page)
+    .getByRole('row')
+    .filter({ has: page.getByRole('cell', { name: '결제 완료', exact: true }) })
+    .first();
+  const id = (await row.getByRole('cell').nth(1).textContent())!;
+  const menuButton = page.getByRole('button', { name: `${id} 작업` });
+  const status = row.getByRole('cell').nth(4);
+
+  await menuButton.click();
+  await page.getByRole('menuitem', { name: '주문 취소' }).click();
+  const dialog = page.getByRole('alertdialog', { name: '주문 1건을 취소할까요?' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('button', { name: '닫기' })).toBeFocused();
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(menuButton).toBeFocused();
+  await expect(status).toHaveText('결제 완료');
+
+  await menuButton.click();
+  await page.getByRole('menuitem', { name: '주문 취소' }).click();
+  await dialog.getByRole('button', { name: '주문 취소' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText('주문 1건을 취소했어요').first()).toBeVisible();
+  await expect(table(page).getByRole('row').filter({ hasText: id }).getByRole('cell').nth(4)).toHaveText('취소');
 });
 
 test('"이 페이지 모두 선택" 은 일부만 고르면 혼합 상태', async ({ page }) => {

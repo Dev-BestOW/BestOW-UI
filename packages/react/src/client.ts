@@ -18,6 +18,7 @@ export * from './components/Accordion';
 export { AddressInput, type AddressInputProps, type AddressValue } from './components/AddressInput/AddressInput';
 export { AgreementGroup, type AgreementGroupProps } from './components/AgreementGroup/AgreementGroup';
 export * from './components/Alert';
+export * from './components/AlertDialog';
 export * from './components/AmountInput';
 export * from './components/Avatar';
 export * from './components/Breadcrumb';

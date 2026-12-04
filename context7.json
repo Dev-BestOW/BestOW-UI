@@ -75,6 +75,7 @@
     "react-hook-form 에서는 TextField·PasswordInput·NativeSelect 는 register 를 펼치고, 값을 고르거나 서식이 붙는 컴포넌트는 Controller 로 value·onValueChange 를 잇는다. 폼 맨 위에 ErrorSummary 를 둔다.",
     "zod 로 검증하는 BusinessNumberInput 등은 validate={false} 로 컴포넌트 자동 검증을 끈다.",
     "서식·검증만 필요하면(서버 포함) @bestow-ui/korean-utils 의 formatPhoneNumber·isValidBusinessNumber·isValidCardNumber·isValidAccountNumber·formatKoreanAmount 를 쓴다.",
+    "삭제·탈퇴·결제 취소처럼 되돌리기 어려운 일의 확인은 AlertDialog 를 쓴다(color=\"danger\", confirmLabel 에 하는 일, Promise 를 돌려주는 onConfirm 은 끝날 때까지 로딩). Modal 로 직접 만들지 않는다.",
     "색·간격을 직접 적지 않는다: CSS 변수 var(--bestow-*) 또는 vars 를 쓴다. 브랜드색은 createTheme(createIntentColors('primary', hex)) 를 ThemeProvider overrides 로 넘긴다.",
     "스타일은 CSS 레이어 bestow 안에 있다. 리셋 CSS 는 @layer base 에 넣고, Tailwind v4 는 전역 CSS 맨 위에 @layer theme, base, bestow, components, utilities; 를 둔다. !important 를 쓰지 않는다.",
     "서버 컴포넌트에서 라우터 링크는 <Link asChild><NextLink href=\"/a\">…</NextLink></Link> 로 쓴다(as={NextLink} 는 클라이언트에서만)."

@@ -47,3 +47,16 @@ test('다크: Select 목록과 Modal 도 어두운 배경', async ({ page }) => 
   await page.getByRole('button', { name: '삭제', exact: true }).click();
   expect(luminance(await backgroundOf(page.getByRole('dialog', { name: '프로젝트 삭제' })))).toBeLessThan(0.05);
 });
+
+test('다크 + 브랜드: AlertDialog(주문 취소 확인)도 어두운 배경', async ({ page }) => {
+  await page.goto('/orders');
+  await useDarkBrand(page);
+  await page
+    .getByRole('checkbox', { name: /ORD-\d+ 선택/ })
+    .first()
+    .check();
+  await page.getByRole('button', { name: '선택한 주문 취소' }).click();
+  const dialog = page.getByRole('alertdialog', { name: '주문 1건을 취소할까요?' });
+  await expect(dialog).toBeVisible();
+  expect(luminance(await backgroundOf(dialog))).toBeLessThan(0.05);
+});
