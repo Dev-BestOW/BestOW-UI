@@ -32,7 +32,102 @@ describe('matchesKorean', () => {
     ['신한은행', 'ㅎㅅ', false],
     ['우리은행', '국민', false],
     ['국민은행', '구민', false], // 마지막이 아닌 음절은 정확히 같아야 함
+    // 한글이 없는 검색어(숫자·영문) — 글자 그대로 찾는다
+    ['서울 국민 0003', '0003', true],
+    ['서울 국민 0003', '03', true],
+    ['서울 국민 0003', '0004', false],
+    ['서울 국민 0003', '국민 00', true],
+    ['KB국민은행', 'KB국', true],
+    ['KB국민은행', 'kbㄱ', true],
+    ['KB국민은행', 'b국', true],
+    ['KB국민은행', 'nh', false],
+    ['하나은행', 'ㅏ', false], // 모음 낱자는 초성이 아니다
   ])('matchesKorean(%s, %s) = %s', (target, query, expected) => {
     expect(matchesKorean(target, query)).toBe(expected);
+  });
+});
+
+// 빠르게 고치기 전 구현(2026-12-04) — 결과가 바뀌지 않았는지 많은 조합으로 비교한다
+const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const JONG = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+function referenceDecompose(char: string | undefined) {
+  if (!char) return null;
+  const code = char.charCodeAt(0);
+  if (code < 0xac00 || code > 0xd7a3) return null;
+  const offset = code - 0xac00;
+  return { cho: Math.floor(offset / 588), jung: Math.floor((offset % 588) / 28), jong: offset % 28 };
+}
+const referenceCho = (char: string | undefined) => {
+  const s = referenceDecompose(char);
+  return s ? CHO[s.cho] : undefined;
+};
+function referenceMatchesAt(target: string, query: string, i: number) {
+  let t = i;
+  for (let j = 0; j < query.length; j++, t++) {
+    const q = query[j]!;
+    const c = target[t];
+    if (c === undefined) return false;
+    if (q === c) continue;
+    if (CHO.includes(q) && referenceCho(c) === q) continue;
+    const qs = referenceDecompose(q);
+    const cs = referenceDecompose(c);
+    if (j === query.length - 1 && qs && cs && qs.cho === cs.cho && qs.jung === cs.jung) {
+      if (qs.jong === 0) continue;
+      if (cs.jong === 0 && referenceCho(target[t + 1]) === JONG[qs.jong]) {
+        t++;
+        continue;
+      }
+    }
+    return false;
+  }
+  return true;
+}
+function referenceMatches(target: string, query: string) {
+  const q = query.trim().toLowerCase();
+  if (q === '') return true;
+  const t = target.toLowerCase();
+  for (let i = 0; i < t.length; i++) if (referenceMatchesAt(t, q, i)) return true;
+  return false;
+}
+
+describe('matchesKorean — 이전 구현과 같은 결과', () => {
+  const targets = [
+    'KB국민은행',
+    '하나은행',
+    '신한은행',
+    '서울 국민 0003',
+    '부산 카카오 1204',
+    '케이뱅크',
+    'Toss 토스뱅크',
+    '까치산역',
+    '한국산업은행',
+    'IBK기업은행',
+  ];
+  const queries = [
+    ...[
+      'ㄱ',
+      'ㄱㅁ',
+      'ㅎㄴ',
+      'ㅅㅎㅇ',
+      'ㄲ',
+      'ㅏ',
+      '국',
+      '국미',
+      '국민',
+      '한',
+      '한국',
+      '하나',
+      '은행',
+      '산',
+      '삭',
+      '토',
+      '톳',
+    ],
+    ...['0', '03', '1204', 'kb', 'K', 'toss', 'ibk', ' ', '국민 0', 'b국', 'kbㄱ', '부산 ㅋ', '역', 'x'],
+  ];
+  it('모든 조합', () => {
+    for (const target of targets)
+      for (const query of queries)
+        expect([target, query, matchesKorean(target, query)]).toEqual([target, query, referenceMatches(target, query)]);
   });
 });

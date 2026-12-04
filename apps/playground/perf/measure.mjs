@@ -224,9 +224,10 @@ try {
       join(target.root, 'apps/playground'),
       `${target.urls.playground}/perf`,
     );
+    // 사이트 서버는 이 저장소(측정 도구 쪽)의 것으로 대상의 빌드 폴더를 띄운다 — 서버가 바뀌어도(압축 등) 같은 조건으로 비교
     const site = serve(
       'node',
-      [join(target.root, 'apps/site/e2e/serve.mjs'), String(sitePort)],
+      [join(here, '../../site/e2e/serve.mjs'), String(sitePort), join(target.root, 'apps/site/out')],
       join(target.root, 'apps/site'),
       `${target.urls.site}/`,
     );

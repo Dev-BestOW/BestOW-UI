@@ -42,7 +42,8 @@ export const choosing: ChoiceGroup[] = [
         name: 'Combobox',
         path: docs('components-combobox'),
         when: '선택지가 많아 글자를 입력해 걸러야 할 때(도시·은행·상품).',
-        avoid: '선택지가 몇 개뿐 (→ Select·RadioGroup).',
+        avoid:
+          '선택지가 몇 개뿐 (→ Select·RadioGroup). 수천 개면 앞 칸으로 먼저 좁힌다(시·도 → 시군구) — 맞는 항목을 모두 그려 열기·입력이 느려진다.',
       },
       {
         name: 'DropdownMenu (라디오 항목)',
@@ -66,7 +67,8 @@ export const choosing: ChoiceGroup[] = [
         name: 'MultiCombobox',
         path: docs('components-multicombobox'),
         when: '많은 선택지에서 글자를 입력해 찾아 여러 개(업무 지역·담당자·태그). 고른 값은 칸 안의 칩, 최대 개수(maxSelected).',
-        avoid: '선택지가 몇 개뿐이라 모두 보여 줄 수 있음 (→ CheckboxGroup).',
+        avoid:
+          '선택지가 몇 개뿐이라 모두 보여 줄 수 있음 (→ CheckboxGroup). 수천 개면 앞 칸으로 먼저 좁힌다(Combobox 와 같음).',
       },
       {
         name: 'Checkbox',
