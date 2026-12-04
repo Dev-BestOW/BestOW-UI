@@ -118,4 +118,6 @@ export const en: BestowMessages = {
   dateInvalid: 'This date does not exist.',
   dateUnavailable: 'This date is not available.',
   dateIncomplete: 'Enter the date as YYYY-MM-DD.',
+  confirm: 'Confirm',
+  cancel: 'Cancel',
 };

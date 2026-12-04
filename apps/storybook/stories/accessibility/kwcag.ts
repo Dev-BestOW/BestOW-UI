@@ -187,7 +187,7 @@ export const kwcag: KwcagGroup[] = [
         name: '제목 제공',
         coverage: '일부',
         provided:
-          'Modal·Drawer 는 title 필수(대화상자 이름), Popover 는 title 또는 aria-label, Accordion 은 headingLevel, Table 은 caption, Breadcrumb 은 이름 있는 nav.',
+          'Modal·AlertDialog·Drawer 는 title 필수(대화상자 이름), Popover 는 title 또는 aria-label, Accordion 은 headingLevel, Table 은 caption, Breadcrumb 은 이름 있는 nav.',
         yours: '페이지 제목(<title>)과 제목 구조.',
         verified: '단위 테스트(이름) · axe',
       },

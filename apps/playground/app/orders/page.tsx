@@ -3,8 +3,9 @@
 // 파일럿(ROADMAP P14-1): 실제 서비스에서 흔한 "주문 관리" 관리자 화면을 디자인 시스템만으로 만든다.
 // 목록(검색·필터·정렬·선택·일괄 작업·페이지) → 상세(Drawer) → 등록(Modal 폼, 검증·오류 요약).
 // 만들면서 막힌 점·직접 짜야 했던 부분은 docs/archive/PILOT-FINDINGS.md 에 모았다.
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useRef, useState, type FormEvent } from 'react';
 import {
+  AlertDialog,
   AmountInput,
   Badge,
   Button,
@@ -130,6 +131,18 @@ export default function OrdersPage() {
     }));
   const sortDirection = (key: SortKey) => (sort.key === key ? sort.direction : 'none');
 
+  // 취소를 확인받는 주문 — 행 메뉴(한 건)와 일괄 취소(여러 건)가 같은 확인 대화상자를 쓴다.
+  // 열림과 대상을 나눠 두어 닫히는 애니메이션 동안에도 제목("주문 2건을…")이 그대로 보인다
+  const [cancelTarget, setCancelTarget] = useState<{ ids: string[]; from: 'row' | 'bulk' }>({ ids: [], from: 'row' });
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const askCancel = (ids: string[], from: 'row' | 'bulk') => {
+    setCancelTarget({ ids, from });
+    setCancelOpen(true);
+  };
+  // 일괄 취소를 마치면 선택이 풀려 그 버튼이 든 카드가 사라진다 → 포커스를 "이 페이지 모두 선택" 으로 보낸다
+  const selectAllRef = useRef<HTMLInputElement>(null);
+  const cancelledFromBulk = useRef(false);
+
   const cancelOrders = (ids: string[]) => {
     setOrders((prev) => prev.map((o) => (ids.includes(o.id) ? { ...o, status: 'cancelled' } : o)));
     selection.clear();
@@ -216,7 +229,7 @@ export default function OrdersPage() {
           <CardBody>
             <Stack direction="row" gap={3} align="center" wrap>
               <Typography role="status">{selected.length}건 선택됨</Typography>
-              <Button size="sm" variant="outline" color="danger" onClick={() => cancelOrders(selected)}>
+              <Button size="sm" variant="outline" color="danger" onClick={() => askCancel(selected, 'bulk')}>
                 선택한 주문 취소
               </Button>
               <Button size="sm" variant="ghost" color="neutral" onClick={selection.clear}>
@@ -231,7 +244,7 @@ export default function OrdersPage() {
         <TableHeader>
           <TableRow>
             <TableHead style={{ width: 44 }}>
-              <Checkbox aria-label="이 페이지 모두 선택" {...selection.selectAllProps(pageIds)} />
+              <Checkbox ref={selectAllRef} aria-label="이 페이지 모두 선택" {...selection.selectAllProps(pageIds)} />
             </TableHead>
             <TableHead>주문번호</TableHead>
             <TableHead>고객</TableHead>
@@ -301,7 +314,7 @@ export default function OrdersPage() {
                         <DropdownMenuItem
                           color="danger"
                           disabled={o.status === 'cancelled' || o.status === 'delivered'}
-                          onSelect={() => cancelOrders([o.id])}
+                          onSelect={() => askCancel([o.id], 'row')}
                         >
                           주문 취소
                         </DropdownMenuItem>
@@ -322,6 +335,26 @@ export default function OrdersPage() {
         </Typography>
         <Pagination totalPages={totalPages} page={Math.min(page, totalPages)} onPageChange={setPage} />
       </Stack>
+
+      <AlertDialog
+        open={cancelOpen}
+        onOpenChange={setCancelOpen}
+        title={`주문 ${cancelTarget.ids.length}건을 취소할까요?`}
+        description="취소한 주문은 되돌릴 수 없고, 결제한 수단으로 환불돼요."
+        color="danger"
+        confirmLabel="주문 취소"
+        cancelLabel="닫기"
+        onConfirm={() => {
+          cancelledFromBulk.current = cancelTarget.from === 'bulk';
+          cancelOrders(cancelTarget.ids);
+        }}
+        onCloseAutoFocus={(event) => {
+          if (!cancelledFromBulk.current) return;
+          cancelledFromBulk.current = false;
+          event.preventDefault();
+          selectAllRef.current?.focus();
+        }}
+      />
 
       <Drawer
         title={detail ? `주문 ${detail.id}` : '주문'}

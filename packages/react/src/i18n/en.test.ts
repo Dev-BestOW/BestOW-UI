@@ -8,6 +8,11 @@ describe('en', () => {
     expect(left).toEqual([]);
   });
 
+  it('확인 대화상자 버튼 문구가 있다', () => {
+    expect(en.confirm).toBe('Confirm');
+    expect(en.cancel).toBe('Cancel');
+  });
+
   it('값이 들어가는 문구는 단수·복수와 값을 맞게 만든다', () => {
     expect(en.paginationPage?.(3)).toBe('Page 3');
     expect(en.filesSelected?.(1)).toBe('1 file selected');

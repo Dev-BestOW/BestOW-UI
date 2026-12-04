@@ -147,6 +147,10 @@ export interface BestowMessages {
   dateInvalid: string;
   dateUnavailable: string;
   dateIncomplete: string;
+  /** AlertDialog 확인 버튼 — "확인" */
+  confirm?: string;
+  /** AlertDialog 취소 버튼 — "취소" */
+  cancel?: string;
 }
 
 export type Messages = Partial<BestowMessages>;

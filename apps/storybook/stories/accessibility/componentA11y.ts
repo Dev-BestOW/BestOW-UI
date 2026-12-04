@@ -251,6 +251,15 @@ export const componentA11y: ComponentA11yGroup[] = [
         yours: 'title 은 꼭 준다. 닫기 버튼을 숨기면 다른 닫기 수단을 둔다.',
       },
       {
+        name: 'AlertDialog',
+        keyboard:
+          '열리면 "취소" 에 포커스(실수로 Enter 를 눌러도 확인되지 않게), Tab 은 안에서만 돈다. Esc 는 취소와 같고 연 요소로 포커스 복귀. 바깥을 눌러도 닫히지 않는다. onConfirm 이 Promise 면 끝날 때까지 Esc·취소가 막힌다.',
+        screenReader:
+          'alertdialog — 열리면 title(묻는 말)과 description(결과 안내)을 바로 읽는다. 기다리는 동안 확인 버튼은 aria-busy.',
+        yours:
+          'title 은 질문으로("주문을 삭제할까요?"), confirmLabel 은 하는 일로("삭제") 준다. 실패하면 children 으로 이유를 보여 준다.',
+      },
+      {
         name: 'Popover',
         keyboard: '열리면 안으로 포커스, Esc 로 닫고 트리거로 복귀. 바깥을 누르면 닫힘.',
         screenReader: 'dialog(비모달). title 또는 aria-label 이 이름.',
