@@ -1,5 +1,18 @@
 # @bestow-ui/react
 
+## 2.3.0
+
+### Minor Changes
+
+- a28dbec: AlertDialog(확인 대화상자)를 추가했어요. "주문을 삭제할까요?" 처럼 되돌리기 어려운 일 앞에서 한 번 더 묻고, 처음 포커스는 "취소", 바깥을 눌러도 닫히지 않아요(`role="alertdialog"`). `onConfirm` 이 Promise 를 돌려주면 끝날 때까지 확인 버튼이 로딩으로 바뀌고, 실패하면 열린 채로 남아 다시 시도할 수 있어요. 기본 문구 키 `confirm`·`cancel` 도 더했어요.
+
+### Patch Changes
+
+- 80145f7: 큰 목록 검색이 빨라졌어요. `matchesKorean` 은 한글이 없는 검색어(숫자·영문)를 글자 그대로 찾아 5,000개에서 31 ms → 0.7 ms 가 됐고, Combobox·MultiCombobox 는 한 글자 입력에 거르기를 두 번 돌던 것을 한 번으로 줄였어요(성능 측정에서 입력 반응 시간 약 30% 감소). 검색 결과는 그대로예요.
+- 4d44baf: README 시작하기에 `create-next-app`·Vite 기본 템플릿에서 시작할 때 할 일(Tailwind 레이어 순서 한 줄, 템플릿 전역 스타일 정리, 배경이 화면을 채우는 설정)을 더했어요.
+- Updated dependencies [80145f7]
+  - @bestow-ui/korean-utils@0.5.2
+
 ## 2.2.0
 
 ### Minor Changes
