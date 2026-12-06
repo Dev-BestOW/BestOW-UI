@@ -39,6 +39,7 @@ export function kitDatesFor(page: KitPage) {
 export const kitPages: KitPage[] = [
   {
     slug: 'phone-number-input',
+    modified: '2026-12-06', // 만든 과정(블로그 글 링크 — blog.ts)
     name: 'PhoneNumberInput',
     title: 'React 전화번호 입력 컴포넌트 — 하이픈 자동·커서 유지',
     summary:
@@ -78,6 +79,7 @@ export function SignupPhone() {
   },
   {
     slug: 'business-number-input',
+    modified: '2026-12-06', // 만든 과정(블로그 글 링크 — blog.ts)
     name: 'BusinessNumberInput',
     title: 'React 사업자등록번호 입력 컴포넌트 — 하이픈 자동·검증 공식',
     summary:
@@ -118,6 +120,7 @@ export function CompanyForm() {
   },
   {
     slug: 'verification-code-input',
+    modified: '2026-12-06', // 만든 과정(블로그 글 링크 — blog.ts)
     name: 'VerificationCodeInput',
     title: 'React 인증번호 입력 컴포넌트 — 문자 자동 채우기·남은 시간·재전송',
     summary:
@@ -158,7 +161,7 @@ export function PhoneVerification({
   },
   {
     slug: 'agreement-group',
-    modified: '2026-11-18', // 하위 항목(children)
+    modified: '2026-12-06', // 만든 과정(블로그 글 링크 — blog.ts)
     name: 'AgreementGroup',
     title: 'React 약관 전체 동의 체크박스 — 필수·선택 표시와 약관 펼치기',
     summary:
@@ -214,7 +217,7 @@ export function SignupAgreements({ submitted }: { submitted: boolean }) {
   },
   {
     slug: 'amount-input',
-    modified: '2026-11-18', // 빠른 금액(quickAmounts·showMaxButton)
+    modified: '2026-12-06', // 만든 과정(블로그 글 링크 — blog.ts)
     name: 'AmountInput',
     title: 'React 금액 입력 컴포넌트 — 천 단위 쉼표·한글 금액 읽기',
     summary:

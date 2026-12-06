@@ -69,7 +69,7 @@ phoneNumberDigits('+82 10-1234-5678'); // '01012345678' (저장용)`,
   },
   {
     slug: 'business-number',
-    modified: '2026-11-25',
+    modified: '2026-12-06', // 만든 과정(블로그 글 링크 — blog.ts)
     title: '사업자등록번호 검증 공식',
     summary: '사업자등록번호 10자리를 가중치 1,3,7,1,3,7,1,3,5 공식으로 확인하고 123-45-67890 형태로 나눠요.',
     problem: [
@@ -305,6 +305,7 @@ composeExtraAddress({ userSelectedType: 'J', bname: '역삼동', buildingName: '
   },
   {
     slug: 'hangul-search',
+    modified: '2026-12-06', // 만든 과정(블로그 글 링크 — blog.ts)
     title: '한글 초성 검색 — ㄱㅁ 으로 국민은행 찾기',
     summary: 'ㄱㅁ 처럼 초성만 쳐도, 국미 처럼 한글을 입력하는 도중이어도 목록에서 국민은행을 찾아요.',
     problem: [

@@ -1,4 +1,5 @@
 import { Badge, Breadcrumb, Link, Typography } from '@bestow-ui/react';
+import { BlogPosts } from '../BlogPosts';
 import { DocDates } from '../DocDates';
 import { links } from '../links';
 import { pageMetadata } from '../seo';
@@ -84,6 +85,8 @@ export default function Page() {
             ))}
         </section>
       ))}
+
+      <BlogPosts path={path} />
     </article>
   );
 }

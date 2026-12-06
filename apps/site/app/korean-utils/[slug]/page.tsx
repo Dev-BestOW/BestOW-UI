@@ -1,4 +1,5 @@
 import { Breadcrumb, Link, Typography } from '@bestow-ui/react';
+import { BlogPosts } from '../../BlogPosts';
 import { DocDates } from '../../DocDates';
 import { notFound } from 'next/navigation';
 import { CopyCommand } from '../../CopyCommand';
@@ -127,6 +128,8 @@ export default async function Page({ params }: Props) {
           </ul>
         </section>
       )}
+
+      <BlogPosts path={path} />
 
       <nav aria-labelledby="others-title">
         <Typography id="others-title" as="h2" variant="h2" className="doc-section-title">

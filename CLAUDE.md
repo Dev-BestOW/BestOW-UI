@@ -75,6 +75,8 @@ apps/
                                /changelog/ — 변경 기록(app/changelog: 빌드 때 packages/*/CHANGELOG.md 를 읽고 배포 날짜는 git 태그 `@bestow-ui/<패키지>@<버전>` 의 커밋 날짜 —
                                태그 없는 첫 버전은 CHANGELOG 에 그 제목이 들어간 커밋). 얕은 git 기록이면 빌드가 멈추므로 사이트를 빌드하는 job(ci.yml e2e·storybook.yml)은
                                `fetch-depth: 0`. 커밋 해시·"Updated dependencies" 는 빼고, 마크다운은 Markdown.tsx 가 쓰는 문법만 그린다 — changeset 에 새 문법(표·이미지)을 쓰면 여기도 고친다.
+                               "만든 과정" 블로그 글 링크(jiwon-seok.com — 키트·함수 문서·변경 기록 쪽 아래): 데이터 app/blog.ts(쪽 경로 → 글, 제목은 블로그 프론트매터 title 그대로), 절은 BlogPosts.tsx.
+                               글을 더하거나 빼면 그 쪽 `modified`(변경 기록은 `linkedAt`)를 그날로(blog.test.ts), E2E blog.spec.ts 가 글 주소 200 을 실제로 요청해 확인(chromium 만).
                                /compare/ — 다른 라이브러리 비교(데이터 compare/data.ts, 칸마다 공식 문서 근거·확인한 날짜 — 루트 README 비교 표와 함께 고친다).
                                JSON-LD(structured-data.tsx): 첫 화면 WebSite(구글 사이트 이름)·SoftwareSourceCode, 문서 쪽 TechArticle + BreadcrumbList(화면 Breadcrumb 과 같은 Crumb[]). 날짜는 데이터 파일의 상수
                                (kitDates·guideDates·checkedAt) — 같은 값을 머리의 `DocDates`(게시·마지막 수정, 구글: 보이는 날짜 = 구조화 데이터, E2E `expectVisibleDates`)도 쓴다. **글을 고치면 modified 를 그날로**(함수·한국 키트 문서는 한 쪽만 고치면 guides.ts·kit.ts 그 항목의 `modified` — 고치지 않은 쪽 날짜는 올리지 않는다. 키트 쪽은 소스에서 읽는 props·접근성 절이 바뀌어도 고친 것). GEO 점검은 docs/GEO-CHECK.md(한 달에 한 번).
