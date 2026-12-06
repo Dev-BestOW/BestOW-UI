@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { blogLinks } from '../blog';
 
 export const packages = [
   { dir: 'react', name: '@bestow-ui/react' },
@@ -128,7 +129,10 @@ export function releases(): Release[] {
 
 /** /changelog/ 의 게시·마지막 수정 날짜(가장 최근 배포일) — 쪽 머리·JSON-LD·sitemap lastmod 가 함께 쓴다 */
 export function changelogDates(all: Release[] = releases()) {
-  return { published: '2026-11-22', modified: all[0]!.date };
+  // 배포가 없어도 쪽 글(블로그 링크 — blog.ts)을 고친 날이 더 늦으면 그날
+  const linkedAt = blogLinks['/changelog/']?.linkedAt ?? '';
+  const latest = all[0]!.date;
+  return { published: '2026-11-22', modified: linkedAt > latest ? linkedAt : latest };
 }
 
 /** 화면에 보일 날짜 '2026년 11월 19일' */

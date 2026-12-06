@@ -7,7 +7,7 @@ describe('쪽마다 고친 날', () => {
     expect(kitDatesFor(unchanged)).toEqual(kitDates);
     expect(kitDatesFor(findKitPage('amount-input')!)).toEqual({
       published: kitDates.published,
-      modified: '2026-11-18',
+      modified: '2026-12-06',
     });
   });
 
