@@ -6,7 +6,8 @@ import { pageMetadata } from '../seo';
 import { kitPages } from './kit';
 
 const title = '한국 서비스 입력 컴포넌트';
-const description = '전화·사업자번호·주민번호·카드·계좌·금액·주소·인증번호·약관 동의·달력 React 컴포넌트 13종 문서.';
+const description =
+  '전화·사업자번호·주민번호·카드·계좌·금액·주소·인증번호·약관 동의·달력·예약 시간 React 컴포넌트 14종 문서.';
 
 export const metadata = pageMetadata({ path: '/components/', title, description });
 

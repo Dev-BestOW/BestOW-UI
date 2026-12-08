@@ -15,6 +15,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TimeSlotPicker,
   Typography,
 } from '@bestow-ui/react';
 
@@ -59,6 +60,7 @@ export function PerfBench() {
   const [selected, setSelected] = useState<string[]>([]);
   const [date, setDate] = useState('');
   const [amount, setAmount] = useState<number | null>(null);
+  const [time, setTime] = useState('');
   const allSelected = selected.length === rows.length;
 
   return (
@@ -68,6 +70,8 @@ export function PerfBench() {
       <MultiCombobox label="큰 목록 여러 개" options={options} value={cities} onValueChange={setCities} />
       <DatePicker label="날짜" value={date} onValueChange={setDate} today="2026-12-04" />
       <AmountInput label="금액" value={amount} onValueChange={setAmount} />
+      {/* 5분 간격 하루 288칸 — 칸을 아주 많이 쓰는 경우 */}
+      <TimeSlotPicker label="시간 288칸" min="00:00" max="23:55" step={5} value={time} onValueChange={setTime} />
       <Table aria-label="큰 표" size="sm">
         <TableHeader>
           <TableRow>

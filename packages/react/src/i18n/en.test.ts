@@ -13,6 +13,12 @@ describe('en', () => {
     expect(en.cancel).toBe('Cancel');
   });
 
+  it('시간 칸은 숫자 뒤에 AM·PM', () => {
+    expect(en.timeWithPeriod?.('PM', '2:30')).toBe('2:30 PM');
+    expect(en.am).toBe('AM');
+    expect(en.timeUnavailable).toBe('Unavailable');
+  });
+
   it('값이 들어가는 문구는 단수·복수와 값을 맞게 만든다', () => {
     expect(en.paginationPage?.(3)).toBe('Page 3');
     expect(en.filesSelected?.(1)).toBe('1 file selected');

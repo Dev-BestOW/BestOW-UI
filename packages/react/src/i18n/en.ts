@@ -120,4 +120,8 @@ export const en: BestowMessages = {
   dateIncomplete: 'Enter the date as YYYY-MM-DD.',
   confirm: 'Confirm',
   cancel: 'Cancel',
+  am: 'AM',
+  pm: 'PM',
+  timeUnavailable: 'Unavailable',
+  timeWithPeriod: (period, time) => `${time} ${period}`,
 };

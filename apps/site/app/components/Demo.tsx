@@ -10,6 +10,7 @@ import {
   CardNumberInput,
   CorporateNumberInput,
   DatePicker,
+  TimeSlotPicker,
   DateRangePicker,
   dateRangePresets,
   hasAllRequiredAgreements,
@@ -333,6 +334,24 @@ function DateRangeDemo() {
   );
 }
 
+const bookedTimes = new Set(['10:30', '13:00', '13:30', '16:00']);
+
+function TimeSlotDemo() {
+  const [time, setTime] = useState('');
+  return (
+    <>
+      <TimeSlotPicker
+        label="방문 시간"
+        value={time}
+        onValueChange={setTime}
+        isTimeDisabled={(t) => bookedTimes.has(t)}
+        helperText="이 데모는 10:30·13:00·13:30·16:00 을 예약된 칸으로 막았어요"
+      />
+      <Received rows={[['onValueChange 로 받은 값', time]]} />
+    </>
+  );
+}
+
 function CalendarDemo() {
   const [date, setDate] = useState('');
   return (
@@ -356,6 +375,7 @@ const demos: Record<string, () => ReactNode> = {
   'corporate-number-input': CorporateNumber,
   'date-picker': DateDemo,
   'date-range-picker': DateRangeDemo,
+  'time-slot-picker': TimeSlotDemo,
   calendar: CalendarDemo,
 };
 

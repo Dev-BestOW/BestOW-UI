@@ -34,6 +34,7 @@ import {
   Switch,
   TextField,
   Textarea,
+  TimeSlotPicker,
   Tooltip,
   Typography,
   VerificationCodeInput,
@@ -75,6 +76,7 @@ export default function InteractivePage() {
   const [card, setCard] = useState<{ digits: string; valid: boolean | null }>({ digits: '', valid: null });
   const [seats, setSeats] = useState<number | null>(1);
   const [memo, setMemo] = useState('');
+  const [visitTime, setVisitTime] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [loadingPost, setLoadingPost] = useState(false);
   const [upload, setUpload] = useState<number | null>(null);
@@ -308,10 +310,23 @@ export default function InteractivePage() {
           error={channels.length === 0}
           helperText={channels.length === 0 ? '하나 이상 골라 주세요.' : `${channels.length}개 골랐어요`}
         />
-        {/* 시간 고르기 컴포넌트가 없을 때 — 네이티브 time 입력에 레이블·도움말 연결만 붙인다 */}
+        {/* 아무 시각 입력 — 네이티브 time 입력에 레이블·도움말 연결만 붙인다(정해진 칸은 TimeSlotPicker) */}
         <FormField label="알림 받을 시각" helperText="밤 9시 이후에는 보내지 않아요">
           {(field) => <Input type="time" defaultValue="09:00" max="21:00" {...field} />}
         </FormField>
+      </Stack>
+
+      <Stack as="section" aria-label="방문 예약" gap={3} style={{ maxWidth: 480 }}>
+        <TimeSlotPicker
+          label="방문 시간"
+          min="10:00"
+          max="17:00"
+          step={60}
+          isTimeDisabled={(time) => time === '11:00' || time === '14:00'}
+          value={visitTime}
+          onValueChange={setVisitTime}
+          helperText={visitTime ? `${visitTime} 에 방문해요` : '11시·2시는 예약이 찼어요'}
+        />
       </Stack>
 
       <Stack gap={3} style={{ maxWidth: 400 }}>

@@ -54,3 +54,9 @@ test('고대비: Slider 의 채워진 범위가 보인다', async ({ page }) => 
   const range = page.locator('[data-orientation="horizontal"] > span > span').first();
   await expectSystemHighlight(range);
 });
+
+test('고대비: TimeSlotPicker 의 고른 칸이 보인다', async ({ page }) => {
+  await page.goto('/interactive');
+  await page.getByRole('radio', { name: '오후 3:00' }).check();
+  await expectSystemHighlight(page.locator('input[value="15:00"] + label'));
+});

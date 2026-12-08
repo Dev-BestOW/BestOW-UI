@@ -151,6 +151,12 @@ export interface BestowMessages {
   confirm?: string;
   /** AlertDialog 취소 버튼 — "취소" */
   cancel?: string;
+  /** TimeSlotPicker — 묶음 제목 "오전"·"오후", 마감 칸 표시 "마감" (2.3 에 추가, 선택 키) */
+  am?: string;
+  pm?: string;
+  timeUnavailable?: string;
+  /** TimeSlotPicker — 오전/오후와 칸 글자를 잇는다. 기본 "오후 2:30", 영어 "2:30 PM" (2.3 에 추가, 선택 키) */
+  timeWithPeriod?: (period: string, time: string) => string;
 }
 
 export type Messages = Partial<BestowMessages>;

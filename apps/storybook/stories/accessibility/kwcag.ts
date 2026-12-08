@@ -102,7 +102,7 @@ export const kwcag: KwcagGroup[] = [
         name: '콘텐츠 간의 구분',
         coverage: '지원',
         provided:
-          '테두리·간격 토큰, 다크 모드 그림자에 가장자리 ring, Divider. 입력 칸·체크 컨트롤 테두리는 기본으로 배경과 3:1 이상(2.0 — 토큰 border.input·inputHover·control, 라이트 5.18:1·다크 7.43:1 이상). Windows 고대비 모드에서 배경색·그림자로 보이던 상태(Switch·선택된 탭·SegmentedControl·메뉴 강조·현재 페이지·선택한 날·Progress·Slider·Stepper)를 시스템 강조색으로 다시 그린다.',
+          '테두리·간격 토큰, 다크 모드 그림자에 가장자리 ring, Divider. 입력 칸·체크 컨트롤 테두리는 기본으로 배경과 3:1 이상(2.0 — 토큰 border.input·inputHover·control, 라이트 5.18:1·다크 7.43:1 이상). Windows 고대비 모드에서 배경색·그림자로 보이던 상태(Switch·선택된 탭·SegmentedControl·메뉴 강조·현재 페이지·선택한 날·고른 시간 칸·Progress·Slider·Stepper)를 시스템 강조색으로 다시 그린다.',
         yours:
           '레이아웃에서 영역 간 간격·구분선. 직접 만든 요소는 상태를 배경색만으로 보이지 않게(테두리·글자·아이콘도 함께).',
         verified: '스토리 시각 회귀 · 고대비 E2E(forced-colors 에뮬레이션, 시스템 강조색 확인)',
