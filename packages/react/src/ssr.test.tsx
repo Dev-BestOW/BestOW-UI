@@ -54,6 +54,7 @@ import {
   Popover,
   Progress,
   RadioGroup,
+  TimeSlotPicker,
   ResidentNumberInput,
   Tag,
   TagGroup,
@@ -154,6 +155,7 @@ function Everything() {
           <MultiCombobox label="여러 개 검색" options={options} defaultValue={['a']} maxSelected={1} clearable />
           <SegmentedControl aria-label="보기" options={options} defaultValue="a" />
           <RadioGroup label="라디오" options={options} />
+          <TimeSlotPicker label="방문 시간" step={60} isTimeDisabled={(t) => t === '12:00'} defaultValue="10:00" />
           <Checkbox label="체크" />
           <Switch label="스위치" />
           <Slider label="음량" defaultValue={[40]} />

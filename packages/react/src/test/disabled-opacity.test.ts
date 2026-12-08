@@ -58,6 +58,7 @@ describe('비활성 투명도', () => {
         'Tabs',
         'Tag',
         'Textarea',
+        'TimeSlotPicker',
         'VerificationCodeInput',
       ].sort(),
     );

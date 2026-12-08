@@ -88,6 +88,10 @@ const INTERACTIONS = [
     act: (page) => page.getByRole('button', { name: '달력 열기' }).click(),
   },
   {
+    name: 'TimeSlotPicker 288칸 — 칸 고르기',
+    act: (page) => page.getByRole('radio', { name: '오후 2:30' }).click(),
+  },
+  {
     name: 'AmountInput — 숫자 입력',
     prepare: (page) => page.getByRole('textbox', { name: '금액' }).focus(),
     act: (page) => page.keyboard.press('5'),
@@ -178,6 +182,16 @@ async function measurePage(browser, url) {
 
 async function measureInteraction(browser, url, interaction) {
   const { context, page, cdp } = await newPage(browser, { throttleNetwork: false });
+  try {
+    return await runInteraction(page, cdp, url, interaction);
+  } finally {
+    await context.close();
+  }
+}
+
+async function runInteraction(page, cdp, url, interaction) {
+  // 새 조작을 더한 PR 은 base(main) 쪽에 그 요소가 없다 — 오래 기다리지 않고 실패시켜 그 조작만 건너뛴다
+  page.setDefaultTimeout(10_000);
   await page.goto(url, { waitUntil: 'load' });
   await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
   await page.waitForTimeout(300);
@@ -196,7 +210,6 @@ async function measureInteraction(browser, url, interaction) {
     }
     return Math.max(16, ...byInteraction.values());
   }, start);
-  await context.close();
   return duration;
 }
 
@@ -246,7 +259,14 @@ try {
         for (const metric of ['lcp', 'cls', 'tbt']) bucket.pages[key][metric].push(value[metric]);
       }
       for (const interaction of INTERACTIONS) {
-        const value = await measureInteraction(browser, `${target.urls.playground}/perf`, interaction);
+        let value;
+        try {
+          value = await measureInteraction(browser, `${target.urls.playground}/perf`, interaction);
+        } catch (error) {
+          // 그 쪽에 없는 조작(새로 더한 컴포넌트) — 표에는 "—" 로 나온다
+          console.log(`${target.name}: "${interaction.name}" 건너뜀 — ${String(error.message).split('\n')[0]}`);
+          continue;
+        }
         (bucket.interactions[interaction.name] ??= []).push(value);
       }
       console.log(`${target.name} ${run}/${runs} 끝`);

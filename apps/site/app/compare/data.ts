@@ -7,7 +7,8 @@ import { links, storybookHref } from '../links';
 export const checkedAt = '2026-11-17';
 
 /** /compare/ 의 게시·마지막 수정 날짜 — 쪽 머리·JSON-LD·sitemap lastmod 가 함께 쓴다 */
-export const compareDates = { published: '2026-11-17', modified: checkedAt };
+// modified: 다른 라이브러리 값은 checkedAt 그대로, 우리 칸(한국 키트 14종)만 12/8 에 고쳤다
+export const compareDates = { published: '2026-11-17', modified: '2026-12-08' };
 
 export const rows = [
   { key: 'audience', label: '누구를 위해' },
@@ -46,7 +47,7 @@ export const comparedLibraries: ComparedLibrary[] = [
       audience: { text: '한국 민간 서비스 — 대표색 하나로 내 브랜드' },
       distribution: { text: 'npm 패키지', source: { label: 'npm', href: links.npm } },
       stack: { text: 'Radix + vanilla-extract, CSS 파일 하나' },
-      koreanInputs: { text: '기본 제공(13종)', source: { label: '컴포넌트 문서', href: links.components } },
+      koreanInputs: { text: '기본 제공(14종)', source: { label: '컴포넌트 문서', href: links.components } },
       messages: { text: '한국어(영어 묶음 en 포함)' },
       a11y: {
         text: 'KWCAG 2.2 33개 항목별 대응 문서, 모든 스토리 axe CI(3개 브라우저·라이트·다크), 스크린리더 점검 기록',

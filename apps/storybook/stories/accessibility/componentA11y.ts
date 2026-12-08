@@ -181,6 +181,15 @@ export const componentA11y: ComponentA11yGroup[] = [
         yours: '조회 결과가 바뀌면 개수를 role="status" 로 알린다.',
       },
       {
+        name: 'TimeSlotPicker',
+        keyboard:
+          'Tab 으로 들어오면 고른 칸(없으면 첫 칸). 화살표(←→↑↓ 모두 다음·이전 칸 — 격자 위아래 이동은 아님)로 옮기며 고르고, 마감 칸은 건너뛴다. 네이티브 라디오라 Safari 는 끝에서 처음으로 돌지 않는다.',
+        screenReader:
+          'radiogroup(label 이 이름) 안에 "오전"·"오후" group. 칸 이름은 "오전 9:30" — 화면 글자(9:30)를 그대로 포함하고, 마감 칸은 "오후 2:30 마감" + 비활성. 마감을 색이 아닌 글자로도 보인다.',
+        yours:
+          '마감 이유가 여럿이면(지난 시각·예약 꽉 참) helperText 에 적는다. 날짜를 바꿔 고른 시각이 마감되면 값을 비우고 알린다.',
+      },
+      {
         name: 'Calendar',
         keyboard:
           '날짜 하나만 Tab 정지점. 화살표 하루/한 주, Home/End 주의 처음·끝, PageUp/PageDown 한 달, Shift+PageUp/PageDown 한 해, Enter·Space 선택.',

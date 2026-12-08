@@ -229,22 +229,26 @@ export const main = style({ paddingBottom: '5rem', '@media': { [media.md]: { pad
 
 ## 시간 고르기 (예약·배송 시간)
 
-시간 전용 컴포넌트(TimePicker)는 아직 없어요. 상황에 따라 이미 있는 컴포넌트로 충분해요 — 필요한 경우가 있으면
-[Discussions](https://github.com/Dev-BestOW/BestOW-UI/discussions)로 알려 주세요.
-
-- **정해진 시간 중 고르기(예약 슬롯·배송 시간대)** — 대부분의 예약 화면이 이 경우예요. 몇 개면 [RadioGroup](?path=/docs/components-radiogroup--docs)·[SegmentedControl](?path=/docs/components-segmentedcontrol--docs),
-  많으면 [Select](?path=/docs/components-select--docs)·[NativeSelect](?path=/docs/components-nativeselect--docs). 마감된 시간은 `disabled` 로 두고 이유를 도움말에 써요.
+- **정해진 시간 칸 중 고르기(예약·방문·배송 시간)** — 대부분의 예약 화면이 이 경우예요. [TimeSlotPicker](?path=/docs/korean-kit-timeslotpicker--docs)가
+  `min`~`max` 를 `step` 분 간격으로 칸을 만들고(또는 `times` 로 직접), 오전/오후로 묶고, 마감 칸을 `isTimeDisabled` 로 막아요 — "마감" 이 화면과 스크린리더에 함께 나와요.
+  날짜와 함께 고르면 [DatePicker](?path=/docs/korean-kit-datepicker--docs) 옆에 두고, 고른 날이 오늘이면 지난 시각을 막아요.
+  "오전 9시 ~ 12시" 같은 시간대 몇 개면 [RadioGroup](?path=/docs/components-radiogroup--docs)이 더 간단해요.
 - **아무 시각이나 입력(알림 시각·영업시간)** — [FormField](?path=/docs/components-formfield--docs) + 네이티브 `<input type="time">`. 모바일은 운영체제 시간 선택기가 뜨고,
   `min`·`max`·`step`(초 단위, 30분 = `1800`)을 줄 수 있어요. 값은 `'HH:mm'`(24시간) 문자열이라 날짜 값처럼 시간대 문제가 없어요.
   화면 표시(오전/오후)는 브라우저 언어를 따라요.
 
 ```tsx
-// 정해진 시간대
-<RadioGroup label="배송 시간" options={[
-  { value: '09-12', label: '오전 9시 ~ 12시' },
-  { value: '12-15', label: '오후 12시 ~ 3시', disabled: true, description: '마감됐어요' },
-  { value: '15-18', label: '오후 3시 ~ 6시' },
-]} value={slot} onValueChange={setSlot} />
+// 정해진 시간 칸 — 오늘이면 지난 시각과 예약된 칸을 막는다
+const now = new Date();
+const nowTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+<DatePicker label="방문일" min={today} value={date} onValueChange={setDate} />
+<TimeSlotPicker
+  label="방문 시간"
+  min="09:00" max="18:00" step={30}
+  isTimeDisabled={(t) => (date === today && t < nowTime) || booked.has(t)}
+  value={time} onValueChange={setTime}
+  name="visitTime" required
+/>
 
 // 아무 시각
 <FormField label="알림 받을 시각" helperText="밤 9시 이후에는 보내지 않아요">

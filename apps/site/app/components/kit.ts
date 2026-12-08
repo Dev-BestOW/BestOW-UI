@@ -27,13 +27,16 @@ export interface KitPage {
    * (구글: 내용이 그대로인데 날짜만 바꾸지 말 것). 소스에서 읽어 오는 절(props·키보드·스크린리더·선택 기준)이 바뀌어도 그 쪽을 고친 것이다
    */
   modified?: string;
+  /** 나중에 더한 쪽의 게시일. 없으면 kitDates.published */
+  published?: string;
 }
 
 /** 이 쪽들의 JSON-LD 날짜 — 모든 쪽을 함께 고치면 modified 를 그날로, 한 쪽만 고치면 그 쪽의 `modified` 를 */
 export const kitDates = { published: '2026-11-15', modified: '2026-11-17' };
 
 export function kitDatesFor(page: KitPage) {
-  return { published: kitDates.published, modified: page.modified ?? kitDates.modified };
+  const published = page.published ?? kitDates.published;
+  return { published, modified: page.modified ?? (page.published ? published : kitDates.modified) };
 }
 
 export const kitPages: KitPage[] = [
@@ -501,6 +504,55 @@ export function OrderSearch() {
       '빠른 선택의 기준인 "오늘" 은 today 로 고정할 수 있어요. 이 쪽의 데모는 2026-11-14 예요.',
     ],
     storybookPath: '/docs/korean-kit-daterangepicker--docs',
+  },
+  {
+    slug: 'time-slot-picker',
+    name: 'TimeSlotPicker',
+    title: 'React 예약 시간 선택 컴포넌트 — 오전/오후 칸과 마감 표시',
+    summary:
+      '예약·방문·배송 시간처럼 정해진 시간 칸 중 하나를 고르는 React 시간 선택이에요. 칸을 오전·오후로 묶고, 마감된 칸은 화면과 스크린리더에 "마감" 으로 알려요. 값은 "HH:mm" 문자열이에요.',
+    metaDescription: '예약·방문 시각을 오전·오후 칸에서 고르고 마감을 글자로 알리는 React 시간 선택 컴포넌트.',
+    problem: [
+      '예약 화면의 시간은 아무 시각이 아니라 정해진 칸이에요. input type="time" 은 마감된 시간을 막을 수 없고, 칸을 한눈에 비교할 수도 없어요.',
+      '칸을 직접 만들면 30분 간격 목록 만들기, "오후 2:30" 표기(정오는 오후 12시), 마감 칸 막기, 좁은 화면에서 줄 바꾸기를 화면마다 되풀이해요.',
+      '마감을 회색으로만 보이면 색을 구분하기 어려운 사람과 스크린리더 사용자는 왜 고를 수 없는지 몰라요. 칸을 모두 버튼으로 두면 Tab 을 수십 번 눌러야 지나가요.',
+    ],
+    code: `import { DatePicker, TimeSlotPicker } from '@bestow-ui/react';
+import { useState } from 'react';
+
+const booked = new Set(['13:00', '15:30']); // 이미 예약된 칸
+
+export function VisitTime() {
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState(''); // '14:30' — 24시간
+
+  return (
+    <>
+      <DatePicker label="방문일" value={date} onValueChange={setDate} />
+      <TimeSlotPicker
+        label="방문 시간"
+        min="09:00"
+        max="18:00"
+        step={30}
+        isTimeDisabled={(t) => booked.has(t)}
+        value={time}
+        onValueChange={setTime}
+        name="visitTime"
+        required
+      />
+    </>
+  );
+}`,
+    notes: [
+      '값은 \'HH:mm\'(24시간) 문자열이에요. 화면에는 오전/오후 묶음 아래 2:30 처럼 보이고, 스크린리더는 "오후 2:30" 으로 읽어요.',
+      '칸은 min 부터 max 까지(둘 다 포함) step 분 간격이에요. 불규칙한 칸은 times 로 직접 넘겨요.',
+      '마감 칸은 건너뛰고 화살표로 옮겨 다녀요. Tab 정지점은 하나라 칸이 많아도 한 번에 지나가요.',
+      '오늘이면 지난 시각을 막는 것은 앱이 해요 — 고른 날짜와 지금 시각을 비교해 isTimeDisabled 에 넣어요.',
+      '아무 시각이나 입력받을 때(알림 시각·영업시간)는 input type="time" 이 알맞아요.',
+      '@bestow-ui/react 2.3.0 부터 들어 있어요.',
+    ],
+    storybookPath: '/docs/korean-kit-timeslotpicker--docs',
+    published: '2026-12-08',
   },
   {
     slug: 'calendar',

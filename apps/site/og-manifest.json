@@ -26,5 +26,6 @@
   "/components/corporate-number-input/": "React 법인등록번호 입력 컴포넌트 — 하이픈 자동·검증 공식",
   "/components/date-picker/": "React 날짜 입력 컴포넌트 — 직접 입력과 한국어 달력",
   "/components/date-range-picker/": "React 기간 선택 컴포넌트 — 시작일·종료일·빠른 선택",
+  "/components/time-slot-picker/": "React 예약 시간 선택 컴포넌트 — 오전/오후 칸과 마감 표시",
   "/components/calendar/": "React 한국어 달력 컴포넌트 — 일요일 시작·공휴일 표시·키보드 이동"
 }

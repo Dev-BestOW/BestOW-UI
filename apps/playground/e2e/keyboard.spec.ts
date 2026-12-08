@@ -461,3 +461,28 @@ test('ResidentNumberInput: 앞칸을 채워도 포커스는 그대로, 뒷칸은
   await expect(front).toBeFocused();
   await expect(front).toHaveValue('900101');
 });
+
+test('TimeSlotPicker: Tab 으로 들어와 화살표로 칸을 고르고, 마감 칸은 건너뛴다(오전/오후 묶음을 넘어서도)', async ({
+  page,
+}) => {
+  await page.goto('/interactive');
+  const group = page.getByRole('radiogroup', { name: '방문 시간' });
+  const first = group.getByRole('radio', { name: '오전 10:00' });
+  await first.focus();
+  await page.keyboard.press('Space');
+  await expect(first).toBeChecked();
+  // 11:00 은 마감 — 오전 묶음을 넘어 오후 12:00 으로
+  await expect(group.getByRole('radio', { name: '오전 11:00 마감' })).toBeDisabled();
+  await page.keyboard.press('ArrowRight');
+  const noon = group.getByRole('radio', { name: '오후 12:00' });
+  await expect(noon).toBeFocused();
+  await expect(noon).toBeChecked();
+  await page.keyboard.press('ArrowDown');
+  await expect(group.getByRole('radio', { name: '오후 1:00' })).toBeChecked();
+  // 2:00 마감 → 3:00
+  await page.keyboard.press('ArrowDown');
+  await expect(group.getByRole('radio', { name: '오후 3:00' })).toBeChecked();
+  await expect(page.getByText('15:00 에 방문해요')).toBeVisible();
+  await page.keyboard.press('ArrowUp');
+  await expect(group.getByRole('radio', { name: '오후 1:00' })).toBeChecked();
+});

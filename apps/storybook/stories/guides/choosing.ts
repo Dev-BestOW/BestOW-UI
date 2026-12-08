@@ -123,7 +123,7 @@ export const choosing: ChoiceGroup[] = [
   },
   {
     group: '숫자 · 금액 · 날짜',
-    rule: '정확한 값은 입력창, 대략적인 값·범위는 Slider. 서식(쉼표·하이픈)은 컴포넌트가 맡는다.',
+    rule: '정확한 값은 입력창, 대략적인 값·범위는 Slider. 서식(쉼표·하이픈)은 컴포넌트가 맡는다. 예약 시간 칸은 TimeSlotPicker, 아무 시각은 <input type="time">.',
     items: [
       {
         name: 'NumberInput',
@@ -153,9 +153,11 @@ export const choosing: ChoiceGroup[] = [
         avoid: '생년월일처럼 먼 날짜 — 숫자 입력이 더 빠르다는 것을 안내.',
       },
       {
-        name: '시간 (전용 컴포넌트 없음)',
-        path: './?path=/docs/guides-화면-패턴--docs',
-        when: '정해진 시간대(예약·배송)는 RadioGroup·Select, 아무 시각은 FormField + <input type="time">(min·max·step). 화면 패턴 "시간 고르기" 참고.',
+        name: 'TimeSlotPicker',
+        path: docs('korean-kit-timeslotpicker'),
+        when: '정해진 시간 칸 중 하나(예약·방문·배송 시간). 오전/오후 묶음, 마감 칸은 isTimeDisabled. DatePicker 옆에 두고 오늘이면 지난 시각을 막는다.',
+        avoid:
+          '아무 시각 입력(알림 시각·영업시간 → FormField + <input type="time">), "오전 9~12시" 같은 시간대 몇 개(→ RadioGroup).',
       },
     ],
   },
