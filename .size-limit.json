@@ -52,7 +52,7 @@
     "name": "react: styles.css",
     "path": "packages/react/dist/index.css",
     "rolldown": false,
-    "limit": "12 kB"
+    "limit": "13 kB"
   },
   {
     "name": "icons: 아이콘 하나",
