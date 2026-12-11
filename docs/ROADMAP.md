@@ -100,7 +100,7 @@
   - 하지 않음: 3.0 준비·의존성 2차(대기 중).
   - 사람(효과 큰 것): bank-account 쪽 네이버 수집·Search Console 색인 요청, Cloudflare API 토큰 갱신(12/23 전).
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
-  - 빈 날(12/12~12/14): [ ] W1 react 전체 JS 한도 결정(78.65/80 kB, 여유 1.35 — **사용자 결정**, 다음 스프린트 전) · [ ] W2 E2E 가 `bestow-ui.com` 파비콘을 실제로 받다 Firefox 실패(3주 2회) → 로컬로 돌리기
+  - 빈 날(12/12~12/14): [x] W1 react 전체 JS 한도 80 → 87 kB(12/11, 브랜치 `ci/size-limit-total` — 조합과 같은 +10%) · [ ] W2 E2E 가 `bestow-ui.com` 파비콘을 실제로 받다 Firefox 실패(3주 2회) → 로컬로 돌리기
     · [ ] W3 문서 정리(11월 진행 기록 → HISTORY, 어긋난 숫자, 끝난 계획서 2개 → archive) · [ ] W4 dist/index.css 압축(brotli −1.02 kB, patch — 12/14 까지 머지되면 12/17 배포)
   - 스프린트 사이(12/31 배포 뒤): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(57 kB)
   - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범. ⑨(12/18)는 보고서 #8(`/perf` 쪽 구성 변화가 다른 조작 값을 바꿈)을 함께 본다.
@@ -249,3 +249,4 @@
 | 2026-12-11 | PR #61(CSS 크기 한도 13 kB) 머지 확인 — main CI 15개 통과, 버전 PR #54 열림(12/17 머지), npm react 2.2.0. 사용자 결정: 스프린트 날짜는 당기지 않는다(12/4 처럼 다음 스프린트를 미리 시작하지 않음) |
 | 2026-12-11 | 기준값: 스타 4 · 포크 0 · 이슈 열림 4/닫힘 0 · Discussions ?(GITHUB_TOKEN 없음) · npm 평일 중앙값(최근 28일, 배포일·다음날 제외) react 3/일(18일) · korean-utils 4/일(16일) · tokens 3/일(18일) · icons 2/일(18일) |
 | 2026-12-11 | 전체 점검(조사·보고만 — 보고서 `archive/2026-12-11-system-audit.md`): 번들 한도 여유(전체 JS 1.7%·앱 기본 2.7%), CSS 미압축(minify 하면 brotli −1.02 kB), Firefox E2E 실패 2회의 원인은 운영 사이트 파비콘 외부 요청(OpaqueResponseBlocking — 로그로 확인), css-what 경고 3건(런타임 미사용, 상위 대기), 막힘 풀림 2(jsdom 30·31 — CI Node 22.23.5, Ubuntu 26 — Playwright resolute 이미지), CI 벽시계 3.9분·재실행 0, 커버리지 react 줄 98.35·분기 91.43. 후속 W1~W10 을 "남은 일" 에 |
+| 2026-12-11 | 점검 W1: react 전체 JS 한도 80 → 87 kB(브랜치 `ci/size-limit-total`, 패키지 변화 없음 — changeset 없음). 근거: 78.65 kB 로 여유 1.35 kB(1.7%), 기능 하나에 0.3~1.03 kB(11/5 72.35 → 12/11 78.65, 5주 +6.3 kB) → 다음 스프린트 3개가 들어가면 넘음. 값은 대표 조합과 같은 규칙(현재 크기 +10% = 86.5 → 87, 여유 8.35 kB ≈ 지금 속도로 6주). 이 항목은 "큰 회귀만"(새 의존성이 통째로 딸려 오는 것) 감시 — 작은 회귀는 Button 하나·조합 항목이 잡는다. `.size-limit.json`·CLAUDE.md 명령어 절 |
