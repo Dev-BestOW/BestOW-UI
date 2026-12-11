@@ -256,7 +256,7 @@ pnpm test:stories                    # 모든 스토리를 브라우저(로컬�
 pnpm test:visual                     # 스크린샷 비교 (build-storybook 먼저). 기준 이미지는 Linux 것만 — 아래 함정 참고
 pnpm lint                            # ESLint (typescript-eslint, react-hooks, jsx-a11y, storybook)
 pnpm format / pnpm format:check      # Prettier (작은따옴표, 세미콜론, trailing comma, 120자). *.md 는 제외
-pnpm size                            # size-limit (.size-limit.json). build 먼저. 전체(80 kB, 큰 회귀만)·Button 하나·대표 조합
+pnpm size                            # size-limit (.size-limit.json). build 먼저. 전체(87 kB, 큰 회귀만 — 2026-12-11 80 → 87, 조합과 같은 +10%)·Button 하나·대표 조합
                                      # (앱 기본·폼·오버레이·한국 키트 — 현재 +10% 한도). 조합 한도를 넘으면 원인을 먼저 찾고, 올릴 땐 사용자와 결정
 pnpm build-storybook
 pnpm playground                      # http://localhost:3000 (packages 를 build 한 뒤. dist 를 쓰므로 패키지 수정 후 다시 build)
