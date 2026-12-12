@@ -321,7 +321,8 @@ playground(`pnpm --filter @bestow-ui/playground start` 또는 `exec next dev`)�
 - npm 배포를 실행하는 명령(`changeset publish`, `pnpm publish` 실제 실행)은 Claude 가 실행하지 않는다.
 - esbuild 는 압축하지 않은 CSS 에 파일마다 vanilla-extract 이름(`vanilla-extract-css-ns:…?source=<원본 base64>`)을 주석으로 남긴다 —
   styles.css 의 3/4 이 이것이었다. `tsup.config.ts` 의 `shortenCssSourceNames` 가 경로만 남기고(남으면 빌드 실패), size-limit 한도는 13 kB(2026-12-09 12 → 13, 사용자 결정).
-  CSS 크기를 잴 때는 이 처리 뒤의 dist/index.css 로 잰다.
+  CSS 크기를 잴 때는 이 처리 뒤의 dist/index.css 로 잰다. 그 뒤 `minifyCss` 가 esbuild 로 CSS 만 압축한다(2026-12-12 — JS 는 압축하지 않음, 앞 단계 소스맵을 inline 입력 소스맵으로
+  넘겨 결과 소스맵이 원본 `.css.ts` 를 가리킴, `@layer` 선언·소스맵이 빠지면 빌드 실패). esbuild 가 같은 규칙을 선택자 목록으로, `padding-*` 를 `padding` 으로 합친다.
 - **vanilla-extract 는 `.css.ts` 를 평가할 때 Storybook 의 alias 를 거치지 않고 `packages/tokens/dist` 를 읽는다.**
   토큰 값을 바꾸면 `pnpm build` 를 해야 Storybook·스토리 테스트에 반영된다 (JS import 는 src alias).
   **그래도 단위 테스트에 옛 토큰이 보이면 `rm -rf node_modules/.vitest-cache`** — vitest 5 의 모듈 캐시(루트)가 `.css.ts` 변환 결과를

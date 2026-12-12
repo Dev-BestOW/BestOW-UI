@@ -1,6 +1,6 @@
 import { vanillaExtractPlugin } from '@vanilla-extract/esbuild-plugin';
 import { defineConfig, type Options } from 'tsup';
-import { LAYER_PRELUDE_LINES, wrapInLayer } from './src/styles/cssLayer';
+import { CSS_LAYER, LAYER_PRELUDE_LINES, wrapInLayer } from './src/styles/cssLayer';
 
 type EsbuildPlugin = NonNullable<Options['esbuildPlugins']>[number];
 
@@ -86,8 +86,37 @@ async function shortenCssSourceNames() {
   }
   // 2.0: 모든 스타일을 @layer bestow 로 감싼다(src/styles/cssLayer.ts). 앞에 넣은 줄만큼 소스맵 줄을 민다
   map.mappings = ';'.repeat(LAYER_PRELUDE_LINES) + map.mappings;
-  await writeFile('dist/index.css', wrapInLayer(css));
-  await writeFile('dist/index.css.map', JSON.stringify(map));
+  const minified = await minifyCss(wrapInLayer(css), map);
+  await writeFile('dist/index.css', minified.css);
+  await writeFile('dist/index.css.map', minified.map);
+}
+
+/**
+ * dist/index.css 를 압축한다(brotli 11.85 → 약 10.8 kB, 2026-12 점검 #3). JS 는 압축하지 않으므로 tsup 의 minify 를 켜지 않고
+ * CSS 만 esbuild 로 다시 변환한다. 앞 단계의 소스맵을 inline 입력 소스맵으로 넘겨 esbuild 가 이어 붙이게 한다 — 결과 소스맵이
+ * 여전히 `src/…/*.css.ts` 를 가리킨다. `@layer` 가 빠지거나 소스맵이 원본을 잃으면 빌드를 실패시킨다(E2E css-layer.spec.ts 도 감시).
+ * Next.js·Vite 는 빌드 때 CSS 를 다시 압축하므로 그 사용자의 번들은 거의 같다 — 효과는 패키지 크기·CDN 으로 바로 쓰는 경우.
+ */
+async function minifyCss(css: string, map: object): Promise<{ css: string; map: string }> {
+  const { transform } = await import('esbuild');
+  const body = css.replace(/\/\*# sourceMappingURL=[^*]*\*\/\s*$/, '');
+  const inlineMap = Buffer.from(JSON.stringify(map)).toString('base64');
+  const result = await transform(`${body}\n/*# sourceMappingURL=data:application/json;base64,${inlineMap} */\n`, {
+    loader: 'css',
+    minify: true,
+    sourcemap: 'external',
+    sourcefile: 'index.css',
+  });
+  const sources = (JSON.parse(result.map) as { sources: string[] }).sources;
+  if (!result.code.startsWith(`@layer base,${CSS_LAYER};@layer ${CSS_LAYER}{`)) {
+    throw new Error('압축한 dist/index.css 맨 앞에 @layer 선언이 없습니다 (tsup.config.ts minifyCss)');
+  }
+  if (sources.length === 0 || !sources.every((source) => source.endsWith('.css.ts'))) {
+    throw new Error(
+      `압축한 dist/index.css 의 소스맵이 원본(.css.ts)을 가리키지 않습니다: ${sources.slice(0, 3).join(', ')}`,
+    );
+  }
+  return { css: `${result.code.trimEnd()}\n/*# sourceMappingURL=index.css.map */\n`, map: result.map };
 }
 
 /** CJS 는 지금처럼 한 파일 (require 로 서버 컴포넌트를 쓰는 경우는 드물다). dist/index.css 도 여기서 나온다. */
