@@ -1,7 +1,7 @@
 # GEO 점검 (AI 답변·검색에 얼마나 나오는지)
 
 > 검색 엔진과 AI 답변(ChatGPT·Perplexity·Gemini)이 BestOW UI 를 찾아 보여 주는지 **한 달에 한 번** 같은 방법으로 재서 아래 표에 한 줄씩 남긴다.
-> 무엇을 했는지는 [`SEO-GEO-PLAN.md`](SEO-GEO-PLAN.md). 숫자가 늘지 않으면 무엇을 바꿀지 ROADMAP 에서 정한다.
+> 무엇을 했는지는 [`archive/SEO-GEO-PLAN.md`](archive/SEO-GEO-PLAN.md). 숫자가 늘지 않으면 무엇을 바꿀지 ROADMAP 에서 정한다.
 
 ## 재는 방법
 
