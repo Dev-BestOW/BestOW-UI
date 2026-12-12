@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, test as base, type Page } from '@playwright/test';
+import { siteOrigin } from '../app/links';
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
@@ -22,8 +23,23 @@ function isBrowserNoise(text: string, finalUrl: string) {
   return text.includes('Loading failed for the <script>') && STORYBOOK.test(new URL(finalUrl).pathname);
 }
 
+/**
+ * 쪽마다 적는 파비콘(운영 절대 주소, layout.tsx). 브라우저가 페이지 밖에서 받는 것이라 아래 바깥 요청 감시에서 뺀다 —
+ * 인터넷에 나가지 않게 Firefox 는 파비콘 불러오기를 끄고 Chromium 은 이 주소를 찾지 못하게 했다(playwright.config.ts —
+ * 그 실패 콘솔 메시지는 problems 에서 뺀다). WebKit 은 파비콘을 받지 않는다.
+ */
+const SITE_FAVICON = `${siteOrigin}/icon-96.png`;
+
 export const test = base.extend<{ problems: string[] }>({
-  page: async ({ page }, provide) => {
+  page: async ({ page, baseURL }, provide) => {
+    // E2E 는 인터넷에 기대지 않는다 — 바깥 주소로 가는 요청을 모아 테스트를 실패시킨다(파비콘은 위 SITE_FAVICON).
+    // page.route 로 막지 않고 지켜보기만 한다 — route 를 켜면 브라우저 HTTP 캐시가 꺼져, 쪽을 30여 개 여는 테스트가 병렬 실행에서 30초를 넘겼다
+    const local = new URL(baseURL ?? 'http://localhost').origin;
+    const external: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (/^https?:$/.test(url.protocol) && url.origin !== local && url.href !== SITE_FAVICON) external.push(url.href);
+    });
     const goto = page.goto.bind(page);
     page.goto = async (...args) => {
       const response = await goto(...args);
@@ -37,12 +53,15 @@ export const test = base.extend<{ problems: string[] }>({
       return response;
     };
     await provide(page);
+    expect(external, '바깥 주소에 요청하지 않아야 한다').toEqual([]);
   },
   problems: [
     async ({ page }, use) => {
       const problems: string[] = [];
       page.on('console', (message) => {
         if (message.type() !== 'error' && message.type() !== 'warning') return;
+        // Chromium 은 일부러 못 찾게 한 파비콘(SITE_FAVICON)의 실패를 콘솔에 남긴다 — 그 주소의 실패만 뺀다
+        if (message.text().startsWith('Failed to load resource') && message.location().url === SITE_FAVICON) return;
         problems.push(`${message.type()}: ${message.text()}`);
       });
       page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`));

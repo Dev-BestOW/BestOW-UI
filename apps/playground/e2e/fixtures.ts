@@ -19,7 +19,16 @@ export const test = base.extend<{ problems: string[] }>({
    * (CI WebKit 에서 첫 조작이 무시되는 불안정 실패). playground Providers 가 hydration 뒤에 남기는 html[data-hydrated] 를 기다린다.
    */
   // 콜백 이름이 use 면 react-hooks 규칙이 hook 으로 오인한다 (problems 처럼 배열 안의 익명 함수는 괜찮음)
-  page: async ({ page }, provide) => {
+  page: async ({ page, baseURL }, provide) => {
+    // E2E 는 인터넷에 기대지 않는다(소개 사이트 E2E 가 운영 파비콘을 받다가 CI Firefox 에서 실패했다, 2026-12) —
+    // 바깥 주소로 가는 요청을 모아 테스트를 실패시킨다. 방문 통계 스크립트는 배포 빌드에만 들어가 여기에 없다.
+    // page.route 로 막지 않고 지켜보기만 한다 — route 를 켜면 브라우저 HTTP 캐시가 꺼져 쪽을 여럿 여는 테스트가 느려졌다
+    const local = new URL(baseURL ?? 'http://localhost').origin;
+    const external: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (/^https?:$/.test(url.protocol) && url.origin !== local) external.push(url.href);
+    });
     const goto = page.goto.bind(page);
     page.goto = async (...args) => {
       const response = await goto(...args);
@@ -27,6 +36,7 @@ export const test = base.extend<{ problems: string[] }>({
       return response;
     };
     await provide(page);
+    expect(external, '바깥 주소에 요청하지 않아야 한다').toEqual([]);
   },
   problems: [
     async ({ page }, use) => {

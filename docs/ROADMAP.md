@@ -69,6 +69,7 @@
 - [ ] 이 라이브러리로 만든 실제 서비스가 생기면 알려 주기 — README "사용 사례".
 
 ### Claude 가 확인할 것 (push·배포 뒤)
+- [ ] 12/26 무렵: W2(E2E 바깥 요청 감시·Firefox 파비콘 끔) 머지 뒤 2주 동안 CI Firefox E2E 실패·불안정이 0 인지(전에는 3주에 실패 2·불안정 1 — 한 번 통과로는 증명 안 됨), E2E 단계 시간이 고치기 전 중앙값(chromium 70·firefox 116·webkit 134 s)과 비슷한지 — `gh api` 로 job·단계 시간.
 - [ ] 12월 중순: Search Console "표준 없는 중복 페이지" 수정사항 확인 결과(11/24 접수 — 12/1 내보내기에서 3 → 5쪽, 유효성 검사 "시작됨")와 4쪽 색인 여부를 사용자에게 물어 기록. 이때 사유별 주소 목록(중복 5·대체 4·발견됨 2·크롤링됨 1)과 sitemap 으로 거른 색인 수도 받는다.
 - [x] IndexNow 첫 전송 확인(11/26): #46 배포(run 45735809452)에서 "Notify IndexNow" success·경고 annotation 0 — 바뀐 쪽은 `/korean-utils/business-number/` 하나(sitemap lastmod 11/25). 네이버 서치어드바이저에는 IndexNow 기록 메뉴가 없다(요청 › 웹 페이지 수집·검색 제외·RSS·사이트맵 제출뿐, 웹 페이지 수집 내역은 직접 요청만) — 앞으로 전송 확인은 deploy job 결과·annotation 으로만.
 - [ ] 12월 중순 Cloudflare 방문 통계 한 달치 다시 읽기(API — 사용자 토큰 `~/.config/bestow/cloudflare.env`, Account Analytics Read·12/23 만료. GraphQL `rumPageloadEventsAdaptiveGroups`, siteTag `6f3d59147f9b4a9f83b7e3e68b4719d2`). 표본 간격(sampleInterval)부터 보고 숫자를 10배 추정인지 구분.
@@ -100,7 +101,7 @@
   - 하지 않음: 3.0 준비·의존성 2차(대기 중).
   - 사람(효과 큰 것): bank-account 쪽 네이버 수집·Search Console 색인 요청, Cloudflare API 토큰 갱신(12/23 전).
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
-  - 빈 날(12/12~12/14): [x] W1 react 전체 JS 한도 80 → 87 kB(12/11, 브랜치 `ci/size-limit-total` — 조합과 같은 +10%) · [ ] W2 E2E 가 `bestow-ui.com` 파비콘을 실제로 받다 Firefox 실패(3주 2회) → 로컬로 돌리기
+  - 빈 날(12/12~12/14): [x] W1 react 전체 JS 한도 80 → 87 kB(12/11, 브랜치 `ci/size-limit-total` — 조합과 같은 +10%) · [x] W2 E2E 가 인터넷에 요청하지 않게(12/11, 브랜치 `fix/e2e-offline-favicon`)
     · [ ] W3 문서 정리(11월 진행 기록 → HISTORY, 어긋난 숫자, 끝난 계획서 2개 → archive) · [ ] W4 dist/index.css 압축(brotli −1.02 kB, patch — 12/14 까지 머지되면 12/17 배포)
   - 스프린트 사이(12/31 배포 뒤): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(57 kB)
   - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범. ⑨(12/18)는 보고서 #8(`/perf` 쪽 구성 변화가 다른 조작 값을 바꿈)을 함께 본다.
@@ -250,3 +251,4 @@
 | 2026-12-11 | 기준값: 스타 4 · 포크 0 · 이슈 열림 4/닫힘 0 · Discussions ?(GITHUB_TOKEN 없음) · npm 평일 중앙값(최근 28일, 배포일·다음날 제외) react 3/일(18일) · korean-utils 4/일(16일) · tokens 3/일(18일) · icons 2/일(18일) |
 | 2026-12-11 | 전체 점검(조사·보고만 — 보고서 `archive/2026-12-11-system-audit.md`): 번들 한도 여유(전체 JS 1.7%·앱 기본 2.7%), CSS 미압축(minify 하면 brotli −1.02 kB), Firefox E2E 실패 2회의 원인은 운영 사이트 파비콘 외부 요청(OpaqueResponseBlocking — 로그로 확인), css-what 경고 3건(런타임 미사용, 상위 대기), 막힘 풀림 2(jsdom 30·31 — CI Node 22.23.5, Ubuntu 26 — Playwright resolute 이미지), CI 벽시계 3.9분·재실행 0, 커버리지 react 줄 98.35·분기 91.43. 후속 W1~W10 을 "남은 일" 에 |
 | 2026-12-11 | 점검 W1: react 전체 JS 한도 80 → 87 kB(브랜치 `ci/size-limit-total`, 패키지 변화 없음 — changeset 없음). 근거: 78.65 kB 로 여유 1.35 kB(1.7%), 기능 하나에 0.3~1.03 kB(11/5 72.35 → 12/11 78.65, 5주 +6.3 kB) → 다음 스프린트 3개가 들어가면 넘음. 값은 대표 조합과 같은 규칙(현재 크기 +10% = 86.5 → 87, 여유 8.35 kB ≈ 지금 속도로 6주). 이 항목은 "큰 회귀만"(새 의존성이 통째로 딸려 오는 것) 감시 — 작은 회귀는 Button 하나·조합 항목이 잡는다. `.size-limit.json`·CLAUDE.md 명령어 절 |
+| 2026-12-11 | 점검 W2: E2E 가 인터넷에 요청하지 않게(브랜치 `fix/e2e-offline-favicon`, 패키지 변화 없음). 원인(CI 로그): 사이트 쪽마다 파비콘을 운영 절대 주소로 받다가 CI Firefox 가 `OpaqueResponseBlocking` 경고 → 콘솔 0 검사 실패(12/1·12/4, 재시도도 실패). 기준값: 사이트 32쪽에서 바깥 요청 32번(전부 `icon-96.png`), playground 0. 고침: 바깥 요청 감시(`page.on('request')`, site·playground — 있으면 실패, 사이트 파비콘만 예외), Firefox 는 파비콘 불러오기 끔, Chromium 은 `--host-resolver-rules` 로 운영 주소를 못 찾게(그 콘솔 실패만 뺌), WebKit 은 파비콘을 받지 않음. 처음엔 `page.route` 로 운영 주소를 테스트 서버로 돌렸으나 route 가 HTTP 캐시를 꺼 쪽 순회 테스트가 병렬 실행에서 30초를 넘김(함수 판별 2/2·정규식 2/3 실패, 고치기 전 0/6) → 버림. 확인: 변이 2개(파비콘 예외 지움 → 실패, playground 바깥 fetch → 실패), Chromium 파비콘은 `ERR_NAME_NOT_RESOLVED`(인터넷 안 나감). 사이트 E2E 전체 소요(로컬, 부하 load 14~33에서 번갈아): 고치기 전 66·67·84·65·72 s(중앙값 67) vs 후 66·106·113·54·70 s(중앙값 70), 실패 0 — 흔들림 안. CI 전후는 PR 의 E2E 단계 시간으로(고치기 전 중앙값 chromium 70·firefox 116·webkit 134 s). 로컬 부하의 주원인은 GitHub Desktop(9일째 CPU ~180%) |
