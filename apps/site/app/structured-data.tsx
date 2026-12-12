@@ -1,5 +1,5 @@
 // 구조화 데이터(JSON-LD, schema.org) — 검색 엔진·AI 답변이 쪽이 무엇인지(저장소·글·이동 경로) 알게 한다.
-// 계획: docs/SEO-GEO-PLAN.md Task 4. 주소는 canonical(seo.ts)과 같은 절대 주소로 만든다.
+// 계획: docs/archive/SEO-GEO-PLAN.md Task 4. 주소는 canonical(seo.ts)과 같은 절대 주소로 만든다.
 import { basePath, links, siteOrigin } from './links';
 import { ogImagePath } from './seo';
 

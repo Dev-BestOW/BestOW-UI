@@ -1,4 +1,4 @@
-// 한국 키트 컴포넌트 문서(/components/<slug>/) — 쪽마다 직접 쓰는 글. 계획: docs/SEO-GEO-PLAN.md.
+// 한국 키트 컴포넌트 문서(/components/<slug>/) — 쪽마다 직접 쓰는 글. 계획: docs/archive/SEO-GEO-PLAN.md.
 // props·키보드·스크린리더 절은 빌드 때 소스에서 읽어 온다(source.ts) — 여기에는 소스에 없는 글만 둔다.
 // korean-utils 함수 쪽(guides.ts)과 겹치지 않게 "입력 칸으로서의 문제"(커서·지우기·붙여넣기·키패드·알림)를 쓴다.
 // 실제 동작은 컴포넌트 소스·스토리·테스트에서 확인하고 쓴다. 동작을 바꾸면 여기도 고친다.

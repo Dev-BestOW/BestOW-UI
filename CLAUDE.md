@@ -70,7 +70,7 @@ apps/
                                파비콘은 PNG(icon-96.png)·favicon.ico — public/icon.svg 에서 `node scripts/generate-favicons.mjs`(구글 형식 목록에 SVG 없음).
                                /korean-utils/ — korean-utils 함수 문서(데이터 korean-utils/guides.ts, 직접 입력 Try.tsx, 쪽 메타 seo.ts). 코드 예시의 `호출; // 결과`
                                줄은 E2E 가 실제로 계산해 비교한다 — 함수 동작을 바꾸면 guides 도 고친다. 참고 표(Tables.tsx — 주민번호 뒷자리 첫 숫자·은행 코드)는 함수·KOREAN_BANKS 로 만들고, 은행 표 기준 달 `bankCodesCheckedAt` 은 bank.ts 주석과 같아야 한다(단위 테스트). 새 함수가 생기면 guides 에 쪽을 더한다.
-                               /components/ — 한국 키트 13쪽 정적 문서(글은 components/kit.ts, props·키보드·스크린리더·선택 기준은 빌드 때 source.ts 가 react 소스·componentA11y·choosing 에서 읽음 —
+                               /components/ — 한국 키트 14쪽 정적 문서(글은 components/kit.ts, props·키보드·스크린리더·선택 기준은 빌드 때 source.ts 가 react 소스·componentA11y·choosing 에서 읽음 —
                                못 찾으면 빌드 실패, 데모 Demo.tsx 는 오늘 고정·가짜 주소 공급자). **새 한국 키트 컴포넌트는 kit.ts 에도 넣고**, 동작·문구를 바꾸면 kit.ts 글도 고친다.
                                /changelog/ — 변경 기록(app/changelog: 빌드 때 packages/*/CHANGELOG.md 를 읽고 배포 날짜는 git 태그 `@bestow-ui/<패키지>@<버전>` 의 커밋 날짜 —
                                태그 없는 첫 버전은 CHANGELOG 에 그 제목이 들어간 커밋). 얕은 git 기록이면 빌드가 멈추므로 사이트를 빌드하는 job(ci.yml e2e·storybook.yml)은
@@ -108,7 +108,7 @@ examples/
   rulesets/main.json           main ruleset 정의(PR 필수·squash 만·필수 검사 9개·삭제/force push 금지, 우회: 관리자·release App). GitHub 에는
                                `scripts/apply-repo-settings.sh <App ID>` 로 적용(병합 설정 — squash 만·PR 제목·브랜치 자동 삭제·auto-merge — 도 함께). 사용자가 실행한다
   pull_request_template.md     PR 제목 = 커밋 제목 안내 + 기여자 확인 + 메인테이너 확인(changeset·시각 회귀·접근성 문서·공개 이름·사이트 문서·검색 메타)
-  workflows/ci.yml             PR·main, job 9개가 나란히(2026-11-20 — 한 줄로 돌던 7분 → 약 4분): check(아이콘 생성물 확인 → lint → format:check → build → size → typecheck → test)
+  workflows/ci.yml             PR·main, job 8개가 나란히(visual.yml 마지막 job 과 합쳐 필수 검사 9개. 2026-11-20 — 한 줄로 돌던 7분 → 약 4분): check(아이콘 생성물 확인 → lint → format:check → build → size → typecheck → test)
                                + stories(matrix chromium·webkit·firefox — test:stories 브라우저 렌더링 + axe 라이트·다크, chromium 은 build-storybook 도)
                                + e2e(matrix 같은 3개 — build-playground → build-site → test:e2e) + react18(pnpm overrides 로 React 18 만 쓰게 한 뒤 react 패키지 typecheck·test).
                                stories·e2e 는 Playwright Docker 이미지(`--user 1001`, 브라우저 설치 없음). 시각 회귀는 Chromium 만(visual.yml).
@@ -293,6 +293,8 @@ playground(`pnpm --filter @bestow-ui/playground start` 또는 `exec next dev`)�
 2. main 에 머지되면 release.yml 이 "chore: version packages" PR 을 만든다.
 3. 그 PR 을 머지하면 changesets 가 npm 에 배포 + git 태그 + GitHub Release.
    **버전 PR 은 정기 배포일(격주 목요일, 2026-11-19 부터 — SUPPORT.md)에만 머지한다.** 보안·심각한 버그만 예외로 바로. 작업이 끝나면 다음 배포일을 함께 알린다.
+   **배포일에 다른 PR 을 버전 PR 바로 뒤에 머지하지 않는다** — 먼저 머지한 쪽의 Release 실행이 끝난 뒤에 머지한다. 2026-12-03 에 버전 PR #35 와 Dependabot #50 을
+   16초 간격으로 머지하자, 두 번째 실행이 방금 올라간 korean-utils 0.5.1 을 registry 에서 아직 보지 못하고 다시 올리려다 `E409 Cannot publish over previously staged version` 으로 실패했다(배포 자체는 정상).
 
 버전 규칙(react·tokens 1.0 이후, semver): 기존 이름·타입·CSS 변수를 바꾸거나 지움 = **major**, 새 컴포넌트/기능/prop = minor,
 버그·내부 변경 = patch. 이름을 바꿀 때는 위 "작업 규칙" 의 deprecated 절차를 먼저 minor 로 배포한다. icons·korean-utils 는 아직 0.x(기능 = minor).
