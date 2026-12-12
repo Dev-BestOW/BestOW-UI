@@ -360,6 +360,10 @@ playground(`pnpm --filter @bestow-ui/playground start` 또는 `exec next dev`)�
   스토리 `play` 에서 Modal 이 닫힌 뒤 바깥 요소를 role 로 찾으려면 대화상자가 사라질 때까지 먼저 기다린다(닫힘 애니메이션 동안 바깥이 aria-hidden).
 - **테마를 바꾼 직후 axe 를 돌리면 색 전환(transition 120ms) 중간색으로 대비 위반이 난다** — 배경은 바로 바뀌고 글자만 전환된다.
   site·playground `e2e/fixtures.ts` 의 `axeViolations` 가 끝나는 애니메이션(`getAnimations()`, 무한 반복 제외)을 기다린 뒤 잰다(2026-11-11, CI WebKit 다크 토글 실패).
+- **E2E 는 인터넷에 요청하지 않는다**(2026-12-11) — site·playground `e2e/fixtures.ts` 의 `page` 가 바깥 주소로 가는 요청을 지켜보다(`page.on('request')`) 있으면 실패시킨다.
+  사이트 파비콘(운영 절대 주소 `https://bestow-ui.com/icon-96.png`)은 브라우저가 따로 받아 예외 — Firefox 는 불러오기를 끄고 Chromium 은 `--host-resolver-rules` 로 그 주소를 못 찾게 했다(site `playwright.config.ts`, 그 실패 콘솔 메시지만 뺌).
+  운영 파비콘을 실제로 받다가 CI Firefox 가 OpaqueResponseBlocking 경고로 두 번 실패했다. **`page.route` 로 막지 않는다** — route 를 켜면 브라우저 HTTP 캐시가 꺼져 쪽을 30여 개 여는 테스트가 병렬 실행에서 30초를 넘겼다(7번 중 5번).
+  바깥 스크립트·이미지를 쓰는 화면을 만들면 공급자(가짜)로 주입한다.
 - E2E 실패 원인은 CI 에서 `github` reporter 의 annotation 으로 남는다 — `curl https://api.github.com/repos/Dev-BestOW/BestOW-UI/check-runs/<job id>/annotations` 로 읽는다.
 - `useRef<T>(undefined)` 는 React 19 타입에서만 된다 — @types/react 18 에는 그 오버로드가 없어 CI react18 job 이 실패했다(FileUpload 타이머).
   `useRef<T | undefined>(undefined)` 로 쓴다. 로컬 확인은 ci.yml react18 job 처럼 overrides 를 붙여 install → typecheck(끝나면 원래대로).
