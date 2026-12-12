@@ -14,8 +14,8 @@
   **스프린트 날짜는 당기지 않는다(2026-12-11 사용자 결정)** — 빈 날이 생겨도 다음 스프린트 항목(바텀시트 등)을 미리 시작하지 않고, 정한 날짜에 시작한다.
   **12/11 전체 점검 끝(조사만)** — 후속 W1~W10 은 "남은 일 › Claude 가 할 일" 의 "전체 점검 후속", 근거는 `archive/2026-12-11-system-audit.md`.
   **진행(12/12):** W1 끝(PR #62 머지 — 전체 JS 한도 87 kB). W2 끝(PR #63 머지 12/12 — main CI 14개 통과). W3 끝(PR #64 머지). W4 끝(브랜치 `fix/minify-dist-css`, patch — **다음 세션 첫 일: 머지 확인**, 12/14 까지 머지되면 12/17 배포에 함께).
-  **다음: 12/15 무렵 ② 통계 읽기** — 그 전 빈 날에 할 점검 작업은 없다(W5~W10 은 12/31 배포 뒤).
-  그 뒤 12/15 ② 통계 읽기(스프린트), 12/17 배포(버전 PR #54), 12/18 ⑨ 성능 한도. W5~W10 은 12/31 배포 뒤.
+  **다음: 12/15(월) ② 통계 읽기(사용자와 정함)** — 그 전 빈 날에 할 점검 작업은 없다(W5~W10 은 12/31 배포 뒤).
+  그 뒤 12/15 ② 통계 읽기 → ③(하루 이틀 크기, 크면 다음 스프린트로), 12/17 배포(버전 PR #54)로 이번 스프린트 끝 → 다음 스프린트(12/17~12/31): 12/18 ④ 성능 한도, 바텀시트·List·ToggleGroup. W5~W10 은 12/31 배포 뒤.
   로컬 E2E·성능 측정은 부하에 민감하다 — 12/11 GitHub Desktop 이 CPU ~180% 를 쓰는 동안 쪽 순회 테스트가 30초를 넘겼다. 전후 비교는 번갈아 여러 번 재고, 결론은 CI 시간으로.
   Search Console(11/24 사용자): 4쪽(`/components/`·`/compare/`·`/korean-utils/resident-number/`·`/korean-utils/bank-account/`) 색인 생성 요청 끝, "표준 없는 중복 페이지" 수정사항 확인 접수 중(보통 2주 — 12월 중순 통계 때 결과 확인). 네이버 수집 요청도 끝(`/components/`·`/compare/` 11/17, `resident-number`·`bank-account` 11/24 — 표를 더한 뒤).
 - 2026-11-22 세션: GitHub Flow 도입(main ruleset·squash, 작업 브랜치는 Claude 가 만들고 커밋·PR 은 사용자), CI 7분 → 4.3분(PR #36·#37·#38), ④ `/changelog/`(PR #39). 블로그·velog 작업은 개인 스킬 `blog-velog`(비공개 저장소 Dev-BestOW/blog-velog-skill).
@@ -84,7 +84,7 @@
   - 1주차: [x] ① 첫 사용 점검(12/4 끝 — 진행 기록) — 빈 Next.js(App Router)·Vite 프로젝트에 **npm 배포본**(react 2.2.0)을 README·사이트 "시작 방법"만 보고 설치해
     첫 화면까지(설치·CSS 넣기·ThemeProvider·서버 컴포넌트·한국 키트 입력 하나). 막히는 곳·오류 문구를 기록하고 고친다(문서 먼저, 코드는 changeset).
     `examples/` 4개(vite·shadcn·next-starter·StackBlitz 링크)가 배포본으로 실행되는지도. 결과는 진행 기록에 "걸린 시간·막힌 곳" 으로.
-    [ ] ② 12/15 무렵 통계 읽기 — Search Console(중복 페이지 검증 결과·4쪽 색인·사유별 주소·bank-account 새 절 뒤 "○○은행 계좌번호 형식" 노출·순위)
+    [ ] ② 12/15(월) 통계 읽기 — Search Console(중복 페이지 검증 결과·4쪽 색인·사유별 주소·bank-account 새 절 뒤 "○○은행 계좌번호 형식" 노출·순위)
     + Cloudflare 한 달치(API 토큰 **12/23 만료 전**, 아래 "Claude 가 확인할 것"). `GEO-CHECK.md` Search Console 칸에도.
   - 2주차: [ ] ③ 통계로 고르는 작업 하나(②의 결과로) — 예: `/components/resident-number-input/` 평균 5.1위인데 클릭 거의 0 → 검색어와 설명·본문이 맞는지
     (제목은 바꾸지 않는다 — korean-seo). [x] ④ good first issue #31~#34 정리(12/4 — 진행 기록: 설명은 충분, 문제는 노출 → Up For Grabs 등록은 사람).
@@ -101,18 +101,18 @@
   - [x] ⑧ **처음 측정에서 느린 것 고치기**(12/4 끝 — PR #58, 진행 기록)(⑦ 결과, 로컬 4배 느린 CPU): Combobox 5,000개 목록 열기 608ms·한 글자 입력 416ms(MultiCombobox 같음), Table 500행 모두 선택 464ms,
     DatePicker 달력 열기 296ms, 소개 사이트 LCP 2.7~3.0초. 원인부터 프로파일로 확인(가설: 목록 항목을 전부 그림 — 가상화·표시 개수 제한, 달력은 첫 그리기 비용).
     결과: 입력은 고침, 사이트 LCP 는 측정 서버 문제였음, 나머지는 원인 확인 후 "알려진 동작".
-  - [ ] ⑨ **성능 한도 정하기**(12/18 무렵 — PR 성능 보고가 2주 쌓이면 회차·PR 사이 흔들림 폭을 보고, 넘으면 실패하는 한도와 필수 검사로 올릴지 정한다).
   - 하지 않음: 3.0 준비·의존성 2차(대기 중).
   - 사람(효과 큰 것): bank-account 쪽 네이버 수집·Search Console 색인 요청, Cloudflare API 토큰 갱신(12/23 전).
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
   - 빈 날(12/12~12/14): [x] W1 react 전체 JS 한도 80 → 87 kB(12/11, 브랜치 `ci/size-limit-total` — 조합과 같은 +10%) · [x] W2 E2E 가 인터넷에 요청하지 않게(12/11, 브랜치 `fix/e2e-offline-favicon`)
     · [x] W3 문서 정리(12/12, 브랜치 `docs/w3-cleanup`) · [x] W4 dist/index.css 압축(12/12, 브랜치 `fix/minify-dist-css` — 11.85 → 10.86 kB)
   - 스프린트 사이(12/31 배포 뒤): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(57 kB)
-  - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범. ⑨(12/18)는 보고서 #8(`/perf` 쪽 구성 변화가 다른 조작 값을 바꿈)을 함께 본다.
+  - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범.
 - **다음 스프린트 12/17 ~ 12/31 (2026-12-04 사용자 결정 — 1/7~ 계획을 당김, 배포 12/31 — 연말이라 1/7 로 미룰지는 그때):**
   - [ ] ① **바텀시트** — Drawer `side="bottom"` 에 손잡이·끌어 닫기·높이 맞춤(SEED·TDS·shadcn·MUI 4곳, 모바일 옵션·필터). 새 컴포넌트가 아니라 prop(minor).
   - [ ] ② **List·ListItem** — 설정·내 정보 행, 링크·버튼·Switch 를 얹는 행(HANUI·SEED·TDS(ListRow)·MUI·shadcn 5곳, DescriptionList 로는 누르는 행이 안 됨).
   - [ ] ③ (여유가 되면) **ToggleGroup**(필터 칩 여러 개 고르기·`aria-pressed` 토글, Vapor·SEED·TDS(Chip)·MUI·shadcn 5곳 — SegmentedControl 은 하나만. 지금 Tag 는 표시용).
+  - [ ] ④ **성능 한도 정하기**(12/18 무렵 — 지난 스프린트 ⑦ 성능 측정의 후속. PR 성능 보고가 2주 쌓이면 회차·PR 사이 흔들림 폭을 보고, 넘으면 실패하는 한도와 필수 검사로 올릴지 정한다. 점검 보고서 #8(`/perf` 쪽 구성 변화가 다른 조작 값을 바꿈)을 함께 본다).
 - **기본 컴포넌트 후보(뒤로):** 하단 고정 버튼(TDS BottomCTA·FixedBottomCTA, SEED·Vapor 떠 있는 버튼 — 모바일 가입·결제 화면의 "다음"; 컴포넌트로 할지 Patterns 예시로 할지 설계 때, 가상 키보드·safe-area 주의),
   결과 화면(TDS Result — 완료·실패, EmptyState 확장으로 될지 먼저 봄), RadioCard(요금제·배송 방법, Vapor), 내비게이션 틀(헤더·사이드바 — 5곳 모두지만 화면 틀이라 Patterns 조립 예시가 먼저), Rating(MUI·TDS, 요청 시).
   하지 않음: 가상·보안 키패드(TDS — 웹은 OS 키보드·보조기기·자동 완성을 써야 함), 캐러셀(접근성)·차트·명령 팔레트·크기 조절 패널·타임라인·트리·Kbd·ScrollArea — 대상(한국 서비스 입력)과 멀다.
