@@ -1,5 +1,20 @@
 # @bestow-ui/react
 
+## 2.3.0
+
+### Minor Changes
+
+- a28dbec: AlertDialog(확인 대화상자)를 추가했어요. "주문을 삭제할까요?" 처럼 되돌리기 어려운 일 앞에서 한 번 더 묻고, 처음 포커스는 "취소", 바깥을 눌러도 닫히지 않아요(`role="alertdialog"`). `onConfirm` 이 Promise 를 돌려주면 끝날 때까지 확인 버튼이 로딩으로 바뀌고, 실패하면 열린 채로 남아 다시 시도할 수 있어요. 기본 문구 키 `confirm`·`cancel` 도 더했어요.
+- afb0c02: `TimeSlotPicker` 추가 — 예약·방문·배송처럼 정해진 시간 칸 중 하나를 고르는 격자예요. `min`~`max` 를 `step` 분 간격으로 칸을 만들거나 `times` 로 직접 주고, 오전/오후로 묶고, 마감 칸은 `isTimeDisabled` 로 막아요("마감" 을 화면과 스크린리더에 함께 알림). 값은 `'HH:mm'`(24시간) 문자열이고, 칸은 네이티브 라디오라 화살표 이동·`name` 제출·`required`·`form.reset` 이 다른 폼 컴포넌트와 같아요. 새 선택 문구 키 `am`·`pm`·`timeUnavailable`·`timeWithPeriod`(`en` 에도).
+
+### Patch Changes
+
+- 80145f7: 큰 목록 검색이 빨라졌어요. `matchesKorean` 은 한글이 없는 검색어(숫자·영문)를 글자 그대로 찾아 5,000개에서 31 ms → 0.7 ms 가 됐고, Combobox·MultiCombobox 는 한 글자 입력에 거르기를 두 번 돌던 것을 한 번으로 줄였어요(성능 측정에서 입력 반응 시간 약 30% 감소). 검색 결과는 그대로예요.
+- 4d44baf: README 시작하기에 `create-next-app`·Vite 기본 템플릿에서 시작할 때 할 일(Tailwind 레이어 순서 한 줄, 템플릿 전역 스타일 정리, 배경이 화면을 채우는 설정)을 더했어요.
+- 3e369a0: `@bestow-ui/react/styles.css`(dist/index.css)를 압축해서 배포해요. 원본 122 → 103 kB, brotli 11.85 → 10.86 kB예요. 규칙·클래스·`@layer bestow` 는 그대로이고, 소스맵도 계속 원본 `.css.ts` 를 가리켜요. Next.js·Vite 처럼 빌드 때 CSS 를 다시 압축하는 환경에서는 결과 번들이 거의 같고, CDN 등으로 CSS 를 바로 불러오는 경우에 작아져요.
+- Updated dependencies [80145f7]
+  - @bestow-ui/korean-utils@0.5.2
+
 ## 2.2.0
 
 ### Minor Changes
