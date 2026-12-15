@@ -305,7 +305,7 @@ composeExtraAddress({ userSelectedType: 'J', bname: '역삼동', buildingName: '
   },
   {
     slug: 'hangul-search',
-    modified: '2026-12-06', // 만든 과정(블로그 글 링크 — blog.ts)
+    modified: '2026-12-15', // 초성을 뽑는 원리 절(Tables.tsx HangulSearchSection)
     title: '한글 초성 검색 — ㄱㅁ 으로 국민은행 찾기',
     summary: 'ㄱㅁ 처럼 초성만 쳐도, 국미 처럼 한글을 입력하는 도중이어도 목록에서 국민은행을 찾아요.',
     problem: [

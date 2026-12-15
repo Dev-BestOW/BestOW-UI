@@ -1,5 +1,5 @@
 // 함수 문서 쪽에 붙는 참고 표. 값은 korean-utils 를 불러 만든다 — 함수와 표가 어긋나지 않게(라이브러리에 없는 참고 자료만 값으로 적는다).
-import { KOREAN_BANKS, parseResidentNumber } from '@bestow-ui/korean-utils';
+import { getChoseong, KOREAN_BANKS, parseResidentNumber } from '@bestow-ui/korean-utils';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Typography } from '@bestow-ui/react';
 import { bankCodesCheckedAt } from './guides';
 
@@ -170,6 +170,91 @@ export function BankCodeTable() {
           ))}
         </TableBody>
       </Table>
+    </section>
+  );
+}
+
+/** 초성 계산 표의 예시 글자 — 첫 음절(가)·쌍자음(까)·본문 예시(국민은행)·마지막 음절(힣) */
+const choseongExamples = ['가', '까', '국', '민', '은', '행', '힣'];
+const SYLLABLE_START = 0xac00;
+
+/**
+ * "초성 검색" 으로 들어오는 개발자 검색(Search Console 2026-12)에 답하는 절 — 직접 만들 때의 원리와 놓치기 쉬운 것.
+ * 표의 초성은 getChoseong 으로 만든다(계산 칸과 함수가 어긋나면 E2E 가 잡는다)
+ */
+export function HangulSearchSection() {
+  const rows = choseongExamples.map((char) => {
+    const code = char.codePointAt(0)!;
+    const offset = code - SYLLABLE_START;
+    return {
+      char,
+      code: `U+${code.toString(16).toUpperCase()}`,
+      offset: offset.toLocaleString('ko-KR'),
+      index: Math.floor(offset / 588),
+      choseong: getChoseong(char),
+    };
+  });
+  return (
+    <section aria-labelledby="choseong-title">
+      <Typography id="choseong-title" as="h2" variant="h2" className="doc-section-title">
+        자바스크립트로 초성을 뽑는 원리
+      </Typography>
+      <Typography className="doc-text">
+        완성형 한글 11,172자(가~힣)는 유니코드에 초성 19 × 중성 21 × 종성 28 순서로 놓여 있어요. 그래서 글자 코드에서
+        가(U+AC00)를 빼고 588(중성 21 × 종성 28)로 나눈 몫이 초성 번호예요. getChoseong 은 이 번호로 ㄱ·ㄲ·ㄴ…ㅎ 19자
+        목록에서 초성을 꺼내요.
+      </Typography>
+      <Table caption="글자 코드로 초성 구하기" size="sm">
+        <TableHeader>
+          <TableRow>
+            <TableHead>글자</TableHead>
+            <TableHead>코드</TableHead>
+            <TableHead>가에서 떨어진 거리</TableHead>
+            <TableHead>588 로 나눈 몫</TableHead>
+            <TableHead>초성</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.char}>
+              <TableCell>{row.char}</TableCell>
+              <TableCell>{row.code}</TableCell>
+              <TableCell>{row.offset}</TableCell>
+              <TableCell>{row.index}</TableCell>
+              <TableCell>{row.choseong}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <Typography as="h3" variant="h3" className="doc-subsection-title">
+        직접 만들 때 놓치기 쉬운 것
+      </Typography>
+      <ul className="doc-notes">
+        <li>
+          <Typography>
+            초성 목록에는 쌍자음(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)이 제자리에 끼어 19자예요. ㄱ부터 ㅎ까지 14자로 적으면 번호가 밀려
+            엉뚱한 초성이 나와요.
+          </Typography>
+        </li>
+        <li>
+          <Typography>
+            키보드로 치는 ㄱ은 호환 자모(U+3131)이고, 같은 모양의 첫가끝 자모 ᄀ(U+1100)는 다른 글자예요. 비교할 때는
+            같은 범위의 글자를 써야 해요. getChoseong 은 호환 자모를 돌려줘요.
+          </Typography>
+        </li>
+        <li>
+          <Typography>
+            NFD 로 나뉜 한글(macOS 에서 만든 파일 이름 등)은 음절 하나가 첫가끝 자모 여러 개라 위 계산에 걸리지 않아요.
+            matchesKorean 도 이런 글자는 찾지 못하니, 검색 전에 text.normalize(&apos;NFC&apos;) 로 합쳐요.
+          </Typography>
+        </li>
+        <li>
+          <Typography>
+            초성만 비교하면 입력하는 도중의 글자(국미·한)에서 목록이 깜빡여요. matchesKorean 은 검색어의 마지막 글자만
+            받침을 아직 안 친 글자로, 또는 받침을 다음 글자의 첫소리로 보고 비교해요.
+          </Typography>
+        </li>
+      </ul>
     </section>
   );
 }

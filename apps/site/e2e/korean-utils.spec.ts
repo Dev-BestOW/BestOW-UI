@@ -125,6 +125,17 @@ test('주민등록번호 뒷자리 첫 숫자 표', async ({ page }) => {
     await expect(table.getByRole('row', { name, exact: true })).toBeVisible();
 });
 
+test('초성 검색 쪽: 초성 계산 표', async ({ page }) => {
+  await page.goto(`${LIST}hangul-search/`);
+  const section = page.getByRole('region', { name: '자바스크립트로 초성을 뽑는 원리' });
+  const table = section.getByRole('table', { name: '글자 코드로 초성 구하기' });
+  await expect(table.getByRole('row')).toHaveCount(8);
+  // 초성 칸은 getChoseong 으로 만든다 — 계산(거리 ÷ 588)과 함수가 어긋나면 여기서 드러난다(손으로 적은 기대값)
+  for (const name of ['가 U+AC00 0 0 ㄱ', '까 U+AE4C 588 1 ㄲ', '민 U+BBFC 4,092 6 ㅁ', '힣 U+D7A3 11,171 18 ㅎ'])
+    await expect(table.getByRole('row', { name, exact: true })).toBeVisible();
+  await expect(section.getByText("text.normalize('NFC')")).toBeVisible();
+});
+
 test('sitemap.xml 에 모든 함수 문서가 있다', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   for (const path of pages) expect(xml).toContain(`<loc>https://bestow-ui.com${path}</loc>`);
