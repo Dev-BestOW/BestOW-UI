@@ -14,8 +14,8 @@
   **스프린트 날짜는 당기지 않는다(2026-12-11 사용자 결정)** — 빈 날이 생겨도 다음 스프린트 항목(바텀시트 등)을 미리 시작하지 않고, 정한 날짜에 시작한다.
   **12/11 전체 점검 끝(조사만)** — 후속 W1~W10 은 "남은 일 › Claude 가 할 일" 의 "전체 점검 후속", 근거는 `archive/2026-12-11-system-audit.md`.
   **진행(12/12):** W1 끝(PR #62 머지 — 전체 JS 한도 87 kB). W2 끝(PR #63 머지 12/12 — main CI 14개 통과). W3 끝(PR #64 머지). W4 끝(브랜치 `fix/minify-dist-css`, patch — **다음 세션 첫 일: 머지 확인**, 12/14 까지 머지되면 12/17 배포에 함께).
-  **다음: 12/15 무렵 ② 통계 읽기** — 그 전 빈 날에 할 점검 작업은 없다(W5~W10 은 12/31 배포 뒤).
-  그 뒤 12/15 ② 통계 읽기(스프린트), 12/17 배포(버전 PR #54), 12/18 ⑨ 성능 한도. W5~W10 은 12/31 배포 뒤.
+  **다음: 12/15(월) ② 통계 읽기(사용자와 정함)** — 그 전 빈 날에 할 점검 작업은 없다(W5~W10 은 12/31 배포 뒤).
+  그 뒤 12/15 ② 통계 읽기 → ③(하루 이틀 크기, 크면 다음 스프린트로), 12/17 배포(버전 PR #54)로 이번 스프린트 끝 → 다음 스프린트(12/17~12/31): 12/18 ④ 성능 한도, 바텀시트·List·ToggleGroup. W5~W10 은 12/31 배포 뒤.
   로컬 E2E·성능 측정은 부하에 민감하다 — 12/11 GitHub Desktop 이 CPU ~180% 를 쓰는 동안 쪽 순회 테스트가 30초를 넘겼다. 전후 비교는 번갈아 여러 번 재고, 결론은 CI 시간으로.
   Search Console(11/24 사용자): 4쪽(`/components/`·`/compare/`·`/korean-utils/resident-number/`·`/korean-utils/bank-account/`) 색인 생성 요청 끝, "표준 없는 중복 페이지" 수정사항 확인 접수 중(보통 2주 — 12월 중순 통계 때 결과 확인). 네이버 수집 요청도 끝(`/components/`·`/compare/` 11/17, `resident-number`·`bank-account` 11/24 — 표를 더한 뒤).
 - 2026-11-22 세션: GitHub Flow 도입(main ruleset·squash, 작업 브랜치는 Claude 가 만들고 커밋·PR 은 사용자), CI 7분 → 4.3분(PR #36·#37·#38), ④ `/changelog/`(PR #39). 블로그·velog 작업은 개인 스킬 `blog-velog`(비공개 저장소 Dev-BestOW/blog-velog-skill).
@@ -74,7 +74,7 @@
 
 ### Claude 가 확인할 것 (push·배포 뒤)
 - [ ] 12/26 무렵: W2(E2E 바깥 요청 감시·Firefox 파비콘 끔) 머지 뒤 2주 동안 CI Firefox E2E 실패·불안정이 0 인지(전에는 3주에 실패 2·불안정 1 — 한 번 통과로는 증명 안 됨), E2E 단계 시간이 고치기 전 중앙값(chromium 70·firefox 116·webkit 134 s)과 비슷한지 — `gh api` 로 job·단계 시간.
-- [ ] 12월 중순: Search Console "표준 없는 중복 페이지" 수정사항 확인 결과(11/24 접수 — 12/1 내보내기에서 3 → 5쪽, 유효성 검사 "시작됨")와 4쪽 색인 여부를 사용자에게 물어 기록. 이때 사유별 주소 목록(중복 5·대체 4·발견됨 2·크롤링됨 1)과 sitemap 으로 거른 색인 수도 받는다.
+- [x] 12월 중순(12/15 끝 — 진행 기록): Search Console "표준 없는 중복 페이지" 수정사항 확인 결과(11/24 접수 — 12/1 내보내기에서 3 → 5쪽, 유효성 검사 "시작됨")와 4쪽 색인 여부를 사용자에게 물어 기록. 이때 사유별 주소 목록(중복 5·대체 4·발견됨 2·크롤링됨 1)과 sitemap 으로 거른 색인 수도 받는다.
 - [x] IndexNow 첫 전송 확인(11/26): #46 배포(run 45735809452)에서 "Notify IndexNow" success·경고 annotation 0 — 바뀐 쪽은 `/korean-utils/business-number/` 하나(sitemap lastmod 11/25). 네이버 서치어드바이저에는 IndexNow 기록 메뉴가 없다(요청 › 웹 페이지 수집·검색 제외·RSS·사이트맵 제출뿐, 웹 페이지 수집 내역은 직접 요청만) — 앞으로 전송 확인은 deploy job 결과·annotation 으로만.
 - [x] 12월 중순 Cloudflare 방문 통계 한 달치 다시 읽기(12/15 끝 — 진행 기록. 표본 44건뿐이라 다음은 토큰을 새로 만들 때만)(API — 사용자 토큰 `~/.config/bestow/cloudflare.env`, Account Analytics Read·12/23 만료. GraphQL `rumPageloadEventsAdaptiveGroups`, siteTag `6f3d59147f9b4a9f83b7e3e68b4719d2`). 표본 간격(sampleInterval)부터 보고 숫자를 10배 추정인지 구분.
 
@@ -84,7 +84,7 @@
   - 1주차: [x] ① 첫 사용 점검(12/4 끝 — 진행 기록) — 빈 Next.js(App Router)·Vite 프로젝트에 **npm 배포본**(react 2.2.0)을 README·사이트 "시작 방법"만 보고 설치해
     첫 화면까지(설치·CSS 넣기·ThemeProvider·서버 컴포넌트·한국 키트 입력 하나). 막히는 곳·오류 문구를 기록하고 고친다(문서 먼저, 코드는 changeset).
     `examples/` 4개(vite·shadcn·next-starter·StackBlitz 링크)가 배포본으로 실행되는지도. 결과는 진행 기록에 "걸린 시간·막힌 곳" 으로.
-    [ ] ② 12/15 무렵 통계 읽기 — Search Console(중복 페이지 검증 결과·4쪽 색인·사유별 주소·bank-account 새 절 뒤 "○○은행 계좌번호 형식" 노출·순위)
+    [x] ② 12/15(월) 통계 읽기(12/15 끝 — 진행 기록. ③ 은 hangul-search 쪽 보강으로 고름) — Search Console(중복 페이지 검증 결과·4쪽 색인·사유별 주소·bank-account 새 절 뒤 "○○은행 계좌번호 형식" 노출·순위)
     + Cloudflare 한 달치(API 토큰 **12/23 만료 전**, 아래 "Claude 가 확인할 것"). `GEO-CHECK.md` Search Console 칸에도.
   - 2주차: [ ] ③ 통계로 고르는 작업 하나(②의 결과로) — 예: `/components/resident-number-input/` 평균 5.1위인데 클릭 거의 0 → 검색어와 설명·본문이 맞는지
     (제목은 바꾸지 않는다 — korean-seo). [x] ④ good first issue #31~#34 정리(12/4 — 진행 기록: 설명은 충분, 문제는 노출 → Up For Grabs 등록은 사람).
@@ -101,18 +101,18 @@
   - [x] ⑧ **처음 측정에서 느린 것 고치기**(12/4 끝 — PR #58, 진행 기록)(⑦ 결과, 로컬 4배 느린 CPU): Combobox 5,000개 목록 열기 608ms·한 글자 입력 416ms(MultiCombobox 같음), Table 500행 모두 선택 464ms,
     DatePicker 달력 열기 296ms, 소개 사이트 LCP 2.7~3.0초. 원인부터 프로파일로 확인(가설: 목록 항목을 전부 그림 — 가상화·표시 개수 제한, 달력은 첫 그리기 비용).
     결과: 입력은 고침, 사이트 LCP 는 측정 서버 문제였음, 나머지는 원인 확인 후 "알려진 동작".
-  - [ ] ⑨ **성능 한도 정하기**(12/18 무렵 — PR 성능 보고가 2주 쌓이면 회차·PR 사이 흔들림 폭을 보고, 넘으면 실패하는 한도와 필수 검사로 올릴지 정한다).
   - 하지 않음: 3.0 준비·의존성 2차(대기 중).
   - 사람(효과 큰 것): bank-account 쪽 네이버 수집·Search Console 색인 요청, Cloudflare API 토큰 갱신(12/23 전).
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
   - 빈 날(12/12~12/14): [x] W1 react 전체 JS 한도 80 → 87 kB(12/11, 브랜치 `ci/size-limit-total` — 조합과 같은 +10%) · [x] W2 E2E 가 인터넷에 요청하지 않게(12/11, 브랜치 `fix/e2e-offline-favicon`)
     · [x] W3 문서 정리(12/12, 브랜치 `docs/w3-cleanup`) · [x] W4 dist/index.css 압축(12/12, 브랜치 `fix/minify-dist-css` — 11.85 → 10.86 kB)
   - 스프린트 사이(12/31 배포 뒤): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(57 kB)
-  - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범. ⑨(12/18)는 보고서 #8(`/perf` 쪽 구성 변화가 다른 조작 값을 바꿈)을 함께 본다.
+  - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범.
 - **다음 스프린트 12/17 ~ 12/31 (2026-12-04 사용자 결정 — 1/7~ 계획을 당김, 배포 12/31 — 연말이라 1/7 로 미룰지는 그때):**
   - [ ] ① **바텀시트** — Drawer `side="bottom"` 에 손잡이·끌어 닫기·높이 맞춤(SEED·TDS·shadcn·MUI 4곳, 모바일 옵션·필터). 새 컴포넌트가 아니라 prop(minor).
   - [ ] ② **List·ListItem** — 설정·내 정보 행, 링크·버튼·Switch 를 얹는 행(HANUI·SEED·TDS(ListRow)·MUI·shadcn 5곳, DescriptionList 로는 누르는 행이 안 됨).
   - [ ] ③ (여유가 되면) **ToggleGroup**(필터 칩 여러 개 고르기·`aria-pressed` 토글, Vapor·SEED·TDS(Chip)·MUI·shadcn 5곳 — SegmentedControl 은 하나만. 지금 Tag 는 표시용).
+  - [ ] ④ **성능 한도 정하기**(12/18 무렵 — 지난 스프린트 ⑦ 성능 측정의 후속. PR 성능 보고가 2주 쌓이면 회차·PR 사이 흔들림 폭을 보고, 넘으면 실패하는 한도와 필수 검사로 올릴지 정한다. 점검 보고서 #8(`/perf` 쪽 구성 변화가 다른 조작 값을 바꿈)을 함께 본다).
 - **기본 컴포넌트 후보(뒤로):** 하단 고정 버튼(TDS BottomCTA·FixedBottomCTA, SEED·Vapor 떠 있는 버튼 — 모바일 가입·결제 화면의 "다음"; 컴포넌트로 할지 Patterns 예시로 할지 설계 때, 가상 키보드·safe-area 주의),
   결과 화면(TDS Result — 완료·실패, EmptyState 확장으로 될지 먼저 봄), RadioCard(요금제·배송 방법, Vapor), 내비게이션 틀(헤더·사이드바 — 5곳 모두지만 화면 틀이라 Patterns 조립 예시가 먼저), Rating(MUI·TDS, 요청 시).
   하지 않음: 가상·보안 키패드(TDS — 웹은 OS 키보드·보조기기·자동 완성을 써야 함), 캐러셀(접근성)·차트·명령 팔레트·크기 조절 패널·타임라인·트리·Kbd·ScrollArea — 대상(한국 서비스 입력)과 멀다.
@@ -179,3 +179,5 @@
 | 2026-12-12 | 점검 W4 dist/index.css 압축(브랜치 `fix/minify-dist-css`, react patch): `tsup.config.ts` `minifyCss` — @layer 로 감싼 뒤 esbuild 로 CSS 만 압축(JS 는 그대로), 앞 단계 소스맵을 inline 입력 소스맵으로 넘겨 이어 붙임. react devDependency 에 esbuild ^0.28.2(tsup 이 쓰는 것과 같은 버전). styles.css 원본 122 → 103 kB, brotli 11.85 → 10.86 kB(한도 13 kB 여유 1.15 → 2.14). 확인: 압축 전후 클래스 555·@media 43·forced-colors 13·keyframes 19·CSS 변수 122 같음(같은 규칙 11개가 선택자 목록 9개로 합쳐짐), 소스맵 선언 2,273개 모두 원본 같은 규칙을 가리킴(`padding-*` → `padding` 합침 때문에 줄은 최대 6줄 차이), 일부러 망가뜨리면 두 빌드 검사(@layer·소스맵)가 실패. 검증 전체 통과(E2E css-layer 3개 포함). Next.js·Vite 는 CSS 를 다시 압축하므로 그 사용자 번들 차이는 확인하지 않음(가설: 거의 없음) |
 | 2026-12-15 | 기준값: 스타 4 · 포크 0 · 이슈 열림 4/닫힘 0 · Discussions ?(GITHUB_TOKEN 없음) · npm 평일 중앙값(최근 28일, 배포일·다음날 제외) react 3/일(18일) · korean-utils 5/일(16일) · tokens 3/일(18일) · icons 3/일(18일) |
 | 2026-12-15 | ② 통계 읽기 — Cloudflare(GraphQL, 11/15~12/14): 모든 행 sampleInterval 10 → 받은 기록 44건(대시보드 440 은 10배 추정), 기록이 있는 날 14/30. 쪽: `/storybook/` 19 · `/` 11 · 키트·함수 문서 쪽 합쳐 10(corporate-number-input·korean-amount·phone-number 각 2) · `/compare/`·`/components/` 각 1 · playground 3. 유입: 직접 24 · 사이트 안 이동 14 · google 4 · 네이버 모바일 1 · github 1(AI·velog·블로그 0). 나라·기기: 한국 데스크톱 24 · 한국 모바일 6 · 독일 7 · 미국 3 · 중국 2 · 싱가포르 2. 11/23(10일 27건)보다 하루 기록이 줄었고, 쪽을 고를 근거는 여전히 못 됨 → ③ 은 Search Console 실적으로 고른다. 새로 보인 것: 검색 유입(google 4·네이버 1)이 생김, 모바일 6건 |
+| 2026-12-15 | ② 통계 읽기 — Search Console 실적(지난 28일, 데이터 12/12 까지. 3개월 내보내기도 같음 — 11/16 부터 집계): 노출 458·클릭 9(12/1 기록 160·3 → 약 2.9배), 하루 노출 11/30~12/12 평균 23(11/16~29 평균 11). 한국 425·모바일 171·데스크톱 279. 쪽: bank-account 152회 15.1위(12/1 48회 22.5위 — 12/3 "은행마다 형식이 다른 이유" 절 뒤 늘어남, 클릭 1) · resident-number 113회 10.5위 클릭 0(32 → 113) · `/` 73회 · resident-number-input 49회 4.8위 클릭 0(12/1 43회 5.1위 — 2주 동안 6회만 늚) · `/compare/` 11회 3위 클릭 2. 검색어: `bestow` 60회 8.9위(Bestow Inc 와 겹침) · "○○은행 계좌번호 형식" 11개 은행 합쳐 55회 9~11위 클릭 0 · 주민번호 앞자리·성별 류 약 20회 6~58위 · 토스뱅크·은행 코드 류 15회 20~71위 · 개발자 검색어는 "초성 검색" 3회(12·41위)·"카카오 우편번호" 3회(19위)·"koa vs chakra ui" 1회뿐. 색인은 아래 줄 |
+| 2026-12-15 | ② 통계 읽기 — Search Console 색인(사용자, 12/15): 색인됨 32 · 안 됨 17. sitemap 으로 거르면 색인 30 · 안 됨 0(4쪽 `/components/`·`/compare/`·resident-number·bank-account 모두 sitemap 에 있어 색인됨 — URL 검사 생략. 지금 sitemap 은 31주소, 하나 차이는 Search Console 이 읽은 sitemap 이 12/8 TimeSlotPicker 쪽 전 것이라고 봄 — 가설). 안 됨 17 사유: 표준 없는 중복 5(모두 Storybook `iframe.html` — 최종 크롤링 11/17~19, #40 noindex(11/23) 뒤 다시 크롤링되지 않음 → 다음 크롤링에서 noindex 제외로 바뀔 것, 할 일 없음) · 대체 페이지(표준 태그) 4(Storybook `?path=` 문서 — 정상) · noindex 4(playground — 의도, layout `robots.index: false`) · 리디렉션 3(http·www — 정상) · 크롤링됨-색인 안 됨 1(`/ai/bestow-ui.mdc` — 검색 대상 아님). 12/1(중복 5·대체 4·발견됨 2·크롤링됨 1)에서 "발견됨 2" 가 사라짐. 고칠 것 없음 |
