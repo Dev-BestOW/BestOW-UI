@@ -353,6 +353,12 @@ body {
   margin-bottom: var(--bestow-space-4);
 }
 
+/* 절 안의 소제목 — 표·목록 바로 뒤에 오므로 위를 띄운다 */
+.doc-subsection-title {
+  margin-top: var(--bestow-space-6);
+  margin-bottom: var(--bestow-space-3);
+}
+
 .doc-text {
   margin-bottom: var(--bestow-space-3);
 }
