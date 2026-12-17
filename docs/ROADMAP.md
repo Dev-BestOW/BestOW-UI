@@ -6,7 +6,7 @@
 >
 > **갱신 규칙:** 작업을 끝내면 "남은 일" 을 고치고 맨 아래 "진행 기록" 에 한 줄 추가한다. 끝난 항목의 상세 메모는 ROADMAP-HISTORY 로 옮기고 여기에는 남기지 않는다.
 
-## 🔁 다음 세션 시작하기 (인수인계 — 2026-12-12 기준)
+## 🔁 다음 세션 시작하기 (인수인계 — 2026-12-17 기준)
 
 **지금 상태**
 - **2026-11-23 세션:** ③ 방문 통계(Cloudflare API — 10% 표본이라 신호 부족) → Search Console 실적·색인으로 ⑥ 고름. PR #40 Storybook `iframe.html` noindex·indexifembedded, PR #41 함수 문서 주민번호 뒷자리 표·은행 코드표 기준 달·쪽별 `modified`. 개인 스킬 korean-seo 0.5.1(색인 사유별 대응·iframe noindex)로 정리·설치.
@@ -16,11 +16,12 @@
   **진행(12/12):** W1 끝(PR #62 머지 — 전체 JS 한도 87 kB). W2 끝(PR #63 머지 12/12 — main CI 14개 통과). W3 끝(PR #64 머지). W4 끝(브랜치 `fix/minify-dist-css`, patch — **다음 세션 첫 일: 머지 확인**, 12/14 까지 머지되면 12/17 배포에 함께).
   **다음: 12/15(월) ② 통계 읽기(사용자와 정함)** — 그 전 빈 날에 할 점검 작업은 없다(W5~W10 은 12/31 배포 뒤).
   그 뒤 12/15 ② 통계 읽기 → ③(하루 이틀 크기, 크면 다음 스프린트로), 12/17 배포(버전 PR #54)로 이번 스프린트 끝 → 다음 스프린트(12/17~12/31): 12/18 ④ 성능 한도, 바텀시트·List·ToggleGroup. W5~W10 은 12/31 배포 뒤.
+  **12/17 배포 끝**(react 2.3.0·korean-utils 0.5.2, 진행 기록). **다음: 다음 스프린트 ① 바텀시트(설계부터) · 12/18 ④ 성능 한도.** Dependabot css-what 업데이트가 main push 마다 실패로 남는다 — 상위(`@vanilla-extract/css` 가 `css-what ^6.1.0`)가 고치기 전엔 못 고침, W5 에서 overrides 시도(그 전까지 무시).
   로컬 E2E·성능 측정은 부하에 민감하다 — 12/11 GitHub Desktop 이 CPU ~180% 를 쓰는 동안 쪽 순회 테스트가 30초를 넘겼다. 전후 비교는 번갈아 여러 번 재고, 결론은 CI 시간으로.
   Search Console(11/24 사용자): 4쪽(`/components/`·`/compare/`·`/korean-utils/resident-number/`·`/korean-utils/bank-account/`) 색인 생성 요청 끝, "표준 없는 중복 페이지" 수정사항 확인 접수 중(보통 2주 — 12월 중순 통계 때 결과 확인). 네이버 수집 요청도 끝(`/components/`·`/compare/` 11/17, `resident-number`·`bank-account` 11/24 — 표를 더한 뒤).
 - 2026-11-22 세션: GitHub Flow 도입(main ruleset·squash, 작업 브랜치는 Claude 가 만들고 커밋·PR 은 사용자), CI 7분 → 4.3분(PR #36·#37·#38), ④ `/changelog/`(PR #39). 블로그·velog 작업은 개인 스킬 `blog-velog`(비공개 저장소 Dev-BestOW/blog-velog-skill).
 - 2026-11-20 세션: 첫 정기 배포 확인, 스프린트 ①② 끝, 네이버·구글 검색 기준 점검 → 개인 스킬 `korean-seo`(GitHub Dev-BestOW/korean-seo-skill, 설치됨)로 정리. 사이트·블로그 작업은 이 스킬 기준. **다음: 11/21 방문 통계(③)**. 구글 기준 남은 3건은 11/20 끝(배포 뒤 Search Console 에서 파비콘·사이트 이름 반영 확인 — 며칠~몇 주).
-- npm: react 2.2.0 · tokens 2.2.0(react 와 linked) · korean-utils 0.5.1 · icons 0.2.1 (12/3 배포 확인, 12/4). 다음 배포 12/17.
+- npm: react 2.3.0 · tokens 2.2.0(react 와 linked, 바뀐 것 없어 안 올림) · korean-utils 0.5.2 · icons 0.2.1 (12/17 배포 확인). 다음 배포 12/31(연말이라 1/7 로 미룰지는 그때).
 - **배포 주기: 격주 목요일**(11/19 → 12/3 → 12/17, SUPPORT.md). 보안·심각한 버그만 바로 patch. 작업을 끝내면 다음 배포일을 함께 알린다.
 - 방향(2026-11-11 결정): 기능보다 **발견 → 신뢰 → 첫 사용** 경로. 새 컴포넌트는 외부 요청이 생길 때까지 미룬다 → **2026-12-04 수정: 외부 요청을 기다리는 것은 한국 키트(한국 서비스 전용 입력)만, 다른 DS 가 대부분 갖춘 기본 컴포넌트는 요청 없이 추가해도 된다**(근거: 12/4 벤치마크 비교, 아래 다음 스프린트). 사용자 유치 플랜 23~30번은 Claude 몫을 모두 끝냈다(상세는 ROADMAP-HISTORY).
 - 기준값(2026-11-15): 스타 4 · 포크 0 · 외부 이슈 0(good first issue #31~#34 는 직접 등록) · npm 평일 react 14/일. 방문 통계(Cloudflare Web Analytics)는 11/14 부터 집계 — **일주일 쌓이면 읽히는 문서·유입 경로를 보고 다음 작업을 고른다.**
@@ -182,3 +183,4 @@
 | 2026-12-15 | ② 통계 읽기 — Search Console 실적(지난 28일, 데이터 12/12 까지. 3개월 내보내기도 같음 — 11/16 부터 집계): 노출 458·클릭 9(12/1 기록 160·3 → 약 2.9배), 하루 노출 11/30~12/12 평균 23(11/16~29 평균 11). 한국 425·모바일 171·데스크톱 279. 쪽: bank-account 152회 15.1위(12/1 48회 22.5위 — 12/3 "은행마다 형식이 다른 이유" 절 뒤 늘어남, 클릭 1) · resident-number 113회 10.5위 클릭 0(32 → 113) · `/` 73회 · resident-number-input 49회 4.8위 클릭 0(12/1 43회 5.1위 — 2주 동안 6회만 늚) · `/compare/` 11회 3위 클릭 2. 검색어: `bestow` 60회 8.9위(Bestow Inc 와 겹침) · "○○은행 계좌번호 형식" 11개 은행 합쳐 55회 9~11위 클릭 0 · 주민번호 앞자리·성별 류 약 20회 6~58위 · 토스뱅크·은행 코드 류 15회 20~71위 · 개발자 검색어는 "초성 검색" 3회(12·41위)·"카카오 우편번호" 3회(19위)·"koa vs chakra ui" 1회뿐. 색인은 아래 줄 |
 | 2026-12-15 | ② 통계 읽기 — Search Console 색인(사용자, 12/15): 색인됨 32 · 안 됨 17. sitemap 으로 거르면 색인 30 · 안 됨 0(4쪽 `/components/`·`/compare/`·resident-number·bank-account 모두 sitemap 에 있어 색인됨 — URL 검사 생략. 지금 sitemap 은 31주소, 하나 차이는 Search Console 이 읽은 sitemap 이 12/8 TimeSlotPicker 쪽 전 것이라고 봄 — 가설). 안 됨 17 사유: 표준 없는 중복 5(모두 Storybook `iframe.html` — 최종 크롤링 11/17~19, #40 noindex(11/23) 뒤 다시 크롤링되지 않음 → 다음 크롤링에서 noindex 제외로 바뀔 것, 할 일 없음) · 대체 페이지(표준 태그) 4(Storybook `?path=` 문서 — 정상) · noindex 4(playground — 의도, layout `robots.index: false`) · 리디렉션 3(http·www — 정상) · 크롤링됨-색인 안 됨 1(`/ai/bestow-ui.mdc` — 검색 대상 아님). 12/1(중복 5·대체 4·발견됨 2·크롤링됨 1)에서 "발견됨 2" 가 사라짐. 고칠 것 없음 |
 | 2026-12-15 | ③ hangul-search 쪽 보강(브랜치 `docs/hangul-search-guide`, 사이트만 — changeset 없음). 고른 이유: Search Console 에 걸린 쪽 가운데 개발자 검색어("초성 검색" 12·41위)가 들어오는 곳이 여기뿐(은행·주민번호 쪽 노출은 일반인 검색어, 12/3 고친 효과가 쌓이는 중이라 건드리지 않음). 더한 것: "자바스크립트로 초성을 뽑는 원리" 절 — 유니코드 배치(19×21×28, 588 로 나눈 몫), getChoseong 으로 만든 계산 표 7글자(가·까·국민은행·힣), 직접 만들 때 놓치기 쉬운 것 4가지(쌍자음 19자·호환 자모 U+3131 과 첫가끝 U+1100·NFD 글자는 normalize('NFC') — matchesKorean 도 못 찾음을 빌드본으로 확인·입력 중 글자). 제목·설명은 그대로, `modified` 12/15. E2E 표 검사 1개 |
+| 2026-12-17 | 정기 배포: 머지 전 PR #54 head 를 따로 빌드해 확인(size 통과, pack 한 tarball 을 빈 프로젝트에 설치 — AlertDialog·TimeSlotPicker ESM·CJS·타입·renderToString, styles.css `@layer base,bestow;` 압축본 103 kB, react 의 korean-utils `^0.5.2`). #54 머지 → Release 성공, npm react 2.3.0·korean-utils 0.5.2, 태그·GitHub Release, 사이트 `/changelog/` 2.3.0. Release 끝난 뒤 #67(vite 8.3.7, devDependencies 만) 머지 — main CI·배포 통과. Dependabot css-what 보안 업데이트 실행이 두 번 실패(상위 vanilla-extract 가 css-what 6 을 물어 못 고침, 점검 #4 — W5 에서 overrides 시도) |
