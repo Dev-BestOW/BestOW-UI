@@ -1,6 +1,7 @@
-import { createRef } from 'react';
+import { createRef, type ReactElement } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Button } from './Button';
+import { IconButton } from '../IconButton/IconButton';
 
 describe('Button asChild', () => {
   const link = () => screen.getByRole('link', { name: '시작하기' });
@@ -22,6 +23,37 @@ describe('Button asChild', () => {
     expect(link().hasAttribute('disabled')).toBe(false);
     expect(link().contains(screen.getByTestId('icon'))).toBe(true);
     expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  // 서버 컴포넌트가 넘긴 자식은 React Flight 가 지연 참조(react.lazy)로 보낼 수 있다(서버 데이터가 3,200바이트를 넘은 뒤의 요소)
+  it('자식이 지연 참조여도 풀어서 렌더링한다', () => {
+    const lazyChild = {
+      $$typeof: Symbol.for('react.lazy'),
+      _payload: <a href="/signup">시작하기</a>,
+      _init: (payload: ReactElement) => payload,
+    } as unknown as ReactElement;
+    render(<Button asChild>{lazyChild}</Button>);
+    expect(link().getAttribute('href')).toBe('/signup');
+    expect(link().className).not.toBe('');
+  });
+
+  it('IconButton 도 loading 중에 지연 참조 자식을 푼다', () => {
+    const lazyChild = {
+      $$typeof: Symbol.for('react.lazy'),
+      _payload: (
+        <a href="/signup">
+          <i data-testid="glyph" />
+        </a>
+      ),
+      _init: (payload: ReactElement) => payload,
+    } as unknown as ReactElement;
+    render(
+      <IconButton asChild loading aria-label="시작하기">
+        {lazyChild}
+      </IconButton>,
+    );
+    expect(link().getAttribute('href')).toBe('/signup');
+    expect(screen.queryByTestId('glyph')).toBeNull();
   });
 
   it('바깥 ref 와 자식 ref 를 모두 채운다', () => {
