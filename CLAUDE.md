@@ -19,7 +19,7 @@ React + vanilla-extract 기반 디자인 시스템 모노레포. npm 에 `@besto
   관리자 직접 push 는 ROADMAP·HISTORY 같은 내부 문서만 고칠 때만. 코드·사이트·워크플로를 바꾸는 작업은 **Claude 가 파일을 고치기 전에 로컬 브랜치를 만든다**
   (작업 트리 깨끗한지 → 최신 main → `git switch -c <종류>/<이름>`, 만든 이름을 알림). 커밋·push·PR 은 사용자 몫 — 끝나면 커밋 메시지와
   `git push -u origin HEAD && gh pr create --fill && gh pr merge --auto --squash` 를 안내한다.
-  ci.yml·visual.yml 의 job `name` 을 바꾸면 main.json 의 필수 검사 이름도 고치고 사용자에게 스크립트 재실행을 알린다(안 하면 PR 이 영영 "검사 대기").
+  ci.yml·visual.yml·perf.yml 의 job `name` 을 바꾸면 main.json 의 필수 검사 이름도 고치고 사용자에게 스크립트 재실행을 알린다(안 하면 PR 이 영영 "검사 대기").
   나중에만: major 준비 기간에 사전 배포가 필요하면 `next`(changesets pre mode, release.yml 에 브랜치 추가), 다음 major 배포 직후 `v<이전 major>.x` 유지보수 브랜치.
 - **작업을 마치면 커밋 메시지를 추천한다** — [gitmoji](https://gitmoji.dev/) + 한국어 한 줄 (기존 기록과 같은 형식,
   예: `✨ LocaleProvider(다국어 문구)와 한글 줄바꿈 기본값 추가`). 여러 영역에 걸치면 짧은 본문(글머리표)을 붙인다.
@@ -94,7 +94,7 @@ apps/
                                mobile.spec.ts 는 `<브라우저>-mobile` 프로젝트(Pixel 7·iPhone 15, 터치·좁은 화면)에서만 — 탭 조작·리플로(가로 스크롤 없음),
                                axe(라이트·다크+브랜드), portal 테마, 키보드 시나리오, 서버 컴포넌트에서 부른 함수.
                                perf/ — 성능 측정(`pnpm test:perf`, README.md): /perf(큰 목록·표·달력, 메뉴 밖)의 상호작용 반응 시간(Event Timing)과
-                               사이트·playground 대표 쪽 LCP·CLS·TBT 를 CPU 4배 느리게 잰다. CI 는 perf.yml(PR·base 번갈아 5회 → 코멘트, 보고만).
+                               사이트·playground 대표 쪽 LCP·CLS·TBT 를 CPU 4배 느리게 잰다. CI 는 perf.yml(PR·base 번갈아 5회 → 코멘트, base 보다 분명히 느리면 `Performance limits` 실패 — 규칙 perf/gate.mjs·README).
                                **새 컴포넌트·목록을 다루는 컴포넌트는 /perf 와 measure.mjs 의 INTERACTIONS 에 넣는다**, 완료 보고에 바뀐 값을 적는다.
 examples/
   next-starter/                `create-next-app --example` 로 받는 Next.js 템플릿(26번): 3단계 가입·로그인·내 정보, react-hook-form + zod.
@@ -105,10 +105,10 @@ examples/
                                (아직 배포 안 된 API 를 쓰면 안 됨). README 의 "StackBlitz 에서 바로 써 보기" 링크가 여기를 연다.
 .github/
   actions/setup/               pnpm + Node(.nvmrc=22) + pnpm install 공통 composite action
-  rulesets/main.json           main ruleset 정의(PR 필수·squash 만·필수 검사 9개·삭제/force push 금지, 우회: 관리자·release App). GitHub 에는
+  rulesets/main.json           main ruleset 정의(PR 필수·squash 만·필수 검사 10개·삭제/force push 금지, 우회: 관리자·release App). GitHub 에는
                                `scripts/apply-repo-settings.sh <App ID>` 로 적용(병합 설정 — squash 만·PR 제목·브랜치 자동 삭제·auto-merge — 도 함께). 사용자가 실행한다
   pull_request_template.md     PR 제목 = 커밋 제목 안내 + 기여자 확인 + 메인테이너 확인(changeset·시각 회귀·접근성 문서·공개 이름·사이트 문서·검색 메타)
-  workflows/ci.yml             PR·main, job 8개가 나란히(visual.yml 마지막 job 과 합쳐 필수 검사 9개. 2026-11-20 — 한 줄로 돌던 7분 → 약 4분): check(아이콘 생성물 확인 → lint → format:check → build → size → typecheck → test)
+  workflows/ci.yml             PR·main, job 8개가 나란히(visual.yml 마지막 job·perf.yml 의 Performance limits 와 합쳐 필수 검사 10개. 2026-11-20 — 한 줄로 돌던 7분 → 약 4분): check(아이콘 생성물 확인 → lint → format:check → build → size → typecheck → test)
                                + stories(matrix chromium·webkit·firefox — test:stories 브라우저 렌더링 + axe 라이트·다크, chromium 은 build-storybook 도)
                                + e2e(matrix 같은 3개 — build-playground → build-site → test:e2e) + react18(pnpm overrides 로 React 18 만 쓰게 한 뒤 react 패키지 typecheck·test).
                                stories·e2e 는 Playwright Docker 이미지(`--user 1001`, 브라우저 설치 없음). 시각 회귀는 Chromium 만(visual.yml).
@@ -121,7 +121,7 @@ examples/
                                기존 화면이 바뀌면 실패 → 수동 실행 + update 체크 → 기준 이미지 갱신 후 그 브랜치에 봇이 커밋.
                                update 실행은 별도 concurrency 그룹이라 도중에 push 가 와도 취소되지 않고, 커밋 시 브랜치가 앞서 있으면 rebase 후 push
   workflows/perf.yml           PR: 성능 측정(apps/playground/perf)을 base 와 같은 기계에서 번갈아 재 PR 코멘트 하나로 보고(push 마다 갱신). 측정은 Playwright 이미지 job,
-                               코멘트는 일반 러너 job. 필수 검사가 아니고 실패하지 않는다. base 폴더는 `perf-base`(점으로 시작하지 않음)
+                               판정·코멘트는 일반 러너 job `Performance limits`(필수 검사 — base 보다 분명히 느리거나 측정이 실패하면 실패, `perf-regression-ok` 라벨로 허용). base 폴더는 `perf-base`(점으로 시작하지 않음)
   workflows/size.yml           PR: 번들 크기를 base 와 비교해 PR 코멘트 하나로 보고(push 마다 갱신, scripts/size-report.mjs).
                                보고만 하고 실패하지 않음(한도 검사는 ci.yml). 포크·Dependabot PR 은 Summary 에만(토큰이 읽기 전용). 버전 PR 은 건너뜀
   dependabot.yml               보안 업데이트 PR 만(npm·github-actions, open-pull-requests-limit 0 으로 버전 올리기 PR 은 끔), 커밋 접두어 ⬆️.

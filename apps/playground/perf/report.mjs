@@ -2,10 +2,12 @@
 //
 //   node perf/report.mjs perf-results.json > perf-report.md
 //
-// 보고만 하고 실패하지 않는다(처음 몇 주는 흔들림 폭을 본다 — perf/README.md). 표시:
+// 실패 판정은 gate.mjs 가 한다(README.md "한도"). 표시:
+//   ❌ 한도를 넘어 CI 가 실패함
 //   ⚠️ 구글 "좋음" 기준을 넘음(상호작용 200ms, LCP 2,500ms, CLS 0.1, TBT 200ms)
 //   🔺 base 보다 20% 넘게, 그리고 최소 차이(상호작용·TBT 20ms, LCP 200ms, CLS 0.02) 넘게 나빠짐
 import { readFileSync } from 'node:fs';
+import { findRegressions } from './gate.mjs';
 
 /** perf.yml 의 코멘트 찾기와 같아야 한다 */
 export const MARKER = '<!-- bestow-perf-report -->';
@@ -39,7 +41,7 @@ export function buildReport(results) {
     '## ⏱️ 성능 측정',
     '',
     `실험실 조건: CPU ${cpuSlowdown}배 느리게, 412×823, 로딩은 느린 모바일 네트워크. 회차 ${runs}번의 중앙값${base ? ', base 와 같은 기계에서 번갈아 측정' : ' (base 에 측정 도구가 없어 PR 만)'}.`,
-    '⚠️ 구글 "좋음" 기준 넘음 · 🔺 base 보다 20% 넘게 나빠짐. 보고만 하고 실패하지 않아요.',
+    '⚠️ 구글 "좋음" 기준 넘음 · 🔺 base 보다 20% 넘게 나빠짐 · ❌ 한도 초과(Performance limits 실패).',
     '',
     '### 상호작용 (입력 → 다음 화면, 기준 200 ms)',
     '',
@@ -54,6 +56,7 @@ export function buildReport(results) {
         : `| ${name} | ${cell('interaction', value)} |`,
     );
   }
+  const failed = findRegressions(results);
   lines.push(
     '',
     '### 페이지 로딩 (LCP 2,500 ms · CLS 0.1 · TBT 200 ms)',
@@ -66,6 +69,14 @@ export function buildReport(results) {
     lines.push(
       `| ${page} | ${cell('lcp', value.lcp, before?.lcp)} | ${cell('cls', value.cls, before?.cls)} | ${cell('tbt', value.tbt, before?.tbt)} |`,
     );
+  }
+  if (failed.length > 0) {
+    lines.push('', '### ❌ 한도 초과', '');
+    for (const r of failed) {
+      const after = r.pr === undefined ? '측정 못 함' : format(r.metric, r.pr);
+      lines.push(`- ${r.name} (${r.metric}): base ${format(r.metric, r.base)} → PR ${after}`);
+    }
+    lines.push('', '의도한 변화라면 PR 에 `perf-regression-ok` 라벨을 달고 Performance limits job 을 다시 실행하세요.');
   }
   return `${lines.join('\n')}\n`;
 }
