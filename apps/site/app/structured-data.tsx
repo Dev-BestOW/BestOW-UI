@@ -23,6 +23,14 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />;
 }
 
+/** 글쓴이 — 저장소를 가진 GitHub 조직. `@id` 로 첫 화면과 문서 쪽이 같은 대상을 가리킨다 */
+const author = {
+  '@type': 'Organization',
+  '@id': absoluteUrl('/#organization'),
+  name: 'Dev-BestOW',
+  url: 'https://github.com/Dev-BestOW',
+};
+
 /**
  * 첫 화면 — 사이트 이름. 구글은 검색 결과의 사이트 이름을 첫 화면의 WebSite `name` 으로 정한다(첫 화면에만, og:site_name 과 같은 이름)
  */
@@ -48,11 +56,9 @@ export function softwareSourceCode() {
     programmingLanguage: 'TypeScript',
     runtimePlatform: 'React',
     license: 'https://opensource.org/licenses/MIT',
+    author,
   };
 }
-
-/** 글쓴이 — 저장소를 가진 GitHub 조직 */
-const author = { '@type': 'Organization', name: 'Dev-BestOW', url: 'https://github.com/Dev-BestOW' };
 
 /** 'YYYY-MM-DD' → 한국 시간 자정의 ISO 8601(시간대가 없으면 Google 은 Googlebot 시간대로 본다) */
 function koreanDate(date: string) {
