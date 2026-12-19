@@ -1,7 +1,7 @@
 name: Performance
 
 # PR 의 성능(상호작용 반응 시간·페이지 로딩)을 base 브랜치와 같은 기계에서 번갈아 재고, PR 코멘트 하나로 알린다(push 마다 갱신).
-# 측정 도구·쪽: apps/playground/perf(README.md). 실험실 값이라 흔들림이 있어 보고만 하고 실패하지 않는다 — 필수 검사가 아니다.
+# 측정 도구·쪽: apps/playground/perf(README.md). base 보다 분명히 느려지면 "Performance limits" 가 실패한다(필수 검사, 규칙은 gate.mjs).
 # 포크·Dependabot PR 은 토큰이 읽기 전용이라 실행 요약(Summary)에만 남긴다.
 on:
   pull_request:
@@ -71,13 +71,21 @@ jobs:
           retention-days: 30
 
   report:
-    name: Performance report
+    # main ruleset 필수 검사 — 이름을 바꾸면 .github/rulesets/main.json 도 고친다
+    name: Performance limits
     needs: measure
+    # 측정이 실패해도 돌아야 한다(건너뛴 job 은 필수 검사를 통과한 것으로 친다). 버전 PR 만 건너뛴다
+    if: ${{ !cancelled() && !startsWith(github.head_ref, 'changeset-release/') }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       pull-requests: write
     steps:
+      - name: Require measurement
+        if: ${{ needs.measure.result != 'success' }}
+        run: |
+          echo "::error::성능 측정이 실패했어요 — Performance measure job 을 보세요"
+          exit 1
       - uses: actions/checkout@v7
         with:
           sparse-checkout: apps/playground/perf
@@ -108,3 +116,13 @@ jobs:
           else
             gh api "repos/$REPO/issues/$PR/comments" -F "body=@$RUNNER_TEMP/perf-report.md" --silent
           fi
+
+      # 라벨은 실행할 때 다시 읽는다 — 라벨을 단 뒤 이 job 만 다시 실행하면 통과한다
+      - name: Check limits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          allow=$(gh api "repos/$REPO/issues/$PR/labels" --jq 'any(.[]; .name == "perf-regression-ok")')
+          PERF_ALLOW_REGRESSION="$allow" node apps/playground/perf/gate.mjs "$RUNNER_TEMP/perf-results.json"

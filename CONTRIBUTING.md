@@ -107,6 +107,7 @@ pnpm storybook    # http://localhost:6006
 - 급한 버그는 `fix/…` 브랜치 + patch changeset 으로 PR 을 올리고, 머지 뒤 버전 PR 을 정기 배포일을 기다리지 않고 바로 머지해요.
 - 우회는 관리자와 release App(버전 PR·시각 회귀 기준 이미지 커밋)만 할 수 있어요. 관리자가 `main` 에 바로 push 하는 건 ROADMAP 같은 내부 문서만 고칠 때뿐이에요.
 - 규칙 원본은 [`.github/rulesets/main.json`](.github/rulesets/main.json)이에요. 고친 뒤 `scripts/apply-repo-settings.sh <release App ID>` 로 적용해요.
+  `Performance limits` 는 main 보다 분명히 느려지면 실패해요([규칙](apps/playground/perf/README.md)). 의도한 변화면 `perf-regression-ok` 라벨을 달고 그 job 을 다시 실행해요.
   CI job 이름을 바꾸면 필수 검사 이름도 함께 고쳐야 해요(안 고치면 PR 이 "검사 대기" 에서 멈춰요).
 - 나중에만 쓰는 브랜치: major 사전 배포가 필요하면 `next`(changesets pre mode), 다음 major 배포 직후에는 이전 major 보안 패치용 `v<major>.x`.
 
