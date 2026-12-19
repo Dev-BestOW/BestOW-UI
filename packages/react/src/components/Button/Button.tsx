@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { cx } from '../../utils/cx';
 import { mergeRefs } from '../../utils/mergeRefs';
+import { resolveLazy } from '../../utils/resolveLazy';
 import { Spinner } from '../Spinner/Spinner';
 import * as styles from './Button.css';
 
@@ -90,7 +91,7 @@ export const Button = /* @__PURE__ */ forwardRef<HTMLButtonElement, ButtonProps>
 
   // Radix Slot 을 쓰면 Button 하나가 1.2 kB 늘어 앱 전체가 부담한다 — 이 경우에 필요한 것만 직접 합친다
   if (asChild) {
-    const child = Children.only(children) as SlotChild;
+    const child = Children.only(resolveLazy(children)) as SlotChild;
     const { props } = child;
     return cloneElement(
       child,

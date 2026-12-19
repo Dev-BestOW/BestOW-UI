@@ -1,4 +1,5 @@
 import { cloneElement, forwardRef, type ReactElement, type ReactNode } from 'react';
+import { resolveLazy } from '../../utils/resolveLazy';
 import { cx } from '../../utils/cx';
 import { Button, type ButtonProps } from '../Button';
 import * as styles from './IconButton.css';
@@ -45,7 +46,7 @@ export const IconButton = /* @__PURE__ */ forwardRef<HTMLButtonElement, IconButt
       {...rest}
     >
       {/* loading 이면 Button 이 아이콘 자리에 스피너를 넣으므로 원래 아이콘은 뺀다 */}
-      {loading ? asChild && cloneElement(children as ReactElement, undefined, null) : children}
+      {loading ? asChild && cloneElement(resolveLazy(children) as ReactElement, undefined, null) : children}
     </Button>
   );
 });
