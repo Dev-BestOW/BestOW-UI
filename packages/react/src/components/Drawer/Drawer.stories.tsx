@@ -64,7 +64,8 @@ const meta = {
   },
   argTypes: {
     side: { control: 'inline-radio', options: ['right', 'left', 'top', 'bottom'] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'auto'] },
+    handle: { control: 'boolean' },
     trigger: { control: false },
     footer: { control: false },
     children: { control: false },
@@ -172,5 +173,34 @@ export const Opened: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('button', { name: '필터' }));
     await expect(within(document.body).getByRole('dialog', { name: '필터' })).toBeInTheDocument();
+  },
+};
+
+/** 바텀시트 — 손잡이를 아래로 끌어 닫는다. 내용 높이(`size="auto"`)라 짧은 목록에 알맞다. X·Esc·바깥 클릭으로도 닫힌다 */
+export const BottomSheet: Story = {
+  name: '바텀시트 (손잡이·내용 높이)',
+  args: { side: 'bottom', size: 'auto', handle: true, title: '정렬 기준', description: undefined, footer: undefined },
+  render: (args) => (
+    <Drawer {...args}>
+      <RadioGroup
+        label="정렬"
+        defaultValue="recent"
+        options={[
+          { value: 'recent', label: '최신순' },
+          { value: 'popular', label: '인기순' },
+          { value: 'price', label: '낮은 가격순' },
+        ]}
+      />
+    </Drawer>
+  ),
+};
+
+/** play 로 연 바텀시트 — axe 와 시각 회귀가 손잡이까지 확인한다 */
+export const BottomSheetOpened: Story = {
+  ...BottomSheet,
+  name: '바텀시트 열린 상태',
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: '필터' }));
+    await expect(within(document.body).getByRole('dialog', { name: '정렬 기준' })).toBeInTheDocument();
   },
 };

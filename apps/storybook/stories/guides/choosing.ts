@@ -180,7 +180,7 @@ export const choosing: ChoiceGroup[] = [
       {
         name: 'Drawer',
         path: docs('components-drawer'),
-        when: '목록에서 상세 보기·필터처럼 옆에서 길게 보는 내용.',
+        when: '목록에서 상세 보기·필터처럼 옆에서 길게 보는 내용. 모바일의 옵션·정렬·필터는 바텀시트 — `side="bottom" size="auto" handle`(손잡이를 끌어 닫음).',
       },
       {
         name: 'Popover',

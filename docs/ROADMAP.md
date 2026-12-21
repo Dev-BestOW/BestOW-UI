@@ -17,6 +17,7 @@
   **다음: 12/15(월) ② 통계 읽기(사용자와 정함)** — 그 전 빈 날에 할 점검 작업은 없다(W5~W10 은 12/31 배포 뒤).
   그 뒤 12/15 ② 통계 읽기 → ③(하루 이틀 크기, 크면 다음 스프린트로), 12/17 배포(버전 PR #54)로 이번 스프린트 끝 → 다음 스프린트(12/17~12/31): 12/18 ④ 성능 한도, 바텀시트·List·ToggleGroup. W5~W10 은 12/31 배포 뒤.
   **12/17 배포 끝**(react 2.3.0·korean-utils 0.5.2, 진행 기록). **12/19 ④ 성능 한도 끝(브랜치 `ci/perf-limits` — 머지·ruleset 재적용 확인). 다음: 다음 스프린트 ① 바텀시트(설계부터).**
+  **12/21:** 버전 PR #71(react 2.3.1) 사용자 머지. ① 바텀시트 구현 끝(브랜치 `feat/bottom-sheet` — **다음 세션 첫 일: 머지·CI(시각 회귀 새 스토리 기준 이미지 봇 커밋) 확인**). 다음: ② List·ListItem(설계부터), 12/31 배포.
   **12/20 마무리:** PR #69(첫 화면 구조화 데이터 작성자) 뒤 배포 실패 — `Button asChild` 지연 참조 버그. 브랜치 `fix/button-aschild-lazy`(react patch)에서 고침. **다음 세션 첫 일: 머지·배포 성공·patch 배포(12/31 을 기다리지 않는 것을 추천) 확인.** Dependabot css-what 업데이트가 main push 마다 실패로 남는다 — 상위(`@vanilla-extract/css` 가 `css-what ^6.1.0`)가 고치기 전엔 못 고침, W5 에서 overrides 시도(그 전까지 무시).
   로컬 E2E·성능 측정은 부하에 민감하다 — 12/11 GitHub Desktop 이 CPU ~180% 를 쓰는 동안 쪽 순회 테스트가 30초를 넘겼다. 전후 비교는 번갈아 여러 번 재고, 결론은 CI 시간으로.
   Search Console(11/24 사용자): 4쪽(`/components/`·`/compare/`·`/korean-utils/resident-number/`·`/korean-utils/bank-account/`) 색인 생성 요청 끝, "표준 없는 중복 페이지" 수정사항 확인 접수 중(보통 2주 — 12월 중순 통계 때 결과 확인). 네이버 수집 요청도 끝(`/components/`·`/compare/` 11/17, `resident-number`·`bank-account` 11/24 — 표를 더한 뒤).
@@ -111,7 +112,7 @@
   - 스프린트 사이(12/31 배포 뒤): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(57 kB)
   - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범.
 - **다음 스프린트 12/17 ~ 12/31 (2026-12-04 사용자 결정 — 1/7~ 계획을 당김, 배포 12/31 — 연말이라 1/7 로 미룰지는 그때):**
-  - [ ] ① **바텀시트** — Drawer `side="bottom"` 에 손잡이·끌어 닫기·높이 맞춤(SEED·TDS·shadcn·MUI 4곳, 모바일 옵션·필터). 새 컴포넌트가 아니라 prop(minor).
+  - [x] ① **바텀시트**(12/21 — 브랜치 `feat/bottom-sheet`, 진행 기록) — Drawer `side="bottom"` 에 손잡이·끌어 닫기·높이 맞춤(SEED·TDS·shadcn·MUI 4곳, 모바일 옵션·필터). 새 컴포넌트가 아니라 prop(minor).
   - [ ] ② **List·ListItem** — 설정·내 정보 행, 링크·버튼·Switch 를 얹는 행(HANUI·SEED·TDS(ListRow)·MUI·shadcn 5곳, DescriptionList 로는 누르는 행이 안 됨).
   - [ ] ③ (여유가 되면) **ToggleGroup**(필터 칩 여러 개 고르기·`aria-pressed` 토글, Vapor·SEED·TDS(Chip)·MUI·shadcn 5곳 — SegmentedControl 은 하나만. 지금 Tag 는 표시용).
   - [x] ④ **성능 한도 정하기**(12/19 — 브랜치 `ci/perf-limits`, 진행 기록. 머지 뒤 사용자: `scripts/apply-repo-settings.sh` 재실행 + `perf-regression-ok` 라벨 만들기)
@@ -187,3 +188,4 @@
 | 2026-12-17 | 정기 배포: 머지 전 PR #54 head 를 따로 빌드해 확인(size 통과, pack 한 tarball 을 빈 프로젝트에 설치 — AlertDialog·TimeSlotPicker ESM·CJS·타입·renderToString, styles.css `@layer base,bestow;` 압축본 103 kB, react 의 korean-utils `^0.5.2`). #54 머지 → Release 성공, npm react 2.3.0·korean-utils 0.5.2, 태그·GitHub Release, 사이트 `/changelog/` 2.3.0. Release 끝난 뒤 #67(vite 8.3.7, devDependencies 만) 머지 — main CI·배포 통과. Dependabot css-what 보안 업데이트 실행이 두 번 실패(상위 vanilla-extract 가 css-what 6 을 물어 못 고침, 점검 #4 — W5 에서 overrides 시도) |
 | 2026-12-19 | ④ 성능 한도(브랜치 `ci/perf-limits`, 패키지 변화 없음): CI 실행 11회의 회차별 값으로 흔들림을 봄 — 절대값은 러너마다 1.7배, 코드가 같아도 중앙값 +48ms(22%) 튄 실행 1회. 절대 한도 없이 base 대비(중앙값 차이가 절대·비율 한도를 넘고 회차 범위가 겹치지 않을 때)만 실패, `Performance limits` 를 필수 검사로(auto-merge 가 필수 아닌 검사는 기다리지 않음 — PR 머지까지 약 4분 → 9분). 지난 10회에 적용하면 실패 0, 단위 테스트 6(`node --test`). 점검 #8(`/perf` 구성 변화)은 라벨 `perf-regression-ok` 로 허용 |
 | 2026-12-20 | `Button`·`IconButton` `asChild` 지연 참조 수정(브랜치 `fix/button-aschild-lazy`, react patch). #69 머지 뒤 Pages 배포가 `React.Children.only` 로 실패 — React Flight 가 서버 데이터 3,200바이트 뒤 요소를 지연 참조로 보냄. 배포 빌드에만 있는 방문 통계 토큰이 있을 때 재현(가짜 토큰 2/2 실패). CI·로컬은 토큰 없이 빌드해 못 잡음. `utils/resolveLazy`, 테스트 2(실패 확인 후 통과), 전체 검증 + 가짜 토큰 사이트 빌드 통과 |
+| 2026-12-21 | ① 바텀시트(브랜치 `feat/bottom-sheet`, react minor). Drawer 에 `handle`(손잡이 + 손잡이·머리글 끌어 닫기, 높이 30% 또는 0.5px/ms 이상이면 닫고 아니면 제자리 — `useSheetDrag`)와 `size="auto"`(내용 높이, 최대 90dvh) 추가, bottom 은 safe-area 아래 여백. 기본값 불변(`handle` false) → 기존 스토리 기준 이미지 변화 없음. 끌기는 포인터 보조 동작 — X·Esc·바깥 클릭 유지(접근성 문서에 명시). 테스트 10(변이 5개 모두 잡음), 스토리 2(새 기준 이미지는 봇), E2E 모바일 2(5회 반복 통과, 마우스 이벤트로 끎 — 실제 손가락은 기기에서 확인 필요). `pnpm size`: styles.css 10.99 kB(한도 13), 오버레이 세트 35.83 kB(한도 38). 설계·계획 `docs/superpowers/` |
