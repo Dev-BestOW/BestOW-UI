@@ -247,7 +247,7 @@ export default function NavigationPage() {
         <Typography variant="h3" as="h2">
           Drawer
         </Typography>
-        <Stack direction="row" gap={2}>
+        <Stack direction="row" gap={2} wrap>
           <Drawer
             title="필터"
             description="조건을 고르고 적용을 누르세요."
