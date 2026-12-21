@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
 // 모바일(터치·좁은 화면) 시나리오 — playwright.config.ts 의 `<브라우저>-mobile` 프로젝트(Pixel 7·iPhone 15)에서만 돈다.
@@ -73,4 +74,51 @@ test('Drawer: 탭으로 열면 화면 안에 들어오고, 닫기를 탭해 닫�
   await expect(drawer.getByRole('checkbox', { name: '예약 중' })).toBeChecked();
   await drawer.getByRole('button', { name: '닫기' }).first().tap();
   await expect(drawer).toBeHidden();
+});
+
+// 바텀시트 끌기 — 마우스 이벤트로 끌어 포인터 로직을 확인한다(실제 손가락 끌기는 사람이 기기에서 본다)
+async function dragSheet(page: Page, dy: number) {
+  const grab = (await page.locator('[data-sheet-handle]').boundingBox())!;
+  const x = grab.x + grab.width / 2;
+  const y = grab.y + grab.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + dy / 2, { steps: 4 });
+  await page.mouse.move(x, y + dy, { steps: 4 });
+  return () => page.mouse.up();
+}
+
+test('바텀시트: 손잡이를 아래로 끌어 놓으면 닫힌다', async ({ page }) => {
+  await page.goto('/navigation');
+  await page.getByRole('button', { name: '바텀시트' }).tap();
+  const sheet = page.getByRole('dialog', { name: '정렬 기준' });
+  await expect(sheet).toBeVisible();
+  await page.waitForTimeout(400); // 올라오는 애니메이션이 끝난 뒤 잰다
+  const height = (await sheet.boundingBox())!.height;
+  const release = await dragSheet(page, Math.ceil(height * 0.5));
+  await release();
+  await expect(sheet).toBeHidden();
+});
+
+test('바텀시트: 조금만 끌고 놓으면 제자리로 돌아오고, 닫기·Esc 로도 닫힌다', async ({ page }) => {
+  await page.goto('/navigation');
+  await page.getByRole('button', { name: '바텀시트' }).tap();
+  const sheet = page.getByRole('dialog', { name: '정렬 기준' });
+  await expect(sheet).toBeVisible();
+  await page.waitForTimeout(400);
+  const top = (await sheet.boundingBox())!.y;
+  await page.waitForTimeout(700); // 마우스가 빠르게 움직이지 않게(속도로 닫히지 않게) 천천히
+  const grab = (await page.locator('[data-sheet-handle]').boundingBox())!;
+  const x = grab.x + grab.width / 2;
+  const y = grab.y + 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.waitForTimeout(300);
+  await page.mouse.move(x, y + 20);
+  await page.waitForTimeout(600);
+  await page.mouse.up();
+  await expect(sheet).toBeVisible();
+  await expect.poll(async () => (await sheet.boundingBox())!.y).toBeCloseTo(top, 0);
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
 });

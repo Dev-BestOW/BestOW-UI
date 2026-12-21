@@ -227,6 +227,32 @@ export const tabbar = style({
 export const main = style({ paddingBottom: '5rem', '@media': { [media.md]: { paddingBottom: 0 } } });
 ```
 
+## 모바일 옵션·필터 (바텀시트)
+
+좁은 화면에서 정렬·필터·옵션 고르기는 아래에서 올라오는 시트가 손에 닿기 쉬워요. [Drawer](?path=/docs/components-drawer--docs)에
+`side="bottom" size="auto" handle` 을 주면 내용 높이로 열리고, 손잡이(머리글 포함)를 아래로 끌어 닫을 수 있어요.
+
+- 끌어 닫기는 **손가락·마우스용 보조 동작**이에요. 닫기(X) 버튼·Esc·바깥 누르기가 같은 일을 하니 `hideCloseButton`·`closeOnOverlayClick={false}` 를 함께 쓰지 않아요.
+- 본문은 끌기 영역이 아니라서 길면 본문만 스크롤돼요. 아이폰 아래쪽 안전 영역과 주소창이 접히는 화면(`dvh`)은 자동으로 반영돼요.
+- 적용·취소 버튼은 `footer` 에 두고 `DrawerClose` 로 감싸요.
+
+```tsx
+<Drawer
+  side="bottom"
+  size="auto"
+  handle
+  title="정렬 기준"
+  trigger={<Button variant="outline">정렬</Button>}
+  footer={
+    <DrawerClose asChild>
+      <Button>적용</Button>
+    </DrawerClose>
+  }
+>
+  <RadioGroup label="정렬" value={sort} onValueChange={setSort} options={sortOptions} />
+</Drawer>
+```
+
 ## 시간 고르기 (예약·배송 시간)
 
 - **정해진 시간 칸 중 고르기(예약·방문·배송 시간)** — 대부분의 예약 화면이 이 경우예요. [TimeSlotPicker](?path=/docs/korean-kit-timeslotpicker--docs)가
