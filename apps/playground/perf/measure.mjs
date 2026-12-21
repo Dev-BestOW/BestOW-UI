@@ -92,6 +92,10 @@ const INTERACTIONS = [
     act: (page) => page.getByRole('radio', { name: '오후 2:30' }).click(),
   },
   {
+    name: 'List 1,000행 — 한 행 누르기',
+    act: (page) => page.getByRole('button', { name: /^행 0003/ }).click(),
+  },
+  {
     name: 'AmountInput — 숫자 입력',
     prepare: (page) => page.getByRole('textbox', { name: '금액' }).focus(),
     act: (page) => page.keyboard.press('5'),

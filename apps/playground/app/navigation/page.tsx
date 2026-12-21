@@ -21,12 +21,15 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  List,
+  ListItem,
   Pagination,
   SegmentedControl,
   Stepper,
   Popover,
   PopoverClose,
   Stack,
+  Switch,
   Tabs,
   TabsContent,
   TabsList,
@@ -36,7 +39,16 @@ import {
   useToast,
 } from '@bestow-ui/react';
 import NextLink from 'next/link';
-import { CopyIcon, EllipsisIcon, FilterIcon, FolderIcon, PencilIcon, TrashIcon } from '@bestow-ui/icons';
+import {
+  BellIcon,
+  CopyIcon,
+  EllipsisIcon,
+  FilterIcon,
+  FolderIcon,
+  PencilIcon,
+  TrashIcon,
+  UserIcon,
+} from '@bestow-ui/icons';
 
 const posts = Array.from({ length: 48 }, (_, i) => `게시글 ${i + 1}`);
 const PAGE_SIZE = 5;
@@ -291,6 +303,22 @@ export default function NavigationPage() {
             </Stack>
           </Drawer>
         </Stack>
+      </Stack>
+
+      <Stack gap={3}>
+        <Typography variant="h3" as="h2">
+          List
+        </Typography>
+        <List aria-label="설정 목록" style={{ maxWidth: 480 }}>
+          <ListItem as="a" href="#profile" leading={<UserIcon />} title="내 정보" description="이름·연락처" chevron />
+          <ListItem
+            as="button"
+            title="캐시 지우기"
+            onClick={() => toast({ title: '캐시를 지웠어요', color: 'success' })}
+          />
+          <ListItem leading={<BellIcon />} title="알림" trailing={<Switch aria-label="알림" />} />
+          <ListItem title="앱 버전" trailing="2.3.1" />
+        </List>
       </Stack>
 
       <Stack gap={3}>

@@ -5,7 +5,7 @@ PR 마다 상호작용 반응 시간과 페이지 로딩을 재서 main 과 비�
 
 - `measure.mjs` — 측정. 조건: CPU 4배 느리게, 412×823, 로딩은 느린 모바일 네트워크(150ms·1.6 Mbps). `--target 이름=저장소 루트` 를 여러 개 주면 회차마다 번갈아 잰다.
 - `report.mjs` — 결과 JSON → 마크다운 표. ⚠️ 구글 "좋음" 기준 넘음(상호작용 200ms·LCP 2.5초·CLS 0.1·TBT 200ms), 🔺 base 보다 20% 넘게(그리고 최소 차이 넘게) 나빠짐.
-- `../app/perf` — 측정용 쪽(Combobox·MultiCombobox 5,000개, Table 500행, DatePicker, AmountInput, TimeSlotPicker 288칸 — 12/8 더함). 메뉴에 없다.
+- `../app/perf` — 측정용 쪽(Combobox·MultiCombobox 5,000개, Table 500행, DatePicker, AmountInput, TimeSlotPicker 288칸 — 12/8 더함, List 눌리는 행 1,000개 — 12/21 더함). 메뉴에 없다.
 
 ## 규칙
 

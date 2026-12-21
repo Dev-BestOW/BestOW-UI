@@ -7,6 +7,8 @@ import {
   Checkbox,
   Combobox,
   DatePicker,
+  List,
+  ListItem,
   MultiCombobox,
   Stack,
   Table,
@@ -47,6 +49,8 @@ const options = Array.from({ length: PERF_OPTION_COUNT }, (_, i) => ({
   label: `${REGIONS[i % REGIONS.length]} ${WORDS[Math.floor(i / REGIONS.length) % WORDS.length]} ${String(i).padStart(4, '0')}`,
 }));
 
+const PERF_LIST_COUNT = 1000;
+
 const PERF_ROW_COUNT = 500;
 const rows = Array.from({ length: PERF_ROW_COUNT }, (_, i) => ({
   id: `ROW-${String(i).padStart(4, '0')}`,
@@ -61,6 +65,7 @@ export function PerfBench() {
   const [date, setDate] = useState('');
   const [amount, setAmount] = useState<number | null>(null);
   const [time, setTime] = useState('');
+  const [starred, setStarred] = useState<number[]>([]);
   const allSelected = selected.length === rows.length;
 
   return (
@@ -107,6 +112,20 @@ export function PerfBench() {
           ))}
         </TableBody>
       </Table>
+      {/* 설정 목록처럼 눌리는 행 1,000개 — 한 행을 누르면 부모가 다시 그려 모든 행을 다시 렌더링한다 */}
+      <List aria-label="큰 행 목록">
+        {Array.from({ length: PERF_LIST_COUNT }, (_, i) => (
+          <ListItem
+            key={i}
+            as="button"
+            title={`행 ${String(i).padStart(4, '0')}`}
+            description={options[i]!.label}
+            trailing={starred.includes(i) ? '즐겨찾기' : undefined}
+            chevron
+            onClick={() => setStarred((prev) => (prev.includes(i) ? prev.filter((n) => n !== i) : [...prev, i]))}
+          />
+        ))}
+      </List>
     </Stack>
   );
 }

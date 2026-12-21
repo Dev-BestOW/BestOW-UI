@@ -44,6 +44,8 @@ import {
   IconButton,
   Input,
   Link,
+  List,
+  ListItem,
   LocaleProvider,
   Modal,
   MultiCombobox,
@@ -127,6 +129,10 @@ function Everything() {
             <PlusIcon />
           </IconButton>
           <Link href="/">링크</Link>
+          <List aria-label="설정">
+            <ListItem title="내 정보" description="이름" chevron as="a" href="/me" />
+            <ListItem title="알림" trailing="켜짐" />
+          </List>
           <Badge>배지</Badge>
           <Avatar name="홍길동" />
           <Divider />
