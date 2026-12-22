@@ -11,6 +11,7 @@ import {
   AmountInput,
   Avatar,
   Badge,
+  BottomCTA,
   Breadcrumb,
   BusinessNumberInput,
   CardNumberInput,
@@ -136,6 +137,9 @@ function Everything() {
           <Badge>배지</Badge>
           <Avatar name="홍길동" />
           <Divider />
+          <BottomCTA description="설명">
+            <Button>다음</Button>
+          </BottomCTA>
           <Card>
             <CardBody>카드</CardBody>
           </Card>

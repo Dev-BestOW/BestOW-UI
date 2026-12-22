@@ -421,6 +421,13 @@ export const componentA11y: ComponentA11yGroup[] = [
         yours: '제목 단계(h1~h6)는 모양이 아니라 문서 구조로 정한다.',
       },
       {
+        name: 'BottomCTA',
+        keyboard:
+          '자체는 포커스를 받지 않고, 안의 버튼은 DOM 순서대로. Tab 으로 옮긴 포커스가 버튼 영역에 가려지지 않게 페이지에 scroll-padding-bottom 을 준다(:has 지원 브라우저).',
+        screenReader: '역할·랜드마크를 더하지 않는다 — 설명, 버튼 순서로 읽는다. 본문 뒤에 두어야 읽는 순서가 맞다.',
+        yours: '설명이 길거나 글자를 크게 키운 화면에서는 html 의 scroll-padding-bottom 을 높이에 맞게 덮어쓴다.',
+      },
+      {
         name: 'List · ListItem',
         keyboard:
           '눌리지 않는 행은 포커스를 받지 않는다. 링크·버튼 행(as·asChild)은 Tab 으로 하나씩, 링크는 Enter, 버튼은 Enter·Space. 포커스 링은 항상 보인다.',
