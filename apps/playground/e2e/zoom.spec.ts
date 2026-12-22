@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 
 // 확대·리플로(WCAG 1.4.10)와 글자 간격(1.4.12) — 데스크톱 프로젝트에서 창 폭만 줄여 확인한다.
 // 320px = 1280px 화면을 400% 확대한 것과 같다. 표(Table)처럼 2차원 배치가 꼭 필요한 내용은 1.4.10 예외라 표 안의 가로 스크롤은 허용한다.
-const PAGES = ['/', '/interactive', '/navigation', '/orders'];
+const PAGES = ['/', '/interactive', '/navigation', '/orders', '/bottom-cta'];
 
 async function horizontalOverflow(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -6,6 +6,7 @@ const pages = [
   { path: '/navigation', heading: '탐색·오버레이 페이지' },
   { path: '/orders', heading: '주문 관리' },
   { path: '/signup', heading: '회원가입 (react-hook-form)' },
+  { path: '/bottom-cta', heading: '하단 고정 버튼' },
 ];
 
 for (const { path, heading } of pages) {

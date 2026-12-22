@@ -230,7 +230,7 @@ props 까지 모두 담은 한 파일은 [`llms-full.txt`](https://bestow-ui.com
 | 피드백 | `Alert`, `ErrorSummary`, `Progress`, `ToastProvider` + `useToast`, `Spinner`, `Skeleton`, `Badge`, `Tag` + `TagGroup`(고른 필터·필터 칩), `EmptyState` |
 | 오버레이 | `Modal`, `AlertDialog`, `Drawer`, `Popover`, `Tooltip`, `DropdownMenu` |
 | 탐색 | `Tabs`, `SegmentedControl`, `Accordion`, `Pagination`, `Breadcrumb`, `SkipLink`, `Stepper` |
-| 레이아웃·표시 | `Stack`(구간별 값), `Grid`, `Container`, `Divider`, `Card`, `Typography`, `VisuallyHidden`, `Avatar`, `Table`(+ 선택·빈 상태·로딩), `DescriptionList`, `List`·`ListItem`(설정 행) |
+| 레이아웃·표시 | `Stack`(구간별 값), `Grid`, `Container`, `Divider`, `Card`, `Typography`, `VisuallyHidden`, `Avatar`, `Table`(+ 선택·빈 상태·로딩), `DescriptionList`, `List`·`ListItem`(설정 행), `BottomCTA`(하단 고정 버튼) |
 | 테마·문구 | `ThemeProvider`, `createTheme`, `createIntentColors`, `vars`, `LocaleProvider`, `en` |
 
 모든 컴포넌트는 [Storybook](https://bestow-ui.com/storybook/)에서 직접 조작해 볼 수 있고, 키보드·스크린리더 동작도 컴포넌트마다 정리돼 있어요.

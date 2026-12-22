@@ -245,6 +245,12 @@ export const choosing: ChoiceGroup[] = [
         avoid:
           '이름–값을 보여 주기만 하는 상세 (→ DescriptionList), 열이 있는 데이터 (→ Table), 링크·버튼 행 안에 버튼·Switch 를 또 넣기.',
       },
+      {
+        name: 'BottomCTA',
+        path: docs('components-bottomcta'),
+        when: '모바일 가입·결제처럼 "다음"·"결제하기" 버튼(1~2개)이 화면 아래에 붙어야 하는 화면.',
+        avoid: '짧은 데스크톱 폼 (→ 버튼 Stack), 대화상자·서랍의 버튼 (→ Modal·Drawer 의 footer), 화면 이동 탭바.',
+      },
     ],
   },
   {
