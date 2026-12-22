@@ -7,6 +7,7 @@ import {
   Breadcrumb,
   Button,
   Checkbox,
+  RadioGroup,
   Drawer,
   DrawerClose,
   DropdownMenu,
@@ -258,7 +259,7 @@ export default function NavigationPage() {
         <Typography variant="h3" as="h2">
           Drawer
         </Typography>
-        <Stack direction="row" gap={2}>
+        <Stack direction="row" gap={2} wrap>
           <Drawer
             title="필터"
             description="조건을 고르고 적용을 누르세요."
@@ -301,6 +302,27 @@ export default function NavigationPage() {
               <TextField label="링크" defaultValue="https://example.com/post/42" readOnly fullWidth />
               <TextField label="받는 사람 이메일" type="email" autoComplete="email" fullWidth />
             </Stack>
+          </Drawer>
+          <Drawer
+            side="bottom"
+            size="auto"
+            handle
+            title="정렬 기준"
+            trigger={
+              <Button variant="outline" color="neutral">
+                바텀시트
+              </Button>
+            }
+          >
+            <RadioGroup
+              label="정렬"
+              defaultValue="recent"
+              options={[
+                { value: 'recent', label: '최신순' },
+                { value: 'popular', label: '인기순' },
+                { value: 'price', label: '낮은 가격순' },
+              ]}
+            />
           </Drawer>
         </Stack>
       </Stack>

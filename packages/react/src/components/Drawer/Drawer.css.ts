@@ -1,6 +1,7 @@
 import { keyframes, style } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
 import { fadeIn, fadeOut, reducedMotion } from '../../styles/animations.css';
+import { forcedColors } from '../../styles/forcedColors.css';
 import { vars } from '../../theme/contract.css';
 
 export const overlay = style({
@@ -27,7 +28,9 @@ type Side = keyof typeof offscreen;
 
 function slide(side: Side) {
   const slideIn = keyframes({ from: { transform: offscreen[side] }, to: { transform: 'none' } });
-  const slideOut = keyframes({ from: { transform: 'none' }, to: { transform: offscreen[side] } });
+  // 바텀시트는 끌다 놓은 자리(--bestow-sheet-drag)에서 나간다
+  const outFrom = side === 'bottom' ? 'translateY(var(--bestow-sheet-drag, 0px))' : 'none';
+  const slideOut = keyframes({ from: { transform: outFrom }, to: { transform: offscreen[side] } });
   return {
     selectors: {
       '&[data-state="open"]': { animation: `${slideIn} ${vars.duration.slow} cubic-bezier(0.32, 0.72, 0, 1)` },
@@ -37,7 +40,7 @@ function slide(side: Side) {
 }
 
 const vertical = { top: 0, bottom: 0, height: '100%', maxWidth: '100vw' };
-const horizontal = { left: 0, right: 0, width: '100%', maxHeight: '100vh' };
+const horizontal = { left: 0, right: 0, width: '100%', maxHeight: ['100vh', '100dvh'] };
 
 export const content = recipe({
   base: {
@@ -61,10 +64,11 @@ export const content = recipe({
         borderTop: `1px solid ${vars.color.border.default}`,
         borderTopLeftRadius: vars.radius.lg,
         borderTopRightRadius: vars.radius.lg,
+        paddingBottom: 'env(safe-area-inset-bottom)',
         ...slide('bottom'),
       },
     },
-    size: { sm: {}, md: {}, lg: {} },
+    size: { sm: {}, md: {}, lg: {}, auto: {} },
   },
   // 좌우 패널은 너비, 위아래 패널은 높이를 정한다
   compoundVariants: [
@@ -74,6 +78,11 @@ export const content = recipe({
     { variants: { side: 'left', size: 'sm' }, style: { width: '320px' } },
     { variants: { side: 'left', size: 'md' }, style: { width: '420px' } },
     { variants: { side: 'left', size: 'lg' }, style: { width: '640px' } },
+    { variants: { side: 'right', size: 'auto' }, style: { width: '420px' } },
+    { variants: { side: 'left', size: 'auto' }, style: { width: '420px' } },
+    // 내용 높이 — 화면의 90% 까지(주소창이 접히는 모바일은 dvh)
+    { variants: { side: 'top', size: 'auto' }, style: { height: 'auto', maxHeight: ['90vh', '90dvh'] } },
+    { variants: { side: 'bottom', size: 'auto' }, style: { height: 'auto', maxHeight: ['90vh', '90dvh'] } },
     { variants: { side: 'top', size: 'sm' }, style: { height: '30vh' } },
     { variants: { side: 'top', size: 'md' }, style: { height: '50vh' } },
     { variants: { side: 'top', size: 'lg' }, style: { height: '80vh' } },
@@ -132,4 +141,30 @@ export const footer = style({
   gap: vars.space[2],
   padding: `${vars.space[4]} ${vars.space[6]}`,
   borderTop: `1px solid ${vars.color.border.default}`,
+});
+
+// 바텀시트 끌기: 끄는 동안 따라 움직이고, 놓으면 제자리로 돌아온다
+export const draggable = style({
+  transform: 'translateY(var(--bestow-sheet-drag, 0px))',
+  transition: `transform ${vars.duration.normal} ease-out`,
+  selectors: { '&[data-dragging]': { transition: 'none' } },
+  '@media': { [reducedMotion]: { transition: 'none' } },
+});
+
+// 손잡이 + 머리글. 이 영역만 터치 스크롤을 끄고 끌기를 받는다(본문 세로 스크롤은 그대로)
+export const grab = style({
+  touchAction: 'none',
+  cursor: 'grab',
+  userSelect: 'none',
+  selectors: { '&[data-sheet-grab]:active': { cursor: 'grabbing' } },
+});
+
+export const handleBar = style({
+  display: 'block',
+  width: '36px',
+  height: '4px',
+  margin: `${vars.space[2]} auto 0`,
+  borderRadius: vars.radius.full,
+  backgroundColor: vars.color.border.strong,
+  '@media': { [forcedColors]: { forcedColorAdjust: 'none', backgroundColor: 'GrayText' } },
 });

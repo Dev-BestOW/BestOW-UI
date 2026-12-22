@@ -257,7 +257,8 @@ export const componentA11y: ComponentA11yGroup[] = [
         keyboard:
           '열리면 안으로 포커스, Tab 이 안에서만 돈다(포커스 가둠), Esc 로 닫고 연 요소로 포커스 복귀(trigger 없이 제어해도 복귀).',
         screenReader: 'dialog, title 이 이름·description 이 설명. 열려 있는 동안 바깥 내용은 스크린리더에서 숨겨진다.',
-        yours: 'title 은 꼭 준다. 닫기 버튼을 숨기면 다른 닫기 수단을 둔다.',
+        yours:
+          'title 은 꼭 준다. 닫기 버튼을 숨기면 다른 닫기 수단을 둔다. 바텀시트(Drawer handle)의 손잡이는 장식(aria-hidden)이고 아래로 끌어 닫기는 포인터 보조 동작이라, 같은 일을 하는 닫기(X) 버튼·Esc·바깥 클릭을 그대로 둔다(셋을 모두 끄지 않는다).',
       },
       {
         name: 'AlertDialog',
