@@ -92,6 +92,11 @@ const INTERACTIONS = [
     act: (page) => page.getByRole('radio', { name: '오후 2:30' }).click(),
   },
   {
+    name: 'List 1,000행 — 한 행 누르기',
+    path: '/perf/list', // 큰 쪽(/perf)에 섞으면 다른 조작이 느려져 main 과 비교가 어긋난다
+    act: (page) => page.getByRole('button', { name: /^행 0003/ }).click(),
+  },
+  {
     name: 'AmountInput — 숫자 입력',
     prepare: (page) => page.getByRole('textbox', { name: '금액' }).focus(),
     act: (page) => page.keyboard.press('5'),
@@ -261,7 +266,11 @@ try {
       for (const interaction of INTERACTIONS) {
         let value;
         try {
-          value = await measureInteraction(browser, `${target.urls.playground}/perf`, interaction);
+          value = await measureInteraction(
+            browser,
+            `${target.urls.playground}${interaction.path ?? '/perf'}`,
+            interaction,
+          );
         } catch (error) {
           // 그 쪽에 없는 조작(새로 더한 컴포넌트) — 표에는 "—" 로 나온다
           console.log(`${target.name}: "${interaction.name}" 건너뜀 — ${String(error.message).split('\n')[0]}`);

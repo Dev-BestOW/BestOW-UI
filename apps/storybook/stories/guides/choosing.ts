@@ -238,6 +238,13 @@ export const choosing: ChoiceGroup[] = [
         path: docs('layout-container'),
         when: '페이지 본문을 가운데에 두고 최대 폭(sm~xl)과 좌우 여백(좁은 화면 16px · md 이상 24px)을 맞춤.',
       },
+      {
+        name: 'List · ListItem',
+        path: docs('components-list'),
+        when: '설정·내 정보·알림처럼 "아이콘 + 제목(+설명) + 오른쪽 값·화살표·스위치" 행이 줄지은 목록. 행 전체를 링크·버튼으로(as·asChild).',
+        avoid:
+          '이름–값을 보여 주기만 하는 상세 (→ DescriptionList), 열이 있는 데이터 (→ Table), 링크·버튼 행 안에 버튼·Switch 를 또 넣기.',
+      },
     ],
   },
   {

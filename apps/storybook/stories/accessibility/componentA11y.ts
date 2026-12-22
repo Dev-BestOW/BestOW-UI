@@ -421,6 +421,15 @@ export const componentA11y: ComponentA11yGroup[] = [
         yours: '제목 단계(h1~h6)는 모양이 아니라 문서 구조로 정한다.',
       },
       {
+        name: 'List · ListItem',
+        keyboard:
+          '눌리지 않는 행은 포커스를 받지 않는다. 링크·버튼 행(as·asChild)은 Tab 으로 하나씩, 링크는 Enter, 버튼은 Enter·Space. 포커스 링은 항상 보인다.',
+        screenReader:
+          'ul > li — "목록, N개 항목" 으로 읽는다(aria-label 로 목록 이름). 링크·버튼 행의 이름은 제목·설명·오른쪽 값을 이어 읽는다. 화살표·왼쪽 아이콘은 장식이라 숨긴다. 스위치 행은 Switch 에 aria-label(제목과 같게)을 주거나 as="label" 로 감싸 제목이 이름이 되게 한다.',
+        yours:
+          '링크·버튼 행 안(trailing)에 버튼·링크·Switch 를 넣지 않는다 — 눌리는 요소 안에 눌리는 요소가 생긴다. 왼쪽 Avatar·이미지는 의미가 있으면 이름(alt)을 준다.',
+      },
+      {
         name: 'DescriptionList',
         keyboard: '포커스를 받지 않는다.',
         screenReader:

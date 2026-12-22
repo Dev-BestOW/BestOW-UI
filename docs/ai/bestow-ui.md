@@ -15,7 +15,7 @@ props 를 모르면 추측하지 말고 전체 문서를 읽는다: https://best
 
 - 그대로 쓸 수 있다: `Typography` `Stack` `Grid` `Container` `Card` `Badge` `Divider` `EmptyState` `Progress` `Skeleton` `DescriptionList` `VisuallyHidden` `FormField`,
   그리고 함수 `createTheme` `createIntentColors` `formatPhoneNumber` `formatBusinessNumber` `formatKoreanAmount` `formatKoreanDate` `maskPhoneNumber` `maskName` `maskDigits` `matchesKorean`(초성 검색) 등.
-- 나머지 컴포넌트(입력·버튼·오버레이)는 클라이언트 컴포넌트다. 서버 컴포넌트에서 렌더링은 되지만 이벤트 핸들러는 `'use client'` 파일에서 넘긴다.
+- 나머지 컴포넌트(입력·버튼·오버레이·`List`)는 클라이언트 컴포넌트다. 서버 컴포넌트에서 렌더링은 되지만 이벤트 핸들러는 `'use client'` 파일에서 넘긴다.
 - 라우터 링크: 클라이언트에서는 `<Link as={NextLink} href="/a">`, 서버 컴포넌트에서는 `<Link asChild><NextLink href="/a">…</NextLink></Link>`(함수를 props 로 넘길 수 없다). 링크 모양 버튼은 어디서나 `<Button asChild><NextLink href="/a">…</NextLink></Button>`.
 
 ## 한국 서비스 입력 — 직접 만들지 말고 이것을 쓴다
@@ -41,7 +41,7 @@ props 를 모르면 추측하지 말고 전체 문서를 읽는다: https://best
 
 - 하나 고르기: 2~5개는 `RadioGroup`(폼)·`SegmentedControl`(바로 반영되는 보기 전환), 많으면 `NativeSelect`(가볍다, 모바일은 OS 선택 창) 또는 `Select`, 아주 많아 검색해야 하면 `Combobox`(초성 `ㄱㅁ`·입력 중인 한글로도 찾는 것이 기본 — 직접 거를 때도 `matchesKorean` 을 쓴다).
 - 여러 개 고르기: 항목이 적으면 `CheckboxGroup`, 많아 검색해야 하면 `MultiCombobox`(값 `string[]`, 고른 값은 칩, 개수 제한 `maxSelected` — Combobox 와 같은 초성 검색). 켜고 끄기: `Switch`(바로 반영), 폼 제출 값이면 `Checkbox`.
-- 알림: 화면 안 안내 `Alert`, 잠깐 뜨는 결과는 토스트(`useToast` — `ToastProvider` 안에서), 삭제·탈퇴·결제 취소처럼 되돌리기 어려운 일의 확인은 `AlertDialog`(`color="danger"`, `confirmLabel` 에 하는 일, Promise 를 돌려주는 `onConfirm` 이면 끝날 때까지 로딩), 입력이 필요한 결정은 `Modal`. 옆에서 열리는 패널 `Drawer`, 모바일 옵션·정렬·필터의 바텀시트는 `Drawer side="bottom" size="auto" handle`(손잡이를 끌어 닫는 건 보조 동작 — 닫기 버튼·Esc 는 그대로 둔다).
+- 알림: 화면 안 안내 `Alert`, 잠깐 뜨는 결과는 토스트(`useToast` — `ToastProvider` 안에서), 삭제·탈퇴·결제 취소처럼 되돌리기 어려운 일의 확인은 `AlertDialog`(`color="danger"`, `confirmLabel` 에 하는 일, Promise 를 돌려주는 `onConfirm` 이면 끝날 때까지 로딩), 입력이 필요한 결정은 `Modal`. 설정·내 정보처럼 행이 줄지은 목록은 `List`·`ListItem`(링크·버튼 행은 `as`·`asChild`, 그 행의 `trailing` 에는 버튼·Switch 를 넣지 않는다). 옆에서 열리는 패널 `Drawer`, 모바일 옵션·정렬·필터의 바텀시트는 `Drawer side="bottom" size="auto" handle`(손잡이를 끌어 닫는 건 보조 동작 — 닫기 버튼·Esc 는 그대로 둔다).
 - 입력: `TextField` `Textarea` `PasswordInput` `SearchInput` `NumberInput`. 단계 표시 `Stepper`(표시용 — 이동은 이전·다음 버튼).
 
 ## props 규칙

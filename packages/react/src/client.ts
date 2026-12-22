@@ -39,6 +39,7 @@ export * from './components/DropdownMenu';
 export * from './components/IconButton';
 export * from './components/Input';
 export * from './components/Link';
+export * from './components/List';
 export * from './components/Modal';
 export * from './components/NumberInput';
 export * from './components/Pagination';

@@ -486,3 +486,25 @@ test('TimeSlotPicker: Tab 으로 들어와 화살표로 칸을 고르고, 마감
   await page.keyboard.press('ArrowUp');
   await expect(group.getByRole('radio', { name: '오후 1:00' })).toBeChecked();
 });
+
+test('List: Tab 은 눌리는 행만 하나씩 지나고, 버튼 행은 Enter 로 실행되며, 스위치 행은 Switch 만 포커스를 받는다', async ({
+  page,
+}) => {
+  await page.goto('/navigation');
+  const list = page.getByRole('list', { name: '설정 목록' });
+  await expect(list.getByRole('listitem')).toHaveCount(4);
+  await list.getByRole('link', { name: /내 정보/ }).focus();
+  await page.keyboard.press('Tab');
+  const clear = list.getByRole('button', { name: '캐시 지우기' });
+  await expect(clear).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('캐시를 지웠어요').first()).toBeVisible();
+  await page.keyboard.press('Tab');
+  const toggle = list.getByRole('switch', { name: '알림' });
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(toggle).toBeChecked();
+  // 눌리지 않는 "앱 버전" 행은 포커스를 받지 않는다 — 다음 Tab 은 목록 밖으로 나간다
+  await page.keyboard.press('Tab');
+  await expect(list.locator(':focus')).toHaveCount(0);
+});

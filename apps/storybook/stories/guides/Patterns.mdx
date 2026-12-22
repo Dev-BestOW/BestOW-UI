@@ -227,6 +227,26 @@ export const tabbar = style({
 export const main = style({ paddingBottom: '5rem', '@media': { [media.md]: { paddingBottom: 0 } } });
 ```
 
+## 설정·내 정보 화면 (List)
+
+"아이콘 + 제목(+설명) + 오른쪽 값·화살표·스위치" 행이 줄지은 화면은 [List](?path=/docs/components-list--docs)·`ListItem` 으로 만들어요.
+`DescriptionList` 는 이름–값을 보여 주기만 하는 상세용이고, 누르거나 켜는 행은 `List` 예요.
+
+- **다른 화면으로 가는 행** — `as="a"`(또는 라우터 링크 `as={NextLink}`, 서버 컴포넌트는 `asChild`) + `chevron`. 행 전체가 눌려요.
+- **동작 행(로그아웃 등)** — `as="button"`(`type="button"` 기본).
+- **켜고 끄는 행** — 눌리지 않는 행에 `trailing={<Switch aria-label="알림" />}`. 행 어디를 눌러도 켜지게 하려면 `as="label"` 로 감싸요.
+- 링크·버튼 행의 `trailing` 에는 값·Badge 같은 **표시만** 둬요 — 눌리는 요소 안에 버튼·Switch 를 넣을 수 없어요.
+
+```tsx
+<List aria-label="설정">
+  <ListItem asChild leading={<UserIcon />} title="내 정보" description="이름·연락처" chevron>
+    <NextLink href="/me" />
+  </ListItem>
+  <ListItem leading={<BellIcon />} title="알림" trailing={<Switch aria-label="알림" defaultChecked />} />
+  <ListItem as="button" title="로그아웃" onClick={logout} />
+</List>
+```
+
 ## 모바일 옵션·필터 (바텀시트)
 
 좁은 화면에서 정렬·필터·옵션 고르기는 아래에서 올라오는 시트가 손에 닿기 쉬워요. [Drawer](?path=/docs/components-drawer--docs)에
