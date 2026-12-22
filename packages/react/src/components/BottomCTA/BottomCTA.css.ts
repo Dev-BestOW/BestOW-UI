@@ -40,4 +40,5 @@ export const actions = style({
 globalStyle(`${root} ${actions} > *`, { flex: '1 1 8rem', minWidth: 0, whiteSpace: 'normal' });
 
 // Tab 으로 옮긴 포커스가 버튼 뒤에 가려지지 않게(WCAG 2.4.11). :has 를 모르는 브라우저는 그대로다
-globalStyle('html:has([data-bottom-cta])', { scrollPaddingBottom: '7rem' });
+// WebKit 은 글자 입력칸을 칸 전체가 아니라 커서 위치로 맞춰 스크롤해 칸 아래가 10px 남짓 더 내려온다 — 버튼 영역(설명 포함 약 7rem)보다 넉넉히
+globalStyle('html:has([data-bottom-cta])', { scrollPaddingBottom: 'calc(8rem + env(safe-area-inset-bottom, 0px))' });

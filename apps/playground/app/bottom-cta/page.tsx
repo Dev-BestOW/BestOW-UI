@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   description: '긴 가입 화면에서 아래에 붙는 버튼 영역(BottomCTA)을 확인하는 쪽이에요.',
 };
 
-// viewport-fit=cover 라야 safe-area 값이 들어오고, 안드로이드 Chrome 은 interactiveWidget 으로 키보드 위에 둔다(iOS 미지원)
-export const viewport: Viewport = { viewportFit: 'cover', interactiveWidget: 'resizes-content' };
+// viewport-fit=cover 라야 safe-area 값이 들어온다. interactiveWidget 은 WebKit 이 콘솔 오류를 남겨(E2E 가 막는다) 여기서는 뺀다
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 const FIELDS = [
   '이름',

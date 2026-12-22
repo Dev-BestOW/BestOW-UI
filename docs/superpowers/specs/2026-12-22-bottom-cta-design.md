@@ -32,7 +32,7 @@ TDS(BottomCTA)·SEED·Vapor 3곳이 갖췄고, 코드·Patterns 에 같은 것�
 - `BottomCTA` — `div`, props: `description?: ReactNode`, `children`, 나머지 HTML 속성, `ref`. hook 없음 → `shared.ts`(서버 컴포넌트에서 쓸 수 있음).
 - 모양: `bg.default` 배경 + 위 `border.default` 1px, 안쪽 여백 `space[4]`, 아래는 `+ env(safe-area-inset-bottom)`. 자식은 가로 줄에서 **같은 너비**(`flex: 1`) — 버튼 하나면 전체 폭. 설명은 버튼 위 가운데, `body-sm`·`fg.muted`.
 - z-index: `vars.zIndex` 중 오버레이보다 낮은 값(Table sticky 머리보다 높게).
-- **포커스 가림**: `html:has([data-bottom-cta]) { scroll-padding-bottom: 7rem }`(`@layer bestow` 안이라 사용자 CSS 가 이긴다). `:has` 미지원 브라우저는 그대로(가림 가능 — 문서에 적음). 설명이 길거나 글자를 키워 높이가 늘면 사용자가 값을 덮어쓴다.
+- **포커스 가림**: `html:has([data-bottom-cta]) { scroll-padding-bottom: calc(8rem + safe-area) }`(WebKit 은 커서 위치로 스크롤해 칸 아래가 더 내려온다 — CI 에서 확인해 7rem → 8rem)(`@layer bestow` 안이라 사용자 CSS 가 이긴다). `:has` 미지원 브라우저는 그대로(가림 가능 — 문서에 적음). 설명이 길거나 글자를 키워 높이가 늘면 사용자가 값을 덮어쓴다.
 - 문서: 안드로이드 Chrome 에서 키보드 위에 두려면 viewport 에 `interactive-widget=resizes-content`(iOS 는 지원 안 함). Next.js 는 `export const viewport = { interactiveWidget: 'resizes-content', viewportFit: 'cover' }` — `viewport-fit=cover` 가 있어야 safe-area 값이 들어온다.
 
 ## 접근성
