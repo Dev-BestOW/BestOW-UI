@@ -53,6 +53,8 @@ export function softwareSourceCode() {
       '한국 서비스를 위한 접근성 검증 React 디자인 시스템. 전화번호·사업자등록번호·금액·주소 입력, 약관 동의, 인증번호 같은 한국 서비스 입력 컴포넌트와 서식·검증 함수.',
     url: absoluteUrl('/'),
     codeRepository: links.github,
+    // 같은 라이브러리의 다른 공개 주소 — 이름이 비슷한 다른 대상(Bestow Inc 등)과 가른다
+    sameAs: [links.github, links.npm],
     programmingLanguage: 'TypeScript',
     runtimePlatform: 'React',
     license: 'https://opensource.org/licenses/MIT',
