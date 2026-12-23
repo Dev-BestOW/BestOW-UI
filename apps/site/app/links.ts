@@ -21,6 +21,7 @@ export const links = {
   koreanUtils: `${basePath}/korean-utils/`,
   components: `${basePath}/components/`,
   compare: `${basePath}/compare/`,
+  designSystem: `${basePath}/design-system/`,
   changelog: `${basePath}/changelog/`,
   support: 'https://github.com/Dev-BestOW/BestOW-UI/blob/main/SUPPORT.md',
   koreanUtilsNpm: 'https://www.npmjs.com/package/@bestow-ui/korean-utils',

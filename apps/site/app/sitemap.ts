@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { changelogDates } from './changelog/changelog';
 import { compareDates } from './compare/data';
 import { kitDatesFor, kitPages } from './components/kit';
+import { designSystemDates } from './design-system/data';
 import { guideDatesFor, guides } from './korean-utils/guides';
 import { basePath, siteOrigin } from './links';
 
@@ -25,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guides.map((guide) => ({ path: `/korean-utils/${guide.slug}/`, modified: guideDatesFor(guide).modified })),
     { path: '/components/' },
     { path: '/compare/', modified: compareDates.modified },
+    { path: '/design-system/', modified: designSystemDates.modified },
     { path: '/changelog/', modified: changelogDates().modified },
     ...kitPages.map((page) => ({ path: `/components/${page.slug}/`, modified: kitDatesFor(page).modified })),
     { path: '/storybook/' },
