@@ -28,6 +28,7 @@ describe('softwareSourceCode', () => {
       '@type': 'SoftwareSourceCode',
       name: 'BestOW UI',
       codeRepository: 'https://github.com/Dev-BestOW/BestOW-UI',
+      sameAs: ['https://github.com/Dev-BestOW/BestOW-UI', 'https://www.npmjs.com/package/@bestow-ui/react'],
       programmingLanguage: 'TypeScript',
       license: 'https://opensource.org/licenses/MIT',
       url: 'https://bestow-ui.com/',
