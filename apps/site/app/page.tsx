@@ -65,6 +65,11 @@ const more = [
     label: '언제 무엇을 쓰나',
     body: 'Select 와 NativeSelect, Modal 과 Drawer 처럼 비슷한 컴포넌트 고르는 기준이에요.',
   },
+  {
+    href: links.designSystem,
+    label: '디자인 시스템이란',
+    body: '무엇으로 이루어지는지, UI 라이브러리와 무엇이 다른지, 직접 만들지 가져다 쓸지 고르는 기준이에요.',
+  },
   { href: links.llms, label: 'llms.txt', body: 'Cursor·Claude 같은 AI 코딩 도구에 넣는 문서예요.' },
   { href: links.changelog, label: '변경 기록', body: '버전마다 새 기능과 고친 것을 배포 날짜순으로 모았어요.' },
   { href: links.github, label: 'GitHub', body: '소스, 이슈, Discussions 가 있어요.' },
@@ -83,8 +88,8 @@ export default function Page() {
             <span className="nowrap">이제 처음부터</span> <span className="nowrap">만들지 마세요</span>
           </Typography>
           <Typography variant="body-lg" color="muted" className="hero-lead">
-            전화번호·사업자등록번호·금액·약관 동의처럼 매번 직접 만들던 부품을 React 컴포넌트로 드려요. 모든 컴포넌트는
-            접근성 검사를 통과해야 배포돼요.
+            BestOW UI 는 한국 서비스를 위한 React 디자인 시스템이에요. 전화번호·사업자등록번호·금액·약관 동의처럼 매번
+            직접 만들던 부품을 컴포넌트로 드리고, 모든 컴포넌트는 접근성 검사를 통과해야 배포돼요.
           </Typography>
           <CopyCommand command="npm install @bestow-ui/react" />
           <div className="hero-actions">

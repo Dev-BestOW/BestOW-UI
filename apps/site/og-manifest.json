@@ -13,6 +13,7 @@
   "/korean-utils/hangul-search/": "한글 초성 검색 — ㄱㅁ 으로 국민은행 찾기",
   "/components/": "한국 서비스 입력 컴포넌트",
   "/compare/": "한국 서비스용 React UI 라이브러리 비교",
+  "/design-system/": "디자인 시스템이란 — 구성 요소와 고르는 기준",
   "/changelog/": "변경 기록",
   "/components/phone-number-input/": "React 전화번호 입력 컴포넌트 — 하이픈 자동·커서 유지",
   "/components/business-number-input/": "React 사업자등록번호 입력 컴포넌트 — 하이픈 자동·검증 공식",
