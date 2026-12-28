@@ -1,6 +1,6 @@
 // 함수 문서 쪽에 붙는 참고 표. 값은 korean-utils 를 불러 만든다 — 함수와 표가 어긋나지 않게(라이브러리에 없는 참고 자료만 값으로 적는다).
 import { getChoseong, KOREAN_BANKS, parseResidentNumber } from '@bestow-ui/korean-utils';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Typography } from '@bestow-ui/react';
+import { Link, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Typography } from '@bestow-ui/react';
 import { bankCodesCheckedAt } from './guides';
 
 /** 주민·외국인등록번호 뒷자리 첫 숫자 순서(많이 보는 1~4 먼저, 1800년대 9·0 은 끝에) */
@@ -111,8 +111,9 @@ export function AccountFormatSection() {
       </Typography>
       <Typography className="doc-text">
         계좌번호는 은행이 정하는 번호라 자릿수와 하이픈 위치가 은행마다 달라요. 보통 앞쪽에 지점이나 상품 종류를
-        나타내는 숫자가 오고, 그 뒤에 개설 순서대로 매긴 번호가 붙어요. 은행들은 자기 계좌번호 형식을 공식으로 공개하지
-        않아서, 이 쪽에는 은행별 형식 표를 싣지 않았어요.
+        나타내는 숫자가 오고, 그 뒤에 개설 순서대로 매긴 번호가 붙어요. 은행별 체계는 금융결제원의{' '}
+        <Link href="https://www.cmsedi.or.kr/cms/board/workdata/cms">참가기관별 CMS 계좌번호 체계</Link> 문서에서 확인할
+        수 있어요. 개설 시기와 상품에 따라 달라서, 입력 칸에서는 형식을 강제하지 않는 편이 안전해요.
       </Typography>
       <ul className="doc-notes">
         <li>
