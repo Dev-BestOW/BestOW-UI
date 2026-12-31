@@ -12,6 +12,7 @@ import {
 } from '@bestow-ui/react';
 import { MoonIcon, SunIcon } from '@bestow-ui/icons';
 import { useEffect, useState, type ReactNode } from 'react';
+import { blogOrigin } from './blog';
 import { basePath, links } from './links';
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -69,7 +70,10 @@ export function Providers({ children }: { children: ReactNode }) {
         </header>
         <main id="main">{children}</main>
         <footer className="site-footer">
-          <div className="site-inner">
+          <div className="site-inner site-footer-lines">
+            <Typography variant="body-sm" color="muted">
+              만든 과정은 <Link href={`${blogOrigin}/`}>BestOW 개발 블로그</Link>에 적고 있어요.
+            </Typography>
             <Typography variant="body-sm" color="muted">
               MIT 라이선스 © Dev-BestOW. 아이콘 그림은 Lucide 기반이라 ISC 예요.
             </Typography>
