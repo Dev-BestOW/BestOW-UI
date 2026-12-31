@@ -38,10 +38,22 @@
 
 ## 웹사이트 방문 통계
 
-소개 사이트·Storybook 문서·예제 앱(https://bestow-ui.com/ 아래)에는 어떤 문서가 읽히는지 알기 위해
-[Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) 를 붙여요(2026-11-14 결정 — 저장소 변수에 토큰을 넣은 배포부터).
+소개 사이트·Storybook 문서·예제 앱(https://bestow-ui.com/ 아래)에는 어떤 문서가 읽히고 어디서 들어오는지 알기 위해 통계 도구 두 가지를 붙여요.
+npm 패키지에는 들어가지 않아요.
 
-- 쿠키·로컬 저장소를 쓰지 않고, 방문자를 따라다니며 식별하지 않아요(Cloudflare 설명 기준). 그래서 동의 배너가 없어요.
+**[Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)** (2026-11-14 결정)
+
+- 쿠키·로컬 저장소를 쓰지 않고, 방문자를 따라다니며 식별하지 않아요(Cloudflare 설명 기준).
 - 모으는 것: 본 페이지 주소, 들어온 곳(referrer), 브라우저·기기 종류, 국가, 페이지 로딩 시간 같은 집계값.
-- 통계는 메인테이너만 Cloudflare 대시보드에서 봐요. 광고·다른 서비스와 공유하지 않아요.
+
+**[Google Analytics 4](https://support.google.com/analytics/answer/12017362)** (2026-12-31 결정 — 저장소 변수에 측정 ID 를 넣은 배포부터)
+
+- **쿠키를 써요.** 다시 온 방문인지 구분하려고 `_ga` 로 시작하는 쿠키에 임의로 만든 번호를 저장해요.
+- 모으는 것: 본 페이지 주소, 들어온 곳, 브라우저·기기 종류, 대략적인 지역, 스크롤·바깥 링크 클릭 같은 사용 기록. 이 기록은 Google 서버로 보내져 처리돼요.
+- 광고용 기능(Google 신호 데이터·광고 개인 최적화)은 코드에서 꺼 두었어요.
+- 원하지 않으면 브라우저에서 쿠키를 막거나 [Google Analytics 차단 부가기능](https://tools.google.com/dlpage/gaoptout)을 쓰면 돼요.
+
+공통
+
+- 통계는 메인테이너만 봐요. 동의 배너는 없어요.
 - 브라우저의 추적 방지·광고 차단 기능으로 막아도 사이트는 똑같이 동작해요.

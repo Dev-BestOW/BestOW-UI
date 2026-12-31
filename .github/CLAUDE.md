@@ -29,7 +29,7 @@
   changeset(patch)을 더해 머지**(안 하면 npm 에 안 나감). 못 고치는 경고는 pnpm-workspace.yaml 끝 overrides 로
 - `workflows/release.yml` — main: changesets/action — 버전 PR 생성 또는 npm 배포 (OIDC)
 - `workflows/storybook.yml` — main: 소개 사이트(루트) + Storybook(/storybook/) + playground(/playground/) 를 GitHub Pages 로 배포.
-  - 방문 통계(Cloudflare Web Analytics, 쿠키 없음 — SECURITY.md)는 저장소 변수 CF_WEB_ANALYTICS_TOKEN 이 있을 때만 이 배포 빌드에 들어간다
+  - 방문 통계(Cloudflare Web Analytics·GA4 — SECURITY.md)는 저장소 변수 CF_WEB_ANALYTICS_TOKEN·GA_MEASUREMENT_ID 가 있을 때만 이 배포 빌드에 들어간다
     (apps/site·playground 의 app/analytics.tsx, .storybook/main.ts managerHead). 로컬·CI·E2E 빌드에는 없다(site E2E 가 확인)
     (scripts/assemble-pages.sh 가 폴더를 모으고 빠진 파일이 있으면 실패)
   - IndexNow(scripts/indexnow.mjs, 의존성 없음): build job 이 배포 전 지금 떠 있는 sitemap 과 새 sitemap 을 비교해 바뀐 주소(새로 생김·없어짐·`lastmod` 바뀜)를 고르고,
