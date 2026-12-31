@@ -6,16 +6,18 @@
 >
 > **갱신 규칙:** 작업을 끝내면 "남은 일" 을 고치고 맨 아래 "진행 기록" 에 한 줄 추가한다. 끝난 항목의 상세 메모는 ROADMAP-HISTORY 로 옮기고 여기에는 남기지 않는다.
 
-## 🔁 다음 세션 시작하기 (인수인계 — 2026-12-28 기준)
+## 🔁 다음 세션 시작하기 (인수인계 — 2026-12-31 기준)
 
 **지금 상태**
-- **스프린트 12/17 ~ 12/31:** 목표(① 바텀시트 ② List ④ 성능 한도)는 모두 끝, ③ ToggleGroup 은 보류. 목표 밖으로 `BottomCTA` 를 당겨 함께 끝냄. 남은 것은 12/31 버전 PR 머지뿐.
-- **버전 PR #74** 열림 — react 2.4.0(바텀시트 #72·List #73·BottomCTA #75). **12/31(목) 머지, 연말이라 1/7 로 미룰지는 그때.**
-- npm: react 2.3.1(12/21) · tokens 2.2.0 · korean-utils 0.5.2 · icons 0.2.1.
+- **스프린트 12/17 ~ 12/31:** 목표(① 바텀시트 ② List ④ 성능 한도)는 모두 끝, ③ ToggleGroup 은 보류. 목표 밖으로 `BottomCTA` 를 당겨 함께 끝냄. 12/31 배포로 마감.
+- **react 2.4.0 배포 끝(12/31, 버전 PR #74)** — 바텀시트 #72·List #73·BottomCTA #75. **다음 정기 배포일: 2027-01-14(목).**
+- npm: react 2.4.0(12/31) · tokens 2.2.0 · korean-utils 0.5.2 · icons 0.2.1.
+- 번들 "앱 기본" 조합이 4.34 kB 로 한도 4.4 kB 에 거의 참(12/31) — 다음 기능 전에 확인.
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
-- **12/31 배포 뒤:** 전체 점검 후속 W5~W10(아래 "남은 일"). 빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
+- **지금 할 일:** 전체 점검 후속 W5~W10(아래 "남은 일"). 빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
 - 통계: Cloudflare API 토큰은 12/23 만료(다시 읽을 때만 새로 만듦). Search Console "표준 없는 중복 페이지"·다음 GEO 기록은 1월 초.
-- Dependabot css-what 업데이트가 main push 마다 실패로 남는다 — 상위(`@vanilla-extract/css`)가 고치기 전엔 못 고침, W5 에서 overrides 시도(그 전까지 무시). parse5(high, 고친 버전 8.1.1)도 12/23 부터 같은 실패 — 테스트용 jsdom 27 이 물고 있어 패키지 사용자에게는 영향 없음, W5 에서 함께.
+- Dependabot css-what 업데이트가 main push 마다 실패로 남는다 — 상위(`@vanilla-extract/css`)가 고치기 전엔 못 고침, W5 에서 overrides 시도(그 전까지 무시). parse5(high, 고친 버전 8.1.1)도 12/23 부터 같은 실패 — 테스트용 jsdom 27 이 물고 있어 패키지 사용자에게는 영향 없음, W5 에서 함께. ws(고친 버전 8.23.4)도 12/31 부터 같은 실패 — 배포 패키지의 dependencies 에는 없음(`pnpm why --prod`), W5 에서 함께.
+- Dependabot PR #79(js-yaml)·#80(glob)·#81(minimatch) 12/31 열림 — `pnpm-lock.yaml` 만 바뀌고 배포 패키지의 dependencies 에 없어 changeset 불필요. CI 통과 뒤 머지.
 - 성능 측정: 큰 목록은 `/perf` 에 섞지 말고 `/perf/<이름>` + 조작의 `path`(perf/README). 러너에 따라 `Performance limits` 가 흔들릴 수 있다(12/22 #75, 12/28 #77 — 재실행으로 통과).
 - E2E: 로컬은 부하·글꼴에 민감(320px 넘침을 놓칠 수 있음 — playground 가로 줄은 처음부터 `wrap`). WebKit 은 입력칸을 커서 위치로 스크롤한다(12/22).
 - **배포 주기: 격주 목요일**(11/19 → 12/3 → 12/17, SUPPORT.md). 보안·심각한 버그만 바로 patch. 작업을 끝내면 다음 배포일을 함께 알린다.
@@ -71,7 +73,7 @@
 
 ### Claude 가 할 일
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
-  - 스프린트 사이(12/31 배포 뒤): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what·parse5 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(57 kB)
+  - 스프린트 사이(12/31 배포 끝 — 지금): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what·parse5·ws 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(57 kB)
   - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범.
 - **ToggleGroup(보류, 12/22):** 필터 칩 여러 개 고르기는 `Tag`·`TagGroup` 으로 이미 된다. 비어 있는 것은 묶음 단위 상태(`type="single"·"multiple"`)·화살표 이동·아이콘 토글 묶음뿐 — 요청이 생기면 그 부분만 설계.
 - **기본 컴포넌트 후보(뒤로):** `BottomCTA` 의 가상 키보드 따라 올리기(실기기 확인 뒤),
@@ -121,3 +123,4 @@
 | 2026-12-22 | #75 `BottomCTA` 머지(squash). CI 에서 고친 것: WebKit 이 입력칸을 커서 위치로 스크롤해 버튼에 가려짐 → scroll-padding 8rem + safe-area. `Performance limits` 1회 실패는 흔들림(로컬 A/B 로 새 CSS 영향 없음 확인 → 재실행 통과). 버전 PR #74 에 react 2.4.0 으로 함께 실림. ROADMAP 정리 |
 | 2026-12-23 | SEO·AEO·GEO 점검 후속(브랜치 `feat/site-software-sameas`): 첫 화면 `SoftwareSourceCode` JSON-LD 에 `sameAs`(GitHub 저장소·npm) — 이름이 비슷한 Bestow Inc 와 가르기 위한 것, 효과는 1월 GEO 기록에서 확인(입증된 것 아님). 남은 제안(질문형 소제목·일반 컴포넌트 정적 문서·계좌번호 형식 답 문단)은 하지 않음 |
 | 2026-12-28 | 확인: ① 아이폰 실기기 — BottomCTA·바텀시트 끌기 정상(사용자 확인) ② W2 뒤 CI Firefox E2E(12/11~12/28) 65회 중 성공 62·취소 2·실패 1(#72 의 320px 넘침, 세 브라우저 모두 실패한 실제 버그), 재시도 끝에 통과한 기록 0. E2E 단계 중앙값 chromium 72.5·firefox 120·webkit 142 s(전 70·116·134) ③ #77(계좌번호 체계 문서 안내) `Performance limits` 재실행 통과 → 머지·배포 확인(Combobox 한 글자 입력 1차 264 → 320 ms, 2차 328 → 312 ms — 사이트 문서만 바꾼 PR 이라 흔들림) |
+| 2026-12-31 | 정기 배포: 머지 전 PR #74 head 를 따로 빌드(size 통과)해 묶은 tarball 을 빈 프로젝트 3곳에 설치 — React 19 + Vite·React 18(ESM·CJS·타입·renderToString)·Next.js 16.4.6(서버 컴포넌트 빌드), Chrome 390px 에서 BottomCTA·List·바텀시트(끌어 닫기·Esc·포커스 복귀) 통과. #74 머지 → CI·Release·Pages 성공, npm react 2.4.0(배포본 재설치 확인, 검사한 것과 코드 같음 — chunk 파일 이름만 다름), 태그·GitHub Release, 사이트 `/changelog/` 2.4.0 |
