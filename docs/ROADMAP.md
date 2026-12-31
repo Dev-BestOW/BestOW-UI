@@ -72,7 +72,7 @@
 
 ### Claude 가 할 일
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
-  - 스프린트 사이(12/31 배포 끝 — 지금): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what·parse5·ws 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(59 kB)
+  - 스프린트 사이(12/31 배포 끝 — 지금): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what·parse5·ws 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림)
   - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범.
 - **ToggleGroup(보류, 12/22):** 필터 칩 여러 개 고르기는 `Tag`·`TagGroup` 으로 이미 된다. 비어 있는 것은 묶음 단위 상태(`type="single"·"multiple"`)·화살표 이동·아이콘 토글 묶음뿐 — 요청이 생기면 그 부분만 설계.
 - **기본 컴포넌트 후보(뒤로):** `BottomCTA` 의 가상 키보드 따라 올리기(아이폰은 12/28 확인에서 지금 동작이 정상 — 요청이 생기면),
@@ -114,3 +114,4 @@
 |---|---|
 | 2026-12-31 | 정기 배포: 머지 전 PR #74 head 를 따로 빌드(size 통과)해 묶은 tarball 을 빈 프로젝트 3곳에 설치 — React 19 + Vite·React 18(ESM·CJS·타입·renderToString)·Next.js 16.4.6(서버 컴포넌트 빌드), Chrome 390px 에서 BottomCTA·List·바텀시트(끌어 닫기·Esc·포커스 복귀) 통과. #74 머지 → CI·Release·Pages 성공, npm react 2.4.0(배포본 재설치 확인, 검사한 것과 코드 같음 — chunk 파일 이름만 다름), 태그·GitHub Release, 사이트 `/changelog/` 2.4.0 |
 | 2026-12-31 | 스프린트 마감 정리(문서만): 12/17~12/28 진행 기록 → ROADMAP-HISTORY, 끝난 설계·계획 5개 `docs/superpowers/` → `archive/`, 지난 내용이 남은 줄 고침(배포 주기·막힘 풀린 jsdom·Ubuntu 26·번들 한도 여유) |
+| 2026-12-31 | 점검 W7: 루트 `CLAUDE.md` 59 → 18 kB(브랜치 `docs/split-claude-md`, 문서만 — changeset 없음). 폴더 전용 내용을 `packages/react`·`apps/{storybook,site,playground}`·`examples`·`.github` 의 `CLAUDE.md` 로 옮기고, 원문의 모든 줄이 한 곳에 있는지 스크립트로 대조(빠진 규칙 0). 새 세션에서 `apps/site` 파일을 열면 그 안내와 `AGENTS.md` 가 함께 불려 오는 것 확인. 옛 내용 1개 고침(Actions 로그는 gh 인증으로 읽을 수 있음) |
