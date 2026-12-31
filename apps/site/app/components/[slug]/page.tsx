@@ -3,7 +3,7 @@ import { BlogPosts } from '../../BlogPosts';
 import { DocDates } from '../../DocDates';
 import { notFound } from 'next/navigation';
 import { CopyCommand } from '../../CopyCommand';
-import { koreanUtilsHref, storybookHref } from '../../links';
+import { componentHref, koreanUtilsHref, storybookHref } from '../../links';
 import { pageMetadata } from '../../seo';
 import { breadcrumbItems, docArticle, JsonLd } from '../../structured-data';
 import { Demo } from '../Demo';
@@ -46,6 +46,7 @@ function CodeBlock({ code, label }: { code: string; label: string }) {
 export default async function Page({ params }: Props) {
   const page = findKitPage((await params).slug);
   if (!page) notFound();
+  const others = kitPages.filter(({ slug }) => slug !== page.slug);
   // 빌드 때 소스에서 읽는다 — 찾지 못하면 throw 해 빌드가 멈춘다
   const props = componentProps(page.name);
   const a11y = componentA11yFor(page.name);
@@ -168,6 +169,19 @@ export default async function Page({ params }: Props) {
               <Link href={koreanUtilsHref(page.utilsSlug)}>같은 서식 함수(@bestow-ui/korean-utils)</Link>
             </li>
           )}
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="others-title">
+        <Typography id="others-title" as="h2" variant="h2" className="doc-section-title">
+          다른 컴포넌트
+        </Typography>
+        <ul className="doc-others">
+          {others.map((other) => (
+            <li key={other.slug}>
+              <Link href={componentHref(other.slug)}>{other.title}</Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </article>

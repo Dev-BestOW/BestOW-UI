@@ -17,6 +17,9 @@ test('목록: 모든 컴포넌트 문서로 가는 링크, 머리글에서 들�
   await expect(
     page.getByRole('navigation', { name: '사이트' }).getByRole('link', { name: '컴포넌트' }),
   ).toHaveAttribute('href', LIST);
+  await expect(
+    page.getByRole('region', { name: '더 보기' }).getByRole('link', { name: '디자인 시스템이란' }),
+  ).toHaveAttribute('href', '/design-system/');
 });
 
 test('sitemap.xml 에 목록과 모든 컴포넌트 문서가 있다', async ({ request }) => {
@@ -71,6 +74,15 @@ test('컴포넌트 문서: 제목·설명·canonical·미리보기 태그·props
         `/korean-utils/${kit.utilsSlug}/`,
       );
     }
+    // 다른 컴포넌트 문서로 가는 링크 — 지금 쪽만 빼고 전부(목록 쪽에서만 링크되는 쪽이 없게)
+    // 쪽마다 13개라 링크마다 단언하지 않고 한 번에 읽어 비교한다(부하가 있을 때 시간 초과)
+    const others = await page
+      .getByRole('navigation', { name: '다른 컴포넌트' })
+      .getByRole('link')
+      .evaluateAll((links) => links.map((link) => [link.textContent, link.getAttribute('href')]));
+    expect(others).toEqual(
+      kitPages.filter(({ slug }) => slug !== kit.slug).map(({ slug, title }) => [title, `${LIST}${slug}/`]),
+    );
   }
 });
 
