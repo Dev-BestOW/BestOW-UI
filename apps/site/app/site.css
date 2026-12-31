@@ -463,9 +463,9 @@ body {
   font-weight: var(--bestow-font-weight-semibold);
 }
 
-/* 비교 표(/compare/) — 다섯 라이브러리가 넓은 화면에서 스크롤 없이 보이게 쪽을 넓힌다. 근거 링크는 글 아래 줄에 작게 */
+/* 비교 표(/compare/) — 여섯 라이브러리가 넓은 화면에서 스크롤 없이 보이게 쪽을 넓힌다. 근거 링크는 글 아래 줄에 작게 */
 .doc-wide {
-  max-width: 64rem;
+  max-width: 65rem;
 }
 
 .compare-row {

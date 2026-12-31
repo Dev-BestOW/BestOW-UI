@@ -19,7 +19,7 @@ import { checkedAt, compareDates, comparedLibraries, rows } from './data';
 const path = '/compare/';
 const title = '한국 서비스용 React UI 라이브러리 비교';
 const description =
-  'BestOW UI·Vapor UI·HANUI·shadcn/ui·MUI 를 한국 서비스 입력·접근성 근거·브랜드색 대비로 비교했어요.';
+  'BestOW UI·Vapor UI·SEED·HANUI·shadcn/ui·MUI 를 한국 서비스 입력·접근성 근거·브랜드색 대비로 비교했어요.';
 // Storybook 문서 id(index.json 으로 확인) — 제목이 바뀌면 함께 고친다
 const shadcnGuide = storybookHref(encodeURI('/docs/guides-shadcn·tailwind-프로젝트에-한국-키트만-쓰기--docs'));
 const crumbs = [
@@ -48,11 +48,26 @@ export default function Page() {
         <DocDates dates={dates} />
       </header>
 
+      <section aria-labelledby="answer-title">
+        <Typography id="answer-title" as="h2" variant="h2" className="doc-section-title">
+          어떤 걸 고르면 되나요
+        </Typography>
+        <Typography className="doc-text">
+          내 브랜드로 한국 민간 서비스를 만들면서 약관 동의·본인 확인·결제 입력을 직접 만들고 싶지 않다면 BestOW UI 가
+          맞아요. 공공 웹사이트라면 HANUI, Tailwind 를 쓰면서 컴포넌트 코드를 직접 고치고 싶다면 shadcn/ui, Material
+          Design 을 따른다면 MUI 가 맞아요.
+        </Typography>
+        <Typography className="doc-text">
+          Vapor UI(구름)와 SEED(당근)는 그 회사 제품을 위해 만든 디자인 시스템이에요. 공개돼 있어 가져다 쓸 수 있지만,
+          내 브랜드에 맞게 바꿀 수 있는지 먼저 확인하세요.
+        </Typography>
+      </section>
+
       <section aria-labelledby="table-title">
         <Typography id="table-title" as="h2" variant="h2" className="doc-section-title">
           한눈에 보기
         </Typography>
-        <Table caption="BestOW UI·Vapor UI·HANUI·shadcn/ui·MUI 비교" size="sm">
+        <Table caption="BestOW UI·Vapor UI·SEED·HANUI·shadcn/ui·MUI 비교" size="sm">
           <TableHeader>
             <TableRow>
               <TableHead>항목</TableHead>
@@ -90,9 +105,10 @@ export default function Page() {
           </TableBody>
         </Table>
         <Typography variant="body-sm" color="muted" className="compare-note">
-          한국 서비스 입력은 약관 동의·인증번호·전화번호·사업자등록번호·금액·주소 입력이에요. {checkedAt} 에 각 공식
-          문서·README·npm 정보로 다시 확인했어요. 그 뒤에 바뀌었을 수 있고, “찾지 못함” 은 없다는 뜻이 아니라 문서에서
-          찾지 못했다는 뜻이에요. 틀린 내용은 <Link href={`${links.github}/issues`}>이슈</Link>로 알려 주세요.
+          한국 서비스 입력은 약관 동의·인증번호·전화번호·사업자등록번호·주민등록번호·카드번호·금액·주소 같은 입력이에요.{' '}
+          {checkedAt} 에 각 공식 문서·README·npm 정보로 다시 확인했어요. 그 뒤에 바뀌었을 수 있고, “찾지 못함” 은 없다는
+          뜻이 아니라 문서에서 찾지 못했다는 뜻이에요. 틀린 내용은 <Link href={`${links.github}/issues`}>이슈</Link>로
+          알려 주세요.
         </Typography>
       </section>
 
@@ -107,6 +123,13 @@ export default function Page() {
           <li>
             <Typography>
               구름처럼 큰 조직이 여러 서비스에 함께 쓸 디자인 시스템이 필요하면 Vapor UI 도 살펴보세요.
+            </Typography>
+          </li>
+          <li>
+            <Typography>
+              TDS(토스)에도 약관 동의 컴포넌트가 있지만,{' '}
+              <Link href="https://developers-apps-in-toss.toss.im/design/components">앱인토스 문서</Link>가 앱인토스
+              서비스 범위 안에서만 쓰도록 허가해서 표에 넣지 않았어요.
             </Typography>
           </li>
           <li>

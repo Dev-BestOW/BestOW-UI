@@ -11,10 +11,15 @@ test('비교: 제목·표·라이브러리 열·근거 링크·조사한 날짜'
   await expectVisibleDates(page, article);
   expect(article).toMatchObject({ '@type': 'TechArticle', url: `https://bestow-ui.com${PATH}` });
 
-  const table = page.getByRole('table', { name: 'BestOW UI·Vapor UI·HANUI·shadcn/ui·MUI 비교' });
+  const table = page.getByRole('table', { name: 'BestOW UI·Vapor UI·SEED·HANUI·shadcn/ui·MUI 비교' });
   const headers = table.getByRole('columnheader');
-  await expect(headers).toHaveText(['항목', 'BestOW UI', 'Vapor UI', 'HANUI', 'shadcn/ui', 'MUI']);
-  expect(comparedLibraries.map(({ name }) => name)).toEqual(['BestOW UI', 'Vapor UI', 'HANUI', 'shadcn/ui', 'MUI']);
+  const names = ['BestOW UI', 'Vapor UI', 'SEED', 'HANUI', 'shadcn/ui', 'MUI'];
+  await expect(headers).toHaveText(['항목', ...names]);
+  expect(comparedLibraries.map(({ name }) => name)).toEqual(names);
+  // 다른 라이브러리에도 있는 한국 서비스 입력은 있다고 적는다(2026-12-31 — shadcn 인증번호를 "직접 구현" 으로 잘못 적었다)
+  const inputs = table.getByRole('row', { name: /^한국 서비스 입력/ });
+  await expect(inputs.getByRole('cell').nth(2)).toContainText('주민등록번호·카드번호');
+  await expect(inputs.getByRole('cell').nth(4)).toContainText('인증번호(Input OTP)');
 
   // 다른 라이브러리 칸의 근거는 그 라이브러리의 공식 문서(절대 주소)
   for (const library of comparedLibraries.slice(1)) {
@@ -27,8 +32,10 @@ test('비교: 제목·표·라이브러리 열·근거 링크·조사한 날짜'
   for (const href of links) expect(href).toMatch(/^(https:\/\/|\/)/);
 
   // 조사한 날짜와 "바뀌었을 수 있음" 안내, 다른 선택지 안내
-  await expect(page.getByText(/2026-11-17 에 각 공식 문서/)).toBeVisible();
+  await expect(page.getByText(/2026-12-31 에 각 공식 문서/)).toBeVisible();
   await expect(page.getByText(/공공 웹사이트라 KRDS 를 따라야 하면 HANUI/)).toBeVisible();
+  await expect(page.getByRole('region', { name: '어떤 걸 고르면 되나요' })).toContainText('BestOW UI');
+  await expect(page.getByText(/앱인토스 서비스 범위/)).toBeVisible();
 });
 
 test('머리글·sitemap 에서 들어온다', async ({ page, request }) => {

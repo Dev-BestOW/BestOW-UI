@@ -4,11 +4,10 @@
 import { links, storybookHref } from '../links';
 
 /** 마지막으로 각 공식 문서를 다시 확인한 날 */
-export const checkedAt = '2026-11-17';
+export const checkedAt = '2026-12-31';
 
 /** /compare/ 의 게시·마지막 수정 날짜 — 쪽 머리·JSON-LD·sitemap lastmod 가 함께 쓴다 */
-// modified: 다른 라이브러리 값은 checkedAt 그대로, 우리 칸(한국 키트 14종)만 12/8 에 고쳤다
-export const compareDates = { published: '2026-11-17', modified: '2026-12-08' };
+export const compareDates = { published: '2026-11-17', modified: '2026-12-31' };
 
 export const rows = [
   { key: 'audience', label: '누구를 위해' },
@@ -36,7 +35,9 @@ export interface ComparedLibrary {
 
 const vaporPrinciples = 'https://vapor-ui.goorm.io/docs/getting-started/principles';
 const vaporNpm = 'https://www.npmjs.com/package/@vapor-ui/core';
-const hanuiReadme = 'https://github.com/oddodd-io/hanui';
+const seedReadme = 'https://github.com/daangn/seed-design';
+const seedReact = 'https://seed-design.io/react';
+const hanuiReadme = 'https://github.com/hanui-io/hanui-io';
 const shadcnDocs = 'https://ui.shadcn.com/docs';
 
 export const comparedLibraries: ComparedLibrary[] = [
@@ -76,6 +77,28 @@ export const comparedLibraries: ComparedLibrary[] = [
     },
   },
   {
+    name: 'SEED',
+    href: 'https://seed-design.io',
+    cells: {
+      audience: { text: '당근 제품의 디자인 시스템', source: { label: 'README', href: seedReadme } },
+      distribution: {
+        text: 'npm 패키지, 일부는 코드 복사(CLI)',
+        source: { label: 'CLI 문서', href: `${seedReact}/getting-started/cli/commands` },
+      },
+      stack: { text: '자체 헤드리스 + CSS 패키지', source: { label: 'README', href: seedReadme } },
+      koreanInputs: {
+        text: '주민등록번호·카드번호(코드 복사)',
+        source: { label: '입력 문서', href: `${seedReact}/components/segmented-text-input` },
+      },
+      messages: {
+        text: '한국어 기본, 영어 제공(Date Picker 에서 확인)',
+        source: { label: 'Date Picker 문서', href: `${seedReact}/components/date-picker` },
+      },
+      a11y: { text: '컴포넌트별 안내. 따르는 기준은 찾지 못함', source: { label: 'React 문서', href: seedReact } },
+      contrast: { text: '찾지 못함' },
+    },
+  },
+  {
     name: 'HANUI',
     href: hanuiReadme,
     cells: {
@@ -98,15 +121,18 @@ export const comparedLibraries: ComparedLibrary[] = [
       audience: { text: '범용' },
       distribution: { text: '코드 복사(CLI)', source: { label: '소개 문서', href: shadcnDocs } },
       stack: {
-        text: 'Tailwind 필요',
-        source: { label: '설치 문서', href: 'https://ui.shadcn.com/docs/installation/manual' },
+        text: 'Tailwind + Base UI(기본), Radix, React Aria 중 선택',
+        source: { label: '변경 기록', href: 'https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default' },
       },
       koreanInputs: {
-        text: '직접 구현',
-        source: { label: '컴포넌트 목록', href: 'https://ui.shadcn.com/docs/components' },
+        text: '인증번호(Input OTP). 나머지는 직접 구현',
+        source: { label: 'Input OTP 문서', href: 'https://ui.shadcn.com/docs/components/input-otp' },
       },
       messages: { text: '복사한 코드에서 직접 수정' },
-      a11y: { text: '찾지 못함' },
+      a11y: {
+        text: '접근 가능한 컴포넌트라고 소개. 따르는 기준은 찾지 못함',
+        source: { label: '소개 문서', href: shadcnDocs },
+      },
       contrast: { text: '직접 확인' },
     },
   },
