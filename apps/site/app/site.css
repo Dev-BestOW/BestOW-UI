@@ -329,6 +329,12 @@ body {
   padding-block: var(--bestow-space-8);
 }
 
+.site-footer-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bestow-space-2);
+}
+
 /* 함수 문서(/korean-utils/) — 읽기 좋은 폭으로 한 줄로 쌓는다 */
 
 .doc {

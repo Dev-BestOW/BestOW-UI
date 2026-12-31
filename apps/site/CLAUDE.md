@@ -22,6 +22,7 @@ E2E 를 쓰거나 고칠 때는 [`apps/playground/CLAUDE.md`](../playground/CLAU
   `fetch-depth: 0`. 커밋 해시·"Updated dependencies" 는 빼고, 마크다운은 Markdown.tsx 가 쓰는 문법만 그린다 — changeset 에 새 문법(표·이미지)을 쓰면 여기도 고친다.
 - "만든 과정" 블로그 글 링크(jiwon-seok.com — 키트·함수 문서·변경 기록 쪽 아래): 데이터 app/blog.ts(쪽 경로 → 글, 제목은 블로그 프론트매터 title 그대로), 절은 BlogPosts.tsx.
   글을 더하거나 빼면 그 쪽 `modified`(변경 기록은 `linkedAt`)를 그날로(blog.test.ts), E2E blog.spec.ts 가 글 주소 200 을 실제로 요청해 확인(chromium 만).
+  모든 쪽의 푸터(providers.tsx)에는 블로그 첫 화면 링크가 있다 — 공통 틀이라 쪽의 `modified` 는 올리지 않는다.
 - /design-system/ — 디자인 시스템 소개 글(데이터 design-system/data.ts, 고치면 `designSystemDates.modified` 를 그날로). 개념은 어느 디자인 시스템에나 맞게, BestOW UI 이야기는 마지막 절에만.
 - /compare/ — 다른 라이브러리 비교(데이터 compare/data.ts, 칸마다 공식 문서 근거·확인한 날짜 — 루트 README 비교 표와 함께 고친다).
 - JSON-LD(structured-data.tsx): 첫 화면 WebSite(구글 사이트 이름)·SoftwareSourceCode, 문서 쪽 TechArticle + BreadcrumbList(화면 Breadcrumb 과 같은 Crumb[]). 날짜는 데이터 파일의 상수
