@@ -86,6 +86,8 @@
 > HANUI: GitHub README(KRDS 기반 공공 웹, Radix + Tailwind, 코드 복사 CLI, "KWCAG 2.2 / WCAG 2.1 AA", 55+ 컴포넌트), npm `@hanui/react` 0.3.1(2026-03, MIT).
 > 둘 다 한국 서비스 입력(약관 동의·인증번호·전화·사업자번호·금액·주소)은 문서에서 찾지 못했다.
 > 2026-11-17(소개 사이트 `/compare/` 를 만들며 다시 확인): MUI 접근성 문서에 "WCAG 2.2 A·AA" 대응 보고서(초안, 12개 컴포넌트, 자체 평가)가 생겼고, palette 의 `contrastThreshold`(기본 3, 4.5 권장 안내)로 글자색을 고른다 → README 표의 MUI 접근성·대비 칸을 고침. Vapor `@vapor-ui/core` 1.7.1(Base UI·vanilla-extract 그대로), HANUI·shadcn/ui 는 그대로. 비교 표 데이터는 `apps/site/app/compare/data.ts`(README 와 함께 고친다).
+> 2026-12-31(다시 확인): **SEED(당근) 열 추가** — 주민등록번호·카드번호 입력 스니펫(`segmented-text-input`)이 있고 Date Picker 기본 언어가 ko-KR 이라 우리와 가장 많이 겹친다. "한국 서비스 입력은 우리만" 이라고 쓰지 않는다 — 차별점은 14종 폭·대표색 하나 브랜드·KWCAG 항목별 근거.
+> shadcn/ui 는 인증번호(Input OTP)가 있는데 "직접 구현" 으로 잘못 적었던 것을 고쳤고, 2026-07 부터 Base UI 가 기본이다. HANUI 저장소는 `hanui-io/hanui-io` 로 옮겨졌다. TDS(토스)는 약관 동의(Agreement)가 있지만 앱인토스 서비스 범위에서만 허가해 표에 넣지 않고 글로만 적었다. Vapor UI·MUI 칸은 그대로 맞음(MUI 보고서는 13개 컴포넌트).
 
 | | BestOW UI | 글로벌 DS (MUI·Chakra·Mantine 등) | shadcn/ui | 한국 회사 DS |
 |---|---|---|---|---|
