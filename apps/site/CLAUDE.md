@@ -17,6 +17,7 @@ E2E 를 쓰거나 고칠 때는 [`apps/playground/CLAUDE.md`](../playground/CLAU
   줄은 E2E 가 실제로 계산해 비교한다 — 함수 동작을 바꾸면 guides 도 고친다. 참고 표(Tables.tsx — 주민번호 뒷자리 첫 숫자·은행 코드)는 함수·KOREAN_BANKS 로 만들고, 은행 표 기준 달 `bankCodesCheckedAt` 은 bank.ts 주석과 같아야 한다(단위 테스트). 새 함수가 생기면 guides 에 쪽을 더한다.
 - /components/ — 한국 키트 14쪽 정적 문서(글은 components/kit.ts, props·키보드·스크린리더·선택 기준은 빌드 때 source.ts 가 react 소스·componentA11y·choosing 에서 읽음 —
   못 찾으면 빌드 실패, 데모 Demo.tsx 는 오늘 고정·가짜 주소 공급자). **새 한국 키트 컴포넌트는 kit.ts 에도 넣고**, 동작·문구를 바꾸면 kit.ts 글도 고친다.
+- 함수·컴포넌트 문서 쪽 맨 아래 "다른 함수"·"다른 컴포넌트" 는 guides·kitPages 로 자동으로 만든다 — 쪽을 더해 이 목록만 바뀐 쪽의 `modified` 는 올리지 않는다(본문이 그대로).
 - /changelog/ — 변경 기록(app/changelog: 빌드 때 packages/*/CHANGELOG.md 를 읽고 배포 날짜는 git 태그 `@bestow-ui/<패키지>@<버전>` 의 커밋 날짜 —
   태그 없는 첫 버전은 CHANGELOG 에 그 제목이 들어간 커밋). 얕은 git 기록이면 빌드가 멈추므로 사이트를 빌드하는 job(ci.yml e2e·storybook.yml)은
   `fetch-depth: 0`. 커밋 해시·"Updated dependencies" 는 빼고, 마크다운은 Markdown.tsx 가 쓰는 문법만 그린다 — changeset 에 새 문법(표·이미지)을 쓰면 여기도 고친다.

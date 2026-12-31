@@ -55,6 +55,8 @@ export default function Page() {
         <Typography className="doc-text">
           서식·검증만 필요하면 React 없이 쓰는 <Link href={links.koreanUtils}>서식·검증 함수</Link>가 있어요. 나머지
           컴포넌트(버튼·모달·표 등)는 <Link href={links.introduction}>Storybook</Link> 에서 직접 조작해 볼 수 있어요.
+          컴포넌트를 가져다 쓸지 직접 만들지 고민 중이면 <Link href={links.designSystem}>디자인 시스템이란</Link> 글을
+          보세요.
         </Typography>
       </section>
     </div>
