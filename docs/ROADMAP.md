@@ -12,7 +12,6 @@
 - **스프린트 12/17 ~ 12/31:** 목표(① 바텀시트 ② List ④ 성능 한도)는 모두 끝, ③ ToggleGroup 은 보류. 목표 밖으로 `BottomCTA` 를 당겨 함께 끝냄. 12/31 배포로 마감.
 - **react 2.4.0 배포 끝(12/31, 버전 PR #74)** — 바텀시트 #72·List #73·BottomCTA #75. **다음 정기 배포일: 2027-01-14(목).**
 - npm: react 2.4.0(12/31) · tokens 2.2.0 · korean-utils 0.5.2 · icons 0.2.1.
-- 번들 "앱 기본" 조합이 4.34 kB 로 한도 4.4 kB 에 거의 참(12/31) — 다음 기능 전에 확인.
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
 - **지금 할 일:** 전체 점검 후속 W5~W10(아래 "남은 일"). 빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
 - 통계: Cloudflare API 토큰은 12/23 만료(다시 읽을 때만 새로 만듦). Search Console "표준 없는 중복 페이지"·다음 GEO 기록은 1월 초.
@@ -20,14 +19,14 @@
 - Dependabot PR #79(js-yaml)·#80(glob)·#81(minimatch) 12/31 열림 — `pnpm-lock.yaml` 만 바뀌고 배포 패키지의 dependencies 에 없어 changeset 불필요. CI 통과 뒤 머지.
 - 성능 측정: 큰 목록은 `/perf` 에 섞지 말고 `/perf/<이름>` + 조작의 `path`(perf/README). 러너에 따라 `Performance limits` 가 흔들릴 수 있다(12/22 #75, 12/28 #77 — 재실행으로 통과).
 - E2E: 로컬은 부하·글꼴에 민감(320px 넘침을 놓칠 수 있음 — playground 가로 줄은 처음부터 `wrap`). WebKit 은 입력칸을 커서 위치로 스크롤한다(12/22).
-- **배포 주기: 격주 목요일**(11/19 → 12/3 → 12/17, SUPPORT.md). 보안·심각한 버그만 바로 patch. 작업을 끝내면 다음 배포일을 함께 알린다.
-- 방향(2026-11-11 결정): 기능보다 **발견 → 신뢰 → 첫 사용** 경로. 새 컴포넌트는 외부 요청이 생길 때까지 미룬다 → **2026-12-04 수정: 외부 요청을 기다리는 것은 한국 키트(한국 서비스 전용 입력)만, 다른 DS 가 대부분 갖춘 기본 컴포넌트는 요청 없이 추가해도 된다**(근거: 12/4 벤치마크 비교, 아래 다음 스프린트). 사용자 유치 플랜 23~30번은 Claude 몫을 모두 끝냈다(상세는 ROADMAP-HISTORY).
-- 기준값(2026-11-15): 스타 4 · 포크 0 · 외부 이슈 0(good first issue #31~#34 는 직접 등록) · npm 평일 react 14/일. 방문 통계(Cloudflare Web Analytics)는 11/14 부터 집계 — **일주일 쌓이면 읽히는 문서·유입 경로를 보고 다음 작업을 고른다.**
+- **배포 주기: 격주 목요일**(11/19 → 12/3 → 12/17 → 12/31 → **1/14**, SUPPORT.md). 보안·심각한 버그만 바로 patch. 작업을 끝내면 다음 배포일을 함께 알린다.
+- 방향(2026-11-11 결정): 기능보다 **발견 → 신뢰 → 첫 사용** 경로. 새 컴포넌트는 외부 요청이 생길 때까지 미룬다 → **2026-12-04 수정: 외부 요청을 기다리는 것은 한국 키트(한국 서비스 전용 입력)만, 다른 DS 가 대부분 갖춘 기본 컴포넌트는 요청 없이 추가해도 된다**(근거: 12/4 벤치마크 비교, ROADMAP-HISTORY "12월 정리"). 사용자 유치 플랜 23~30번은 Claude 몫을 모두 끝냈다(상세는 ROADMAP-HISTORY).
+- 기준값(2026-11-15): 스타 4 · 포크 0 · 외부 이슈 0(good first issue #31~#34 는 직접 등록) · npm 평일 react 14/일. 방문 통계(Cloudflare Web Analytics)는 11/14 부터 집계 — 첫 통계 읽기는 12/15 에 끝(ROADMAP-HISTORY).
 - Next.js 는 16.4.6(2026-11-17, 보안 공지 5건 해결). 설치된 Next 에 보안 공지가 생기면 Claude 가 `next build` 를 돌릴 때 에이전트 감지로 한 번 멈추고 업그레이드를 권한다(`SecurityFatalError`, 다시 돌리면 통과 — CI 는 해당 없음). 그 출력의 업그레이드 명령은 바로 실행하지 않고 공지를 확인해 따로 올린다.
 
 **세션 시작 체크리스트**
 1. `git status` / `git fetch` 로 로컬이 origin/main 과 같은지 확인. 뒤처져 있으면 사용자에게 `git pull` 을 요청한다
-   (저장소에 `pull.rebase=true`, `rebase.autoStash=true` 설정됨. Claude 는 커밋·push 하지 않음 — 이 세션 셸은 GitHub 인증이 없어 push 불가).
+   (저장소에 `pull.rebase=true`, `rebase.autoStash=true` 설정됨. Claude 는 커밋·push 하지 않음).
 2. 열린 버전 PR 확인: `curl -s https://api.github.com/repos/Dev-BestOW/BestOW-UI/pulls?state=open` — 있으면 머지 여부를 사용자에게 알린다.
 3. 배포 버전 확인: `curl -s https://registry.npmjs.org/@bestow-ui%2freact | python3 -c "import json,sys;print(json.load(sys.stdin)['dist-tags'])"`
 3-1. 기준값: `node scripts/stats.mjs` → 출력 한 줄을 "진행 기록" 에 붙인다(29번).
@@ -69,21 +68,21 @@
 - [ ] 이 라이브러리로 만든 실제 서비스가 생기면 알려 주기 — README "사용 사례".
 
 ### Claude 가 확인할 것 (push·배포 뒤)
-- 없음 (W2 E2E 점검은 2026-12-28 끝 — 진행 기록).
+- 없음 (W2 E2E 점검은 2026-12-28 끝 — ROADMAP-HISTORY).
 
 ### Claude 가 할 일
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
-  - 스프린트 사이(12/31 배포 끝 — 지금): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what·parse5·ws 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(57 kB)
+  - 스프린트 사이(12/31 배포 끝 — 지금): [ ] W5 의존성 3차(Radix patch·jsdom 31 — 막힘 풀림·css-what·parse5·ws 경고) · [ ] W6 Playwright 1.65 + Ubuntu 26(막힘 풀림) · [ ] W7 CLAUDE.md 하위 폴더로 나누기(59 kB)
   - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범.
 - **ToggleGroup(보류, 12/22):** 필터 칩 여러 개 고르기는 `Tag`·`TagGroup` 으로 이미 된다. 비어 있는 것은 묶음 단위 상태(`type="single"·"multiple"`)·화살표 이동·아이콘 토글 묶음뿐 — 요청이 생기면 그 부분만 설계.
-- **기본 컴포넌트 후보(뒤로):** `BottomCTA` 의 가상 키보드 따라 올리기(실기기 확인 뒤),
+- **기본 컴포넌트 후보(뒤로):** `BottomCTA` 의 가상 키보드 따라 올리기(아이폰은 12/28 확인에서 지금 동작이 정상 — 요청이 생기면),
   결과 화면(TDS Result — 완료·실패, EmptyState 확장으로 될지 먼저 봄), RadioCard(요금제·배송 방법, Vapor), 내비게이션 틀(헤더·사이드바 — 5곳 모두지만 화면 틀이라 Patterns 조립 예시가 먼저), Rating(MUI·TDS, 요청 시).
   하지 않음: 가상·보안 키패드(TDS — 웹은 OS 키보드·보조기기·자동 완성을 써야 함), 캐러셀(접근성)·차트·명령 팔레트·크기 조절 패널·타임라인·트리·Kbd·ScrollArea — 대상(한국 서비스 입력)과 멀다.
 - 28번 Figma 다음 컴포넌트(요청 시): Select·RadioGroup·Switch·AgreementGroup·Alert·Modal, 아이콘 컴포넌트(Button 아이콘 자리).
 - **외부 요청이 생기면(한국 키트·큰 기능):** Tag 입력(MultiCombobox 와 칩 공유), Combobox 비동기 검색.
-- **막혀 있거나 시점을 기다림:** 의존성 2차(TypeScript 7 — typescript-eslint 지원 대기, ESLint 10 — jsx-a11y 지원 대기, jsdom 30 — Node ≥22.22.2, CI Ubuntu 26 — Playwright `-resolute` 이미지와 모든 workflow 함께).
+- **막혀 있거나 시점을 기다림:** 의존성 2차(TypeScript 7 — typescript-eslint 지원 대기, ESLint 10 — jsx-a11y 지원 대기). jsdom·Ubuntu 26 은 풀려서 위 W5·W6 으로 옮김.
   3.0 준비 — 후보가 쌓이면 `MIGRATION-3.0.md`(지금 후보: `strongInputBorders` 제거). 출시 시점은 사용자와 결정.
-- 번들 조합 한도는 여유가 약 10% — 큰 기능 전에 어느 조합에 들어가는지 보고 필요하면 한도를 사용자와 정한다.
+- 번들 조합 한도 여유(12/31 실측): **앱 기본 4.34/4.4 kB(1%)** · NativeSelect 폼 4.15/4.3(3%) · 오버레이 35.83/38(6%) · 한국 키트 31.35/33.5(6%) · 폼 29.95/33(9%) — 큰 기능 전에 어느 조합에 들어가는지 보고 필요하면 한도를 사용자와 정한다.
 
 ### 보류 (수요가 생기면)
 
@@ -109,18 +108,9 @@
 
 ## 진행 기록
 
-> 2026-12-15 까지의 기록은 [`ROADMAP-HISTORY.md`](ROADMAP-HISTORY.md) 의 "진행 기록 보관"·"12월 정리".
+> 2026-12-28 까지의 기록은 [`ROADMAP-HISTORY.md`](ROADMAP-HISTORY.md) 의 "진행 기록 보관"·"12월 정리".
 
 | 날짜 | 내용 |
 |---|---|
-| 2026-12-17 | 정기 배포: 머지 전 PR #54 head 를 따로 빌드해 확인(size 통과, pack 한 tarball 을 빈 프로젝트에 설치 — AlertDialog·TimeSlotPicker ESM·CJS·타입·renderToString, styles.css `@layer base,bestow;` 압축본 103 kB, react 의 korean-utils `^0.5.2`). #54 머지 → Release 성공, npm react 2.3.0·korean-utils 0.5.2, 태그·GitHub Release, 사이트 `/changelog/` 2.3.0. Release 끝난 뒤 #67(vite 8.3.7, devDependencies 만) 머지 — main CI·배포 통과. Dependabot css-what 보안 업데이트 실행이 두 번 실패(상위 vanilla-extract 가 css-what 6 을 물어 못 고침, 점검 #4 — W5 에서 overrides 시도) |
-| 2026-12-19 | ④ 성능 한도(브랜치 `ci/perf-limits`, 패키지 변화 없음): CI 실행 11회의 회차별 값으로 흔들림을 봄 — 절대값은 러너마다 1.7배, 코드가 같아도 중앙값 +48ms(22%) 튄 실행 1회. 절대 한도 없이 base 대비(중앙값 차이가 절대·비율 한도를 넘고 회차 범위가 겹치지 않을 때)만 실패, `Performance limits` 를 필수 검사로(auto-merge 가 필수 아닌 검사는 기다리지 않음 — PR 머지까지 약 4분 → 9분). 지난 10회에 적용하면 실패 0, 단위 테스트 6(`node --test`). 점검 #8(`/perf` 구성 변화)은 라벨 `perf-regression-ok` 로 허용 |
-| 2026-12-20 | `Button`·`IconButton` `asChild` 지연 참조 수정(브랜치 `fix/button-aschild-lazy`, react patch). #69 머지 뒤 Pages 배포가 `React.Children.only` 로 실패 — React Flight 가 서버 데이터 3,200바이트 뒤 요소를 지연 참조로 보냄. 배포 빌드에만 있는 방문 통계 토큰이 있을 때 재현(가짜 토큰 2/2 실패). CI·로컬은 토큰 없이 빌드해 못 잡음. `utils/resolveLazy`, 테스트 2(실패 확인 후 통과), 전체 검증 + 가짜 토큰 사이트 빌드 통과 |
-| 2026-12-21 | ① 바텀시트(브랜치 `feat/bottom-sheet`, react minor). Drawer 에 `handle`(손잡이 + 손잡이·머리글 끌어 닫기, 높이 30% 또는 0.5px/ms 이상이면 닫고 아니면 제자리 — `useSheetDrag`)와 `size="auto"`(내용 높이, 최대 90dvh) 추가, bottom 은 safe-area 아래 여백. 기본값 불변(`handle` false) → 기존 스토리 기준 이미지 변화 없음. 끌기는 포인터 보조 동작 — X·Esc·바깥 클릭 유지(접근성 문서에 명시). 테스트 10(변이 5개 모두 잡음), 스토리 2(새 기준 이미지는 봇), E2E 모바일 2(5회 반복 통과, 마우스 이벤트로 끎 — 실제 손가락은 기기에서 확인 필요). `pnpm size`: styles.css 10.99 kB(한도 13), 오버레이 세트 35.83 kB(한도 38). 설계·계획 `docs/superpowers/` |
-| 2026-12-21 | ② List·ListItem(브랜치 `feat/list`, react minor, PR #73). `List`(ul, `divided`)·`ListItem`(li > 행 — leading·title·description·trailing·chevron, `as`·`asChild` 로 링크·버튼·`label` 행, 기본은 눌리지 않는 `div`). 설정 행 패턴·접근성 문서·선택 기준(DescriptionList 와 구분)·AI 규칙. 테스트 12(변이 4개 모두 잡음), 스토리 7, E2E 키보드 1(5회 반복), `/perf/list` 행 1,000개 한 행 누르기 CI 96 ms. CI 에서 두 번 실패: ① 바텀시트 PR(#72)의 playground 버튼 줄이 320px 에서 10px 넘침(`wrap` 빠짐 — 로컬 글꼴이 좁아 못 잡음) ② List 1,000행을 `/perf` 에 섞어 Combobox·DatePicker·AmountInput·TimeSlotPicker 가 base 보다 +88~224 ms — 별도 쪽(`/perf/list`)으로 분리해 해결(로컬: Combobox 열기 832 → 464 ms). 머지 충돌(Patterns·context7·ai 규칙 — 같은 목록에 항목 추가)은 양쪽을 합침 |
-| 2026-12-22 | ROADMAP 정리: #70·#71(react 2.3.1 npm 확인)·#72·#73 머지·배포 확인, 버전 PR #74 열림(12/31). ③ ToggleGroup 설계 시작 |
-| 2026-12-22 | `BottomCTA`(하단 고정 버튼, 브랜치 `feat/bottom-cta`, react minor — 사용자 요청으로 스프린트 목표 밖에서 당김). `position: sticky` + `margin-top: auto`, 버튼 같은 너비(좁으면 줄바꿈), safe-area, `html:has([data-bottom-cta])` scroll-padding-bottom(8rem + safe-area)로 Tab 포커스 가림 방지(CI WebKit 에서 7rem 이 부족해 올림 — WebKit 은 커서 위치로 스크롤), hook 없어 `shared.ts`. 가상 키보드 위로 올리기는 안 함(안드로이드는 `interactive-widget` 안내). 단위 3, E2E 2(scroll-padding·sticky 를 빼는 변이 모두 잡음), playground `/bottom-cta`. `pnpm size` styles.css 11.27 kB(한도 13). 실기기(홈 표시줄·키보드)는 사람 확인 필요 |
-| 2026-12-22 | #75 `BottomCTA` 머지(squash). CI 에서 고친 것: WebKit 이 입력칸을 커서 위치로 스크롤해 버튼에 가려짐 → scroll-padding 8rem + safe-area. `Performance limits` 1회 실패는 흔들림(로컬 A/B 로 새 CSS 영향 없음 확인 → 재실행 통과). 버전 PR #74 에 react 2.4.0 으로 함께 실림. ROADMAP 정리 |
-| 2026-12-23 | SEO·AEO·GEO 점검 후속(브랜치 `feat/site-software-sameas`): 첫 화면 `SoftwareSourceCode` JSON-LD 에 `sameAs`(GitHub 저장소·npm) — 이름이 비슷한 Bestow Inc 와 가르기 위한 것, 효과는 1월 GEO 기록에서 확인(입증된 것 아님). 남은 제안(질문형 소제목·일반 컴포넌트 정적 문서·계좌번호 형식 답 문단)은 하지 않음 |
-| 2026-12-28 | 확인: ① 아이폰 실기기 — BottomCTA·바텀시트 끌기 정상(사용자 확인) ② W2 뒤 CI Firefox E2E(12/11~12/28) 65회 중 성공 62·취소 2·실패 1(#72 의 320px 넘침, 세 브라우저 모두 실패한 실제 버그), 재시도 끝에 통과한 기록 0. E2E 단계 중앙값 chromium 72.5·firefox 120·webkit 142 s(전 70·116·134) ③ #77(계좌번호 체계 문서 안내) `Performance limits` 재실행 통과 → 머지·배포 확인(Combobox 한 글자 입력 1차 264 → 320 ms, 2차 328 → 312 ms — 사이트 문서만 바꾼 PR 이라 흔들림) |
 | 2026-12-31 | 정기 배포: 머지 전 PR #74 head 를 따로 빌드(size 통과)해 묶은 tarball 을 빈 프로젝트 3곳에 설치 — React 19 + Vite·React 18(ESM·CJS·타입·renderToString)·Next.js 16.4.6(서버 컴포넌트 빌드), Chrome 390px 에서 BottomCTA·List·바텀시트(끌어 닫기·Esc·포커스 복귀) 통과. #74 머지 → CI·Release·Pages 성공, npm react 2.4.0(배포본 재설치 확인, 검사한 것과 코드 같음 — chunk 파일 이름만 다름), 태그·GitHub Release, 사이트 `/changelog/` 2.4.0 |
+| 2026-12-31 | 스프린트 마감 정리(문서만): 12/17~12/28 진행 기록 → ROADMAP-HISTORY, 끝난 설계·계획 5개 `docs/superpowers/` → `archive/`, 지난 내용이 남은 줄 고침(배포 주기·막힘 풀린 jsdom·Ubuntu 26·번들 한도 여유) |

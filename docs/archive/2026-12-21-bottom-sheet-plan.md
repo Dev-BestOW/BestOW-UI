@@ -5,7 +5,7 @@
 **Goal:** Drawer 에 `handle`(손잡이 + 끌어 닫기)과 `size="auto"`(내용 높이)를 더한다.
 **Architecture:** 기존 Radix Dialog 기반 Drawer 확장. 끌기는 손잡이·머리글 영역의 pointer 이벤트 → CSS 변수 `--bestow-sheet-drag` → `translateY`.
 **Tech Stack:** React, vanilla-extract recipes, Vitest(jsdom), Storybook play, Playwright E2E(playground).
-**Spec:** `docs/superpowers/specs/2026-12-21-bottom-sheet-design.md`
+**Spec:** `docs/archive/2026-12-21-bottom-sheet-design.md`
 
 ## Global Constraints
 - 기본값·기존 화면 불변(`handle` 기본 false, `size` 기본 `md`) — 기존 스토리 기준 이미지 변화 0.
