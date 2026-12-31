@@ -14,6 +14,7 @@
 - npm: react 2.4.0(12/31) · tokens 2.2.0 · korean-utils 0.5.2 · icons 0.2.1.
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
 - **지금 할 일:** 전체 점검 후속 W5~W10(아래 "남은 일"). 빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
+- **GA4:** 배포하려면 저장소 변수 `GA_MEASUREMENT_ID` = `G-0BEYP7XYEH` 가 있어야 한다(없으면 GA4 없이 배포). 넣은 뒤 GA4 실시간 보고서로 확인.
 - 통계: Cloudflare API 토큰은 12/23 만료(다시 읽을 때만 새로 만듦). Search Console "표준 없는 중복 페이지"·다음 GEO 기록은 1월 초.
 - Dependabot css-what 업데이트가 main push 마다 실패로 남는다 — 상위(`@vanilla-extract/css`)가 고치기 전엔 못 고침, W5 에서 overrides 시도(그 전까지 무시). parse5(high, 고친 버전 8.1.1)도 12/23 부터 같은 실패 — 테스트용 jsdom 27 이 물고 있어 패키지 사용자에게는 영향 없음, W5 에서 함께. ws(고친 버전 8.23.4)도 12/31 부터 같은 실패 — 배포 패키지의 dependencies 에는 없음(`pnpm why --prod`), W5 에서 함께.
 - Dependabot PR #79(js-yaml)·#80(glob)·#81(minimatch) 12/31 열림 — `pnpm-lock.yaml` 만 바뀌고 배포 패키지의 dependencies 에 없어 changeset 불필요. CI 통과 뒤 머지.
@@ -116,3 +117,4 @@
 | 2026-12-31 | 스프린트 마감 정리(문서만): 12/17~12/28 진행 기록 → ROADMAP-HISTORY, 끝난 설계·계획 5개 `docs/superpowers/` → `archive/`, 지난 내용이 남은 줄 고침(배포 주기·막힘 풀린 jsdom·Ubuntu 26·번들 한도 여유) |
 | 2026-12-31 | 점검 W7: 루트 `CLAUDE.md` 59 → 18 kB(브랜치 `docs/split-claude-md`, 문서만 — changeset 없음). 폴더 전용 내용을 `packages/react`·`apps/{storybook,site,playground}`·`examples`·`.github` 의 `CLAUDE.md` 로 옮기고, 원문의 모든 줄이 한 곳에 있는지 스크립트로 대조(빠진 규칙 0). 새 세션에서 `apps/site` 파일을 열면 그 안내와 `AGENTS.md` 가 함께 불려 오는 것 확인. 옛 내용 1개 고침(Actions 로그는 gh 인증으로 읽을 수 있음) |
 | 2026-12-31 | 소개 사이트 푸터에 블로그 첫 화면 링크(사용자 요청, 브랜치 `feat/site-footer-blog-link`, 사이트만 — changeset 없음): `blogOrigin` 재사용, 일반 링크(nofollow·새 창 없음), E2E 1개 추가(링크 없는 빌드에서 실패 확인, 5회 반복 통과). site `/` LCP 884 ms·CLS 0 |
+| 2026-12-31 | GA4 추가(사용자 결정 — 쿠키 씀, 동의 배너 없음, 브랜치 `feat/ga4-analytics`, 사이트만 — changeset 없음): 소개 사이트·playground `analytics.tsx`, Storybook `managerHead`, 저장소 변수 `GA_MEASUREMENT_ID` 가 있는 배포 빌드에서만. Google 신호·광고 개인 최적화 끔, Cloudflare 통계는 그대로. `SECURITY.md` 의 "쿠키를 쓰지 않는다" 약속을 고침 |
