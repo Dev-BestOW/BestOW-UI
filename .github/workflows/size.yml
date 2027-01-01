@@ -18,7 +18,7 @@ jobs:
     name: Size report
     # 버전 PR(changesets)은 코드가 바뀌지 않는다. pull_request 의 branches 필터는 base 기준이라 head 는 if 로 거른다
     if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       pull-requests: write

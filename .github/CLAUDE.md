@@ -43,8 +43,8 @@
 
 ## 함정 (실제로 겪은 문제)
 
-- CI 러너는 `ubuntu-24.04` 로 고정했다 (`ubuntu-latest` 가 2026-10-19 부터 Ubuntu 26). 올릴 때는 모든 workflow 를 같이 바꾸고
-  Playwright Docker 이미지(`-noble` = Ubuntu 24.04)도 같은 OS 태그로 맞출지 확인한다.
+- CI 러너는 `ubuntu-26.04` 로 고정했다(2027-01-01, `ubuntu-latest` 를 쓰면 GitHub 가 정한 날 바뀐다). 올릴 때는 모든 workflow 를 같이 바꾸고
+  Playwright Docker 이미지도 같은 OS 태그(`-resolute` = Ubuntu 26.04)로 맞춘다 — 기준 이미지를 다시 찍어야 할 수 있다(visual.yml 수동 실행 + `update`).
 - **기본 `GITHUB_TOKEN` 으로 push 한 커밋은 다른 워크플로를 실행하지 않는다** — visual.yml 의 기준 이미지 커밋이 main 에 들어가도 release.yml 이
   버전 PR 을 다시 만들지 않아 PR 이 옛 기준 이미지로 실패했다(2026-11-04, PR #28). 봇 커밋은 release.yml 과 같은 GitHub App 토큰으로 push 한다.
 - GitHub Actions `pull_request` 의 `branches`/`branches-ignore` 는 **base 브랜치** 기준이다. head 브랜치(예: changeset-release/**)로 거르려면 job 의 `if` 를 쓴다.

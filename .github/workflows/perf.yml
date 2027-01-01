@@ -19,9 +19,9 @@ jobs:
     name: Performance measure
     # 버전 PR(changesets)은 코드가 바뀌지 않는다. pull_request 의 branches 필터는 base 기준이라 head 는 if 로 거른다
     if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-resolute
       options: --user 1001
     env:
       NEXT_TELEMETRY_DISABLED: 1
@@ -76,7 +76,7 @@ jobs:
     needs: measure
     # 측정이 실패해도 돌아야 한다(건너뛴 job 은 필수 검사를 통과한 것으로 친다). 버전 PR 만 건너뛴다
     if: ${{ !cancelled() && !startsWith(github.head_ref, 'changeset-release/') }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       pull-requests: write

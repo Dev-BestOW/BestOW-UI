@@ -15,7 +15,7 @@ permissions:
 jobs:
   check:
     name: Typecheck · Test · Build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -59,9 +59,9 @@ jobs:
   # vanilla-extract 가 토큰을 dist 에서 읽으므로 Build packages 다음에 실행해야 한다.
   stories:
     name: Stories (${{ matrix.browser }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-resolute
       options: --user 1001
     strategy:
       fail-fast: false
@@ -90,9 +90,9 @@ jobs:
   # 옛 주소 넘겨주기를 확인한다.
   e2e:
     name: E2E (${{ matrix.browser }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-resolute
       options: --user 1001
     strategy:
       fail-fast: false
@@ -135,7 +135,7 @@ jobs:
   # 의존성(Radix·icons)까지 React 하나로 맞추려고 pnpm overrides 를 이 job 에서만 붙인다 (두 벌이 섞이면 "Objects are not valid as a React child").
   react18:
     name: React 18
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
