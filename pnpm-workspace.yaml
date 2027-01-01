@@ -5,12 +5,14 @@ packages:
 allowBuilds:
   esbuild: true
 
-# 보안 경고(Dependabot) 대응 — 개발 도구만 쓰는 패키지라 배포물에는 영향 없음. 상위 패키지가 고친 버전을 쓰면 지운다.
-# glob 13: Storybook 의 @joshwooding/vite-plugin-react-docgen-typescript 0.7(GHSA-3g3m-2fjr-6pw4)
+# 보안 경고(Dependabot) 대응 — 이 저장소의 빌드·테스트에만 적용되고 npm 사용자의 설치에는 영향 없음. 상위 패키지가 고친 버전을 쓰면 지운다.
+# css-what 6: @vanilla-extract/css 1.21(GHSA-4x64-245j-54h4 외 2건, 8.1.0 에서 고침)
+# glob 13: Storybook 의 @joshwooding/vite-plugin-react-docgen-typescript 0.7(GHSA-w4g8-mp59-hhc3 외 2건, 15.0.14 에서 고침)
 # minimatch 10: typescript-eslint·glob(GHSA-g3hv-75wg-m249)
-# ws 8.22: @vitest/browser·storybook(GHSA-37g9-w4hg-h9qr, 8.23.0 에서 고침)
+# ws 8: jsdom·@vitest/browser·storybook(GHSA-8862-65x6-997w 외 3건, 8.23.4 에서 고침)
 # CI react18 job 이 이 블록 아래에 react 줄을 덧붙인다 — overrides 는 파일 맨 끝에 둔다.
 overrides:
-  glob@13: ^14.0.2
+  css-what@6: ^8.1.0
+  glob@13: ^15.0.14
   minimatch@10: ^11.0.1
-  ws@8: ^8.23.0
+  ws@8: ^8.23.4
