@@ -5,6 +5,12 @@ name: Bundle size
 # 포크·Dependabot 이 만든 PR 은 토큰이 읽기 전용이라 코멘트 대신 실행 요약(Summary)에만 표를 남긴다.
 on:
   pull_request:
+    # 내부 문서만 바뀐 PR 은 시작하지 않는다(필수 검사가 아니라 그래도 된다). 목록은 .github/actions/docs-only/check.sh 와 같게
+    paths-ignore:
+      - '**/CLAUDE.md'
+      - '*.md'
+      - 'docs/*.md'
+      - 'docs/archive/**'
 
 concurrency:
   group: size-${{ github.ref }}

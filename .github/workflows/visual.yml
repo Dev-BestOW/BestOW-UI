@@ -14,6 +14,12 @@ on:
   pull_request:
   push:
     branches: [main]
+    # 내부 문서만 바뀐 push 는 시작하지 않는다 — 앞서 돌던 코드 커밋의 검사를 취소하지도 않는다. 목록은 .github/actions/docs-only/check.sh 와 같게
+    paths-ignore:
+      - '**/CLAUDE.md'
+      - '*.md'
+      - 'docs/*.md'
+      - 'docs/archive/**'
   workflow_dispatch:
     inputs:
       update:
@@ -43,21 +49,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: ./.github/actions/docs-only
+        id: docs
       - uses: ./.github/actions/setup
+        if: ${{ steps.docs.outputs.result != 'true' }}
 
       - name: Build packages and Storybook
+        if: ${{ steps.docs.outputs.result != 'true' }}
         run: pnpm build && pnpm build-storybook
         env:
           STORYBOOK_DISABLE_TELEMETRY: 1
 
       # 있는 기준 이미지는 비교하고(다르면 실패), 없는 것(새 스토리)만 새로 찍는다
       - name: Compare screenshots
-        if: ${{ !inputs.update }}
+        if: ${{ steps.docs.outputs.result != 'true' && !inputs.update }}
         run: pnpm test:visual --update-snapshots=missing --shard=${{ matrix.shard }}/2
 
       # 이 shard 가 맡은 스토리를 모두 새로 찍는다. 지운 스토리의 옛 이미지는 마지막 job 이 폴더를 비우고 모아서 정리한다
       - name: Update baselines
-        if: ${{ inputs.update }}
+        if: ${{ steps.docs.outputs.result != 'true' && inputs.update }}
         run: |
           rm -rf apps/storybook/visual/__screenshots__/linux
           pnpm test:visual:update --shard=${{ matrix.shard }}/2
@@ -65,7 +75,7 @@ jobs:
       # 커밋할 실행(main push·update)에서만 이미지를 저장소 경로 그대로 모아 올린다.
       # 비교 실행은 새로 생긴 것(git 이 모르는 파일)만, update 는 이 shard 가 찍은 것 전부(이미 있던 경로라 git 에는 "수정" 으로 보임)
       - name: Collect baselines
-        if: ${{ github.event_name == 'push' || inputs.update }}
+        if: ${{ steps.docs.outputs.result != 'true' && (github.event_name == 'push' || inputs.update) }}
         env:
           UPDATE: ${{ inputs.update }}
         run: |
@@ -78,7 +88,7 @@ jobs:
           fi | xargs -r cp --parents -t visual-baselines
           echo "올릴 기준 이미지 $(find visual-baselines -type f | wc -l)개"
       - uses: actions/upload-artifact@v7
-        if: ${{ github.event_name == 'push' || inputs.update }}
+        if: ${{ steps.docs.outputs.result != 'true' && (github.event_name == 'push' || inputs.update) }}
         with:
           name: visual-baselines-${{ matrix.shard }}
           # 점으로 시작하는 폴더는 upload-artifact 가 숨김 파일로 보고 통째로 건너뛴다(include-hidden-files 기본 false) —
@@ -89,7 +99,7 @@ jobs:
           retention-days: 1
 
       - name: Upload report
-        if: ${{ failure() }}
+        if: ${{ steps.docs.outputs.result != 'true' && failure() }}
         uses: actions/upload-artifact@v7
         with:
           name: visual-report-${{ matrix.shard }}
