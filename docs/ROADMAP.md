@@ -14,9 +14,8 @@
 - npm: react 2.4.0(12/31) · tokens 2.2.0 · korean-utils 0.5.2 · icons 0.2.1.
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
 - **지금 할 일(순서대로):**
-  1. W8 이 실제로 동작하는지 확인(아래 "Claude 가 확인할 것").
-  2. 사용자가 GEO 답변·Search Console·Cloudflare 숫자를 주면 `GEO-CHECK.md` 표에 1월 줄 추가(지난 기록 12/1·12/15).
-  3. W9 Storybook 11 평가(바뀐 점·우리 설정 영향 조사만 먼저) → W10 변이 테스트 시범(korean-utils).
+  1. 사용자가 GEO 답변·Search Console·Cloudflare 숫자를 주면 `GEO-CHECK.md` 표에 1월 줄 추가(지난 기록 12/1·12/15).
+  2. W9 Storybook 11 평가(바뀐 점·우리 설정 영향 조사만 먼저) → W10 변이 테스트 시범(korean-utils).
   빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
 - **GA4:** 저장소 변수 `GA_MEASUREMENT_ID` 가 들어가 배포된 첫 화면에 측정 ID 가 있는 것 확인(1/1). 남은 것: 사용자가 GA4 실시간 보고서에서 방문이 잡히는지 보기.
 - 통계: Cloudflare API 토큰은 12/23 만료(다시 읽을 때만 새로 만듦). Search Console "표준 없는 중복 페이지"·다음 GEO 기록은 1월 초.
@@ -73,8 +72,7 @@
 - [ ] 이 라이브러리로 만든 실제 서비스가 생기면 알려 주기 — README "사용 사례".
 
 ### Claude 가 확인할 것 (push·배포 뒤)
-- [ ] W8: 머지 뒤 첫 문서만 바뀐 PR 에서 필수 검사 10개가 모두 통과로 뜨고 자동 머지되는지, 문서만 바뀐 main push 에서 CI·Visual regression 이 시작하지 않는지.
-- 그 밖에 없음 (W2 E2E 점검은 2026-12-28 끝 — ROADMAP-HISTORY).
+- 지금 없음 (W8 은 2027-01-01 PR #91 로 확인 끝 — 아래 진행 기록).
 
 ### Claude 가 할 일
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
@@ -128,3 +126,4 @@
 | 2027-01-01 | 점검 W6(브랜치 `ci/playwright-1.66-ubuntu-26`, CI·개발 도구만 — changeset 없음): Playwright 1.64.1 → 1.66.1, 모든 workflow 러너 `ubuntu-26.04`·Docker 이미지 `-resolute`. 로컬(시스템 Chrome) 단위 949·스토리 730·E2E playground 103·site 75 통과(site 2개는 부하로 시간 초과 → 따로 다시 돌려 통과). W5 머지 뒤 Dependabot 경고 10 → 0. Linux 기준 이미지를 다시 찍어야 하는지는 PR 의 Screenshots 결과로 확인 |
 | 2027-01-01 | 점검 W6 마무리: PR #89 에서 시각 회귀 704장 중 14장(고정폭 글꼴을 쓰는 토큰·테마 문서 스토리 7개)만 달라짐 — Ubuntu 26.04 이미지의 기본 고정폭 글꼴이 바뀐 것을 이미지로 확인하고 기준 이미지 갱신, 머지. Release·Pages 배포도 새 러너에서 통과 |
 | 2027-01-01 | 점검 W8(브랜치 `ci/skip-docs-only`, 워크플로만 — changeset 없음): 내부 문서만 바뀐 PR 은 검사 이름은 그대로 두고 무거운 단계를 건너뜀(`.github/actions/docs-only`), main push 는 시작하지 않음. 근거: #89 기준 PR 한 번에 기계 시간 37분·가장 긴 성능 측정 8분 50초, 최근 main 커밋 40개 중 10개가 문서만. 가짜 저장소로 12가지 경우(문서+코드·코드를 문서로 옮김·빈 PR·push 등)와 저장소 파일 전체의 목록 일치 확인 |
+| 2027-01-01 | 점검 W8 확인 끝: 문서만 바뀐 PR #91 에서 필수 검사 10개가 모두 통과로 뜨고(가장 긴 것 35초, `Performance measure` 는 #90 8분 27초 → 28초) 만든 지 57초 만에 자동 머지. 그 main push 에서는 Release 만 실행되고 CI·Visual regression·Pages 배포는 시작하지 않음 |
