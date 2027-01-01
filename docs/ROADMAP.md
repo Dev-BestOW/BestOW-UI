@@ -15,7 +15,7 @@
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
 - **지금 할 일(순서대로):**
   1. 사용자가 GEO 답변·Search Console·Cloudflare 숫자를 주면 `GEO-CHECK.md` 표에 1월 줄 추가(지난 기록 12/1·12/15).
-  2. W9 Storybook 11 평가(바뀐 점·우리 설정 영향 조사만 먼저) → W10 변이 테스트 시범(korean-utils).
+  2. W10 변이 테스트 시범(korean-utils).
   빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
 - **GA4:** 저장소 변수 `GA_MEASUREMENT_ID` 가 들어가 배포된 첫 화면에 측정 ID 가 있는 것 확인(1/1). 남은 것: 사용자가 GA4 실시간 보고서에서 방문이 잡히는지 보기.
 - 통계: Cloudflare API 토큰은 12/23 만료(다시 읽을 때만 새로 만듦). Search Console "표준 없는 중복 페이지"·다음 GEO 기록은 1월 초.
@@ -76,14 +76,15 @@
 
 ### Claude 가 할 일
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
-  - 여유 있을 때: W9 Storybook 11 평가 · W10 변이 테스트 시범.
+  - 여유 있을 때: W10 변이 테스트 시범.
 - **ToggleGroup(보류, 12/22):** 필터 칩 여러 개 고르기는 `Tag`·`TagGroup` 으로 이미 된다. 비어 있는 것은 묶음 단위 상태(`type="single"·"multiple"`)·화살표 이동·아이콘 토글 묶음뿐 — 요청이 생기면 그 부분만 설계.
 - **기본 컴포넌트 후보(뒤로):** `BottomCTA` 의 가상 키보드 따라 올리기(아이폰은 12/28 확인에서 지금 동작이 정상 — 요청이 생기면),
   결과 화면(TDS Result — 완료·실패, EmptyState 확장으로 될지 먼저 봄), RadioCard(요금제·배송 방법, Vapor), 내비게이션 틀(헤더·사이드바 — 5곳 모두지만 화면 틀이라 Patterns 조립 예시가 먼저), Rating(MUI·TDS, 요청 시).
   하지 않음: 가상·보안 키패드(TDS — 웹은 OS 키보드·보조기기·자동 완성을 써야 함), 캐러셀(접근성)·차트·명령 팔레트·크기 조절 패널·타임라인·트리·Kbd·ScrollArea — 대상(한국 서비스 입력)과 멀다.
 - 28번 Figma 다음 컴포넌트(요청 시): Select·RadioGroup·Switch·AgreementGroup·Alert·Modal, 아이콘 컴포넌트(Button 아이콘 자리).
 - **외부 요청이 생기면(한국 키트·큰 기능):** Tag 입력(MultiCombobox 와 칩 공유), Combobox 비동기 검색.
-- **막혀 있거나 시점을 기다림:** 의존성 2차(TypeScript 7 — typescript-eslint 지원 대기, ESLint 10 — jsx-a11y 지원 대기).
+- **막혀 있거나 시점을 기다림:** Storybook 11(2027-01-01 평가 — 왼쪽 메뉴가 링크가 아닌 storybook#38382 가 고쳐지면 다시 봄, [`archive/2027-01-01-storybook-11.md`](archive/2027-01-01-storybook-11.md)).
+  의존성 2차(TypeScript 7 — typescript-eslint 지원 대기, ESLint 10 — jsx-a11y 지원 대기).
   3.0 준비 — 후보가 쌓이면 `MIGRATION-3.0.md`(지금 후보: `strongInputBorders` 제거). 출시 시점은 사용자와 결정.
 - 번들 조합 한도 여유(1/1 실측): **앱 기본 4.34/4.4 kB(1%)** · NativeSelect 폼 4.15/4.3(3%) · 오버레이 36.74/38(3%) · 한국 키트 32.16/33.5(4%) · 폼 30.57/33(7%) — 큰 기능 전에 어느 조합에 들어가는지 보고 필요하면 한도를 사용자와 정한다.
 
@@ -127,3 +128,4 @@
 | 2027-01-01 | 점검 W6 마무리: PR #89 에서 시각 회귀 704장 중 14장(고정폭 글꼴을 쓰는 토큰·테마 문서 스토리 7개)만 달라짐 — Ubuntu 26.04 이미지의 기본 고정폭 글꼴이 바뀐 것을 이미지로 확인하고 기준 이미지 갱신, 머지. Release·Pages 배포도 새 러너에서 통과 |
 | 2027-01-01 | 점검 W8(브랜치 `ci/skip-docs-only`, 워크플로만 — changeset 없음): 내부 문서만 바뀐 PR 은 검사 이름은 그대로 두고 무거운 단계를 건너뜀(`.github/actions/docs-only`), main push 는 시작하지 않음. 근거: #89 기준 PR 한 번에 기계 시간 37분·가장 긴 성능 측정 8분 50초, 최근 main 커밋 40개 중 10개가 문서만. 가짜 저장소로 12가지 경우(문서+코드·코드를 문서로 옮김·빈 PR·push 등)와 저장소 파일 전체의 목록 일치 확인 |
 | 2027-01-01 | 점검 W8 확인 끝: 문서만 바뀐 PR #91 에서 필수 검사 10개가 모두 통과로 뜨고(가장 긴 것 35초, `Performance measure` 는 #90 8분 27초 → 28초) 만든 지 57초 만에 자동 머지. 그 main push 에서는 Release 만 실행되고 CI·Visual regression·Pages 배포는 시작하지 않음 |
+| 2027-01-01 | 점검 W9 Storybook 11 평가(문서만): 임시 복사본에서 10.6.2 와 11.1.2 비교 — 고칠 설정은 `storySort` 하나, 스토리 730·시각 704장 통과, props 표는 좋아짐. 왼쪽 메뉴가 링크가 아니고(storybook#38382) 지원 브라우저가 Safari 18.3 → 26.5 로 올라 **보류**. 상세·다시 볼 조건은 [`archive/2027-01-01-storybook-11.md`](archive/2027-01-01-storybook-11.md) |
