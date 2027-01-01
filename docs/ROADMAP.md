@@ -13,10 +13,9 @@
 - **react 2.4.0 배포 끝(12/31, 버전 PR #74)** — 바텀시트 #72·List #73·BottomCTA #75. **다음 정기 배포일: 2027-01-14(목).**
 - npm: react 2.4.0(12/31) · tokens 2.2.0 · korean-utils 0.5.2 · icons 0.2.1.
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
-- **지금 할 일:** 전체 점검 후속 W6~W10(아래 "남은 일"). 빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
+- **지금 할 일:** 전체 점검 후속 W8~W10(아래 "남은 일"). 빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
 - **GA4:** 배포하려면 저장소 변수 `GA_MEASUREMENT_ID` = `G-0BEYP7XYEH` 가 있어야 한다(없으면 GA4 없이 배포). 넣은 뒤 GA4 실시간 보고서로 확인.
 - 통계: Cloudflare API 토큰은 12/23 만료(다시 읽을 때만 새로 만듦). Search Console "표준 없는 중복 페이지"·다음 GEO 기록은 1월 초.
-- Dependabot 경고(css-what·parse5·ws·glob)는 W5 로 고침 — PR 머지 뒤 경고가 닫히고 main push 의 실패 표시가 없어지는지 확인.
 - **Radix 는 12/7 세대(dialog 1.3.4)에 멈춰 둠:** 12/25 세대부터 번들이 크게 늘고(오버레이 36.7 → 44.4 kB, 한도 38) 폼 초기화 회귀가 있다(radix-ui/primitives #4486·#4487). `^` 범위라 **새로 설치하는 사용자는 이미 최신 Radix 를 받는다**(최신에서도 단위·스토리 통과 확인). 두 이슈가 고쳐진 버전이 나오면 올린다. package.json 만 고치면 pnpm 이 최신을 고르니, 정확한 버전으로 한 번 설치한 뒤 `^` 로 되돌린다.
 - 성능 측정: 큰 목록은 `/perf` 에 섞지 말고 `/perf/<이름>` + 조작의 `path`(perf/README). 러너에 따라 `Performance limits` 가 흔들릴 수 있다(12/22 #75, 12/28 #77 — 재실행으로 통과).
 - E2E: 로컬은 부하·글꼴에 민감(320px 넘침을 놓칠 수 있음 — playground 가로 줄은 처음부터 `wrap`). WebKit 은 입력칸을 커서 위치로 스크롤한다(12/22).
@@ -73,7 +72,6 @@
 
 ### Claude 가 할 일
 - **전체 점검 후속(2026-12-11 — 보고서 [`archive/2026-12-11-system-audit.md`](archive/2026-12-11-system-audit.md), 스프린트 날짜는 그대로, 빈 날·스프린트 사이에만):**
-  - 스프린트 사이(12/31 배포 끝 — 지금): [ ] W6 Playwright 1.65 이상 + Ubuntu 26(막힘 풀림)
   - 여유 있을 때: W8 문서만 바뀐 경우 검사 건너뛰기 · W9 Storybook 11 평가 · W10 변이 테스트 시범.
 - **ToggleGroup(보류, 12/22):** 필터 칩 여러 개 고르기는 `Tag`·`TagGroup` 으로 이미 된다. 비어 있는 것은 묶음 단위 상태(`type="single"·"multiple"`)·화살표 이동·아이콘 토글 묶음뿐 — 요청이 생기면 그 부분만 설계.
 - **기본 컴포넌트 후보(뒤로):** `BottomCTA` 의 가상 키보드 따라 올리기(아이폰은 12/28 확인에서 지금 동작이 정상 — 요청이 생기면),
@@ -81,7 +79,7 @@
   하지 않음: 가상·보안 키패드(TDS — 웹은 OS 키보드·보조기기·자동 완성을 써야 함), 캐러셀(접근성)·차트·명령 팔레트·크기 조절 패널·타임라인·트리·Kbd·ScrollArea — 대상(한국 서비스 입력)과 멀다.
 - 28번 Figma 다음 컴포넌트(요청 시): Select·RadioGroup·Switch·AgreementGroup·Alert·Modal, 아이콘 컴포넌트(Button 아이콘 자리).
 - **외부 요청이 생기면(한국 키트·큰 기능):** Tag 입력(MultiCombobox 와 칩 공유), Combobox 비동기 검색.
-- **막혀 있거나 시점을 기다림:** 의존성 2차(TypeScript 7 — typescript-eslint 지원 대기, ESLint 10 — jsx-a11y 지원 대기). Ubuntu 26 은 풀려서 위 W6 으로 옮김.
+- **막혀 있거나 시점을 기다림:** 의존성 2차(TypeScript 7 — typescript-eslint 지원 대기, ESLint 10 — jsx-a11y 지원 대기).
   3.0 준비 — 후보가 쌓이면 `MIGRATION-3.0.md`(지금 후보: `strongInputBorders` 제거). 출시 시점은 사용자와 결정.
 - 번들 조합 한도 여유(1/1 실측): **앱 기본 4.34/4.4 kB(1%)** · NativeSelect 폼 4.15/4.3(3%) · 오버레이 36.74/38(3%) · 한국 키트 32.16/33.5(4%) · 폼 30.57/33(7%) — 큰 기능 전에 어느 조합에 들어가는지 보고 필요하면 한도를 사용자와 정한다.
 
@@ -121,3 +119,4 @@
 | 2026-12-31 | 컴포넌트 문서 14쪽 아래에 "다른 컴포넌트" 링크, `/components/` 에서 `/design-system/` 링크(사용자 요청, 브랜치 `feat/site-related-components`, 사이트만 — changeset 없음). 근거: Search Console 에서 `/components/time-slot-picker/`·`/design-system/` 이 "발견됨 - 색인 안 됨"(12/28), 둘 다 내부 링크가 1곳뿐이었음(원인인지는 추정). 이동 링크라 쪽 `modified` 는 그대로. 효과는 배포 4주 뒤 두 쪽의 색인 여부로 확인 |
 | 2026-12-31 | `/compare/`·README 비교 표 다시 확인(사용자 요청, 브랜치 `docs/compare-seed`, 사이트·문서만 — changeset 없음): SEED 열 추가, shadcn/ui 인증번호 오류 고침, HANUI 새 주소, "어떤 걸 고르면 되나요" 결론과 TDS 설명 추가. 근거는 POSITIONING "다른 선택지와 비교" |
 | 2027-01-01 | 점검 W5 의존성 3차(브랜치 `fix/deps-december`, react patch): Radix 11개 12/7 세대, jsdom 31.3, vitest 5.1.2, overrides 로 css-what 8.1·glob 15·ws 8.23.4(parse5 8.1.1 은 jsdom 31 이 씀), 개발용 Node 최소 22.22.2(jsdom 31 요구). 빌드 CSS·우리 JS 는 전과 바이트까지 같음. 최신 Radix(12/27)는 오버레이 44.36 kB 로 한도 38 초과 + 폼 초기화 회귀라 보류(세대별 측정: 12/25 에서 가장 크게 뜀). 단위 949·스토리 730·E2E playground 103·site 75 통과 — 8GB 맥에서 무거운 검사를 겹쳐 돌리면 시간 초과가 나서(단위 3·스토리 28·site 4) 따로 다시 돌려 통과 |
+| 2027-01-01 | 점검 W6(브랜치 `ci/playwright-1.66-ubuntu-26`, CI·개발 도구만 — changeset 없음): Playwright 1.64.1 → 1.66.1, 모든 workflow 러너 `ubuntu-26.04`·Docker 이미지 `-resolute`. 로컬(시스템 Chrome) 단위 949·스토리 730·E2E playground 103·site 75 통과(site 2개는 부하로 시간 초과 → 따로 다시 돌려 통과). W5 머지 뒤 Dependabot 경고 10 → 0. Linux 기준 이미지를 다시 찍어야 하는지는 PR 의 Screenshots 결과로 확인 |
