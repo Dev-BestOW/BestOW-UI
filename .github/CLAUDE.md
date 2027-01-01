@@ -5,6 +5,10 @@
 ## 파일
 
 - `actions/setup/` — pnpm + Node(.nvmrc=22) + pnpm install 공통 composite action
+- `actions/docs-only/` — 내부 문서만 바뀐 PR 인지 확인(check.sh — `**/CLAUDE.md`·루트 `*.md`·`docs/*.md`·`docs/archive/**`). ci.yml·visual.yml·perf.yml 의 job 은 그대로 시작하고
+  checkout 뒤 단계만 건너뛴다(job 을 통째로 건너뛰면 matrix 검사 이름이 안 펼쳐져 필수 검사가 영영 대기). main push 와 size.yml 은 `paths-ignore` 로 시작하지 않는다.
+  **목록은 check.sh 와 세 workflow 의 `paths-ignore` 네 곳을 함께 고친다.** `docs/ai/`·`packages/*/README.md`·CHANGELOG·MDX 는 배포물에 들어가니 넣지 않는다.
+  ci.yml·visual.yml·perf.yml 의 checkout 뒤에 **새 단계를 더하면 `if: ${{ steps.docs.outputs.result != 'true' }}` 도 붙인다**
 - `rulesets/main.json` — main ruleset 정의(PR 필수·squash 만·필수 검사 10개·삭제/force push 금지, 우회: 관리자·release App). GitHub 에는
   `scripts/apply-repo-settings.sh <App ID>` 로 적용(병합 설정 — squash 만·PR 제목·브랜치 자동 삭제·auto-merge — 도 함께). 사용자가 실행한다
 - `pull_request_template.md` — PR 제목 = 커밋 제목 안내 + 기여자 확인 + 메인테이너 확인(changeset·시각 회귀·접근성 문서·공개 이름·사이트 문서·검색 메타)

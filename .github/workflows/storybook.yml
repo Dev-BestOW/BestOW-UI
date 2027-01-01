@@ -8,6 +8,7 @@ on:
       - 'apps/storybook/**'
       - 'apps/playground/**'
       - 'apps/site/**'
+      - '!**/CLAUDE.md' # 작업 안내 — 배포물에 안 들어간다
       - 'pnpm-lock.yaml'
       - 'scripts/generate-llms.mjs' # llms-full.txt 생성
       - 'scripts/assemble-pages.sh'
