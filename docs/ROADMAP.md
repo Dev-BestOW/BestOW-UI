@@ -14,12 +14,11 @@
 - npm: react 2.4.0(12/31) · tokens 2.2.0 · korean-utils 0.5.2 · icons 0.2.1.
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
 - **지금 할 일(순서대로):**
-  1. 사용자가 Search Console·Cloudflare 숫자를 주면 `GEO-CHECK.md` 1월 줄의 빈 두 칸을 채움(AI 답변 15개는 1/1 에 Claude 가 물어 적음).
-  2. 1/4 이후 Bing Webmaster Tools(사이트맵 1/2 등록)에서 색인된 쪽 수를 사용자 Chrome 으로 읽고 `GEO-CHECK.md` "진단 › 할 일" 1·2번을 진행.
-  3. 전체 점검 후속은 W10 까지 끝 — 그 밖에 정해 둔 Claude 작업 없음.
+  1. 1/4 이후 Bing Webmaster Tools(사이트맵 1/2 등록)에서 색인된 쪽 수를 사용자 Chrome 으로 읽고 `GEO-CHECK.md` "진단 › 할 일" 1·2번을 진행.
+  2. 전체 점검 후속은 W10 까지 끝 — 그 밖에 정해 둔 Claude 작업 없음.
   빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
 - **GA4:** 저장소 변수 `GA_MEASUREMENT_ID` 가 들어가 배포된 첫 화면에 측정 ID 가 있는 것 확인(1/1). 실시간 보고서에도 방문이 잡힘(1/1 확인 끝). 같은 계정에 "BestOW 블로그" 속성이 따로 있으니 숫자를 볼 때 속성이 "BestOW UI" 인지 먼저 본다.
-- 통계: Cloudflare API 토큰은 12/23 만료(다시 읽을 때만 새로 만듦). Search Console "표준 없는 중복 페이지" 결과는 1월 초에 확인. 다음 AI 답변 기록은 2월 초.
+- 통계: Cloudflare API 토큰은 12/23 만료(다시 읽을 때만 새로 만듦). Search Console "표준 없는 중복 페이지" 5개는 모두 `noindex` 를 넣기 전(11/17~19)에 읽어 간 Storybook `iframe.html` 주소이고 검증은 아직 "시작됨"(1/2 확인) — 할 일 없음, 2월 기록 때 다시 봄. 다음 AI 답변 기록은 2월 초.
 - **Radix 는 12/7 세대(dialog 1.3.4)에 멈춰 둠:** 12/25 세대부터 번들이 크게 늘고(오버레이 36.7 → 44.4 kB, 한도 38) 폼 초기화 회귀가 있다(radix-ui/primitives #4486·#4487). `^` 범위라 **새로 설치하는 사용자는 이미 최신 Radix 를 받는다**(최신에서도 단위·스토리 통과 확인). 두 이슈가 고쳐진 버전이 나오면 올린다. package.json 만 고치면 pnpm 이 최신을 고르니, 정확한 버전으로 한 번 설치한 뒤 `^` 로 되돌린다.
 - 성능 측정: 큰 목록은 `/perf` 에 섞지 말고 `/perf/<이름>` + 조작의 `path`(perf/README). 러너에 따라 `Performance limits` 가 흔들릴 수 있다(12/22 #75, 12/28 #77 — 재실행으로 통과).
 - **로컬 검사는 무거운 것끼리 겹쳐 돌리지 않는다**(이 Mac 은 메모리 8GB, 1/1): 단위·스토리·Next 빌드·E2E 를 함께 돌리자 시간 초과로 단위 3·스토리 28개가 실패했고, 스토리를 라이트·다크로 나눠 동시에 돌리면 5분 → 10분으로 더 느렸다. 하나씩 돌린다(스토리 4~5분, E2E 5분). 사이트 E2E 의 여러 쪽을 도는 테스트(`landing.spec.ts` 58·79·207행, `components.spec.ts` 30행)는 차례로 돌려도 30초를 넘길 때가 있다 — 그 테스트만 `--workers=1` 로 다시 돌려 확인.
@@ -67,7 +66,6 @@
 ### 사람이 할 일
 - [ ] **bestow-ui.com 마무리**: 도메인 자동 갱신 유지(Cloudflare 에 bestow-ui.com 방문이 잡히는 것은 2026-11-23 API 로 확인). 네이버 서치어드바이저의 옛 `https://dev-bestow.github.io` 등록과 조직 루트 저장소 `dev-bestow.github.io` 는 2026-12-01 삭제 끝(루트 주소는 404, 옛 `/BestOW-UI/…` 는 BestOW-UI 저장소 Pages 가 계속 301). (Search Console·네이버 소유확인·sitemap 제출은 2026-11-14 끝남)
 - [ ] velog 게시 · 요즘IT 기고 제안 · 발표 지원(CFP 공고 때) · 접근성 커뮤니티 글 — 초안: 알리기 준비물 Artifact https://claude.ai/artifact/LvPgoSsmGKHjLd34FP789u
-- [ ] 1월 초 GEO 기록: Search Console·Cloudflare AI 유입 숫자 알려 주기(AI 답변은 1/1 에 끝 — Claude 가 `docs/GEO-CHECK.md` 표에 적음).
 - [ ] Figma: 요금제 올릴지(다크 모드·라이브러리 게시·페이지 제한), Community 공개 여부 — `docs/FIGMA.md`.
 - [ ] 스크린리더·기기: ResidentNumberInput NVDA, (가능하면) iOS VoiceOver·센스리더, (선택) Android Chrome 가상 키보드 — `SCREEN-READER-CHECKLIST.md`.
 - [ ] 이 라이브러리로 만든 실제 서비스가 생기면 알려 주기 — README "사용 사례".
@@ -135,3 +133,4 @@
 | 2027-01-01 | GA4 수집 확인: `/components/` 를 열어 `page_view` 전송(응답 204)과 "BestOW UI" 속성 실시간 보고서(사용자 1, 첫 화면·`/components/` 조회)를 봄. Storybook·playground 는 측정 ID 가 들어 있는 것만 확인. 확인하느라 생긴 방문이 1/1 통계에 조금 섞임. |
 | 2027-01-01 | 1월 GEO 기록(AI 답변 15개, Claude 가 사용자 Chrome 의 임시 대화로 물음): Perplexity 5/5 인용(12/1 은 3/5, 문서 쪽 첫 인용), ChatGPT·Gemini 0/5. 상세는 `GEO-CHECK.md`. Search Console·Cloudflare 칸은 숫자를 기다림. |
 | 2027-01-02 | ChatGPT·Gemini 가 인용하지 않는 원인 진단(문서만): 크롤러 차단 없음, Google 첫 쪽에는 Q1 1위·Q2 2위·Q3 4위·Q5 5위로 나오고 Q4 만 없음(KWCAG 근거가 `noindex` 인 Storybook 에만 있음), Bing 색인은 확인 못 함. 할 일 5개는 `GEO-CHECK.md` "진단". 같은 날 사용자가 Bing Webmaster Tools 에 사이트맵 등록. |
+| 2027-01-02 | 1월 GEO 기록 마무리(Claude 가 사용자 Chrome 으로 읽음): Search Console 28일 노출 686·클릭 9(12/15 기록 458·9), sitemap 32쪽 중 30쪽 색인, Google 생성형 AI 노출 66·클릭 0(새 베타 보고서). Cloudflare AI 유입 0. 상세는 `GEO-CHECK.md`. |
