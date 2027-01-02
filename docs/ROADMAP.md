@@ -14,7 +14,7 @@
 - npm: react 2.4.0(12/31) · tokens 2.2.0 · korean-utils 0.5.2 · icons 0.2.1.
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
 - **지금 할 일(순서대로):**
-  1. 1/4 이후 Bing Webmaster Tools(사이트맵 1/2 등록)에서 색인된 쪽 수를 사용자 Chrome 으로 읽고 `GEO-CHECK.md` "진단 › 할 일" 1·2번을 진행.
+  1. 1월 중순에 Bing 에서 빠진 9쪽(1/2 기준 32쪽 중 23 색인)이 색인됐는지 사용자 Chrome 의 Bing Webmaster Tools 로 확인 — 목록은 `GEO-CHECK.md` "진단 › 할 일" 2번.
   2. 전체 점검 후속은 W10 까지 끝 — 그 밖에 정해 둔 Claude 작업 없음.
   빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
 - **GA4:** 저장소 변수 `GA_MEASUREMENT_ID` 가 들어가 배포된 첫 화면에 측정 ID 가 있는 것 확인(1/1). 실시간 보고서에도 방문이 잡힘(1/1 확인 끝). 같은 계정에 "BestOW 블로그" 속성이 따로 있으니 숫자를 볼 때 속성이 "BestOW UI" 인지 먼저 본다.
@@ -134,3 +134,4 @@
 | 2027-01-01 | 1월 GEO 기록(AI 답변 15개, Claude 가 사용자 Chrome 의 임시 대화로 물음): Perplexity 5/5 인용(12/1 은 3/5, 문서 쪽 첫 인용), ChatGPT·Gemini 0/5. 상세는 `GEO-CHECK.md`. Search Console·Cloudflare 칸은 숫자를 기다림. |
 | 2027-01-02 | ChatGPT·Gemini 가 인용하지 않는 원인 진단(문서만): 크롤러 차단 없음, Google 첫 쪽에는 Q1 1위·Q2 2위·Q3 4위·Q5 5위로 나오고 Q4 만 없음(KWCAG 근거가 `noindex` 인 Storybook 에만 있음), Bing 색인은 확인 못 함. 할 일 5개는 `GEO-CHECK.md` "진단". 같은 날 사용자가 Bing Webmaster Tools 에 사이트맵 등록. |
 | 2027-01-02 | 1월 GEO 기록 마무리(Claude 가 사용자 Chrome 으로 읽음): Search Console 28일 노출 686·클릭 9(12/15 기록 458·9), sitemap 32쪽 중 30쪽 색인, Google 생성형 AI 노출 66·클릭 0(새 베타 보고서). Cloudflare AI 유입 0. 상세는 `GEO-CHECK.md`. |
+| 2027-01-02 | Bing 색인 확인(Claude 가 사용자 Chrome 으로 32쪽을 하나씩 봄): 23쪽 색인, 8쪽은 주소만 알고 안 읽음, `/korean-utils/masking/` 은 이유 모르게 제외. IndexNow 전체 전송 대신 빠진 쪽만 URL 제출하기로. 상세는 `GEO-CHECK.md` "진단". |

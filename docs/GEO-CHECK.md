@@ -69,20 +69,24 @@ AI 앱은 referrer 를 보내지 않을 때가 많아 실제보다 적게 잡힌
 - **Q4 는 색인되는 쪽이 없다.** KWCAG 2.2 항목별 대응 근거는 Storybook 문서에만 있고, 그 본문이 들어 있는 `iframe.html` 은 `noindex` 다. sitemap 에도 KWCAG 를 주제로 한 쪽이 없다.
 - **ChatGPT 는 질문마다 출처를 쓰는 정도가 다르다**(1/1 답): Q5 는 출처 0개, Q2 는 공공데이터포털, Q3·Q4 는 TDS·HANUI·KRDS·GitHub 저장소. [OpenAI 도움말](https://help.openai.com/en/articles/9237897-chatgpt-search): 필요할 때만 검색하고, 질문을 바꿔 외부 검색 업체에도 보내며, 노출 위치는 보장하지 않는다.
 - **Google 검색의 AI 답변에는 이미 나온다**(Search Console 생성형 AI 보고서, 12/4~12/31): 노출 66·클릭 0. 주민등록번호·계좌번호 형식 쪽이 46 이고 `/compare/` 는 7 — 위 질문 5개와는 다른 검색에서 주로 나온 것으로 보인다(보고서에 검색어가 없어 추정).
-- **Bing 쪽은 모른다.** `site:bestow-ui.com` 을 열자 사람 확인(CAPTCHA)이 떠서 못 봤다. Bing Webmaster Tools 는 이때까지 등록하지 않았다(1/2 진단 뒤 등록). IndexNow 는 11/24 도입 뒤 **바뀐 쪽만** 보내므로 그 뒤로 안 바뀐 쪽은 보낸 적이 없다.
+- **Bing 은 sitemap 32쪽 중 23쪽만 색인했다**(1/2, Bing Webmaster Tools 의 URL Inspection 으로 하나씩 봄 — 등록 직후라 Site Explorer 는 비어 있었다).
+  - 색인됨: `/`·`/compare/`·`/components/`·`/korean-utils/`·`/storybook/`, 약관 동의 묶음, 함수 쪽 대부분
+  - 주소만 알고 아직 읽지 않음 8: `/components/` 의 phone-number-input·business-number-input·resident-number-input·verification-code-input·calendar(모두 11/18 에 발견), `/korean-utils/corporate-number/`, `/design-system/`, `/changelog/`
+  - 읽었지만 "색인 허용: 아니요" 1: `/korean-utils/masking/` — 우리 쪽에는 막는 설정이 없다(robots meta·헤더 없음, canonical 정상). 이유는 모른다.
+  - IndexNow 는 11/24 도입 뒤 **바뀐 쪽만** 보내므로 그 뒤로 안 바뀐 쪽은 보낸 적이 없다.
 
 ### 추정 (확인 안 됨)
 
 - Gemini: Google 1위인 Q1 에서도 안 나왔으니 순위만의 문제는 아니다. 코드로 풀 수 있는 질문(Q1·Q2·Q5)에는 라이브러리보다 직접 구현을 답하는 것으로 보인다.
-- ChatGPT: Q3·Q4 는 다른 라이브러리를 골랐으니 후보에 못 든 것이다. Bing 노출이 약해서일 수 있다 → 아래 1번으로 확인.
+- ChatGPT: Q3·Q4 는 다른 라이브러리를 골랐으니 후보에 못 든 것이다. Bing 색인은 일부만 설명한다 — Q1 의 전화번호 입력 쪽은 Bing 에 없지만, Q3 의 `/compare/`·첫 화면과 Q5 의 약관 동의 쪽은 색인돼 있는데도 안 나왔다(ChatGPT 가 Bing 결과를 얼마나 쓰는지도 공개되지 않았다).
 - 공통: 11월 중순에 연 새 사이트라 모델이 이미 아는 이름이 아닐 것이다.
 
 ### 할 일
 
 | # | 할 일 | 누가·언제 | 끝났다고 보는 기준 |
 |---|---|---|---|
-| 1 | Bing Webmaster Tools 등록 — **사이트맵 등록(성공, 32개 발견)과 주요 9쪽 URL 제출 끝(1/2, 사용자)**. 남은 것: 색인된 쪽 수 읽기(sitemap 32쪽과 비교) | Claude 가 사용자 Chrome 으로, 1/4 이후 | 색인된 쪽 수를 이 문서에 적음 |
-| 2 | 1번 숫자를 보고 판단: sitemap 32쪽 중 빠진 쪽이 많으면 IndexNow 로 전체를 한 번 보낼지 정함 | Claude, 숫자를 받은 뒤 | 보냈거나 안 보내는 이유를 적음 |
+| 1 | ✅ Bing Webmaster Tools 등록(사이트맵·주요 9쪽 URL 제출, 1/2 사용자)과 색인된 쪽 수 읽기(1/2 Claude — 32쪽 중 23) | 끝 | — |
+| 2 | IndexNow 로 전체를 보내지 않기로 함(1/2) — 23쪽은 이미 색인돼 있어 빠진 9쪽만 URL 제출. 3쪽(phone-number-input·business-number-input·design-system)은 제출됨, **남은 6쪽: resident-number-input·verification-code-input·calendar·`/korean-utils/corporate-number/`·`/korean-utils/masking/`·`/changelog/`** | 제출은 사용자, 확인은 Claude(1월 중순) | 빠진 9쪽이 색인됐는지 적음 |
 | 3 | 사이트에 KWCAG 2.2 대응 쪽 만들기(Q4) — Storybook 의 표를 그대로 복사하지 않고 33개 항목 요약·검사 방법·한계를 담고 원문으로 링크 | Claude, 1/14~1/28 스프린트 후보 | 색인되고 Q4 로 Google 첫 쪽에 나오는지 배포 4주 뒤 확인 |
 | 4 | 외부 글에서 언급 늘리기(다른 사람이 쓴 소개·비교) | 사용자, 기회가 될 때 | Q3 출처에 우리가 쓰지 않은 글이 생김 |
 | 5 | 2월 초 같은 질문 5개로 다시 재기 + 위 Google 순서 표도 함께 | Claude, 2월 초 | 기록 표에 2월 줄 |
