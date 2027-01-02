@@ -15,7 +15,7 @@
 - **실기기 확인(12/28, 아이폰):** BottomCTA 의 홈 표시줄 여백·가상 키보드, 바텀시트 손가락 끌기 모두 정상. 안 본 것: 안드로이드, 바텀시트의 홈 표시줄 여백(playground `/navigation` 에 `viewport-fit=cover` 가 없어 값이 0).
 - **지금 할 일(순서대로):**
   1. 사용자가 Search Console·Cloudflare 숫자를 주면 `GEO-CHECK.md` 1월 줄의 빈 두 칸을 채움(AI 답변 15개는 1/1 에 Claude 가 물어 적음).
-  2. 사용자가 Bing Webmaster Tools 의 색인된 쪽 수를 주면 `GEO-CHECK.md` "진단 › 할 일" 1·2번을 진행.
+  2. 1/4 이후 Bing Webmaster Tools(사이트맵 1/2 등록)에서 색인된 쪽 수를 사용자 Chrome 으로 읽고 `GEO-CHECK.md` "진단 › 할 일" 1·2번을 진행.
   3. 전체 점검 후속은 W10 까지 끝 — 그 밖에 정해 둔 Claude 작업 없음.
   빈 날이 생겨도 다음 스프린트 항목은 당기지 않는다(2026-12-11 사용자 결정 — 사용자가 그날 요청하면 예외).
 - **GA4:** 저장소 변수 `GA_MEASUREMENT_ID` 가 들어가 배포된 첫 화면에 측정 ID 가 있는 것 확인(1/1). 실시간 보고서에도 방문이 잡힘(1/1 확인 끝). 같은 계정에 "BestOW 블로그" 속성이 따로 있으니 숫자를 볼 때 속성이 "BestOW UI" 인지 먼저 본다.
@@ -68,7 +68,6 @@
 - [ ] **bestow-ui.com 마무리**: 도메인 자동 갱신 유지(Cloudflare 에 bestow-ui.com 방문이 잡히는 것은 2026-11-23 API 로 확인). 네이버 서치어드바이저의 옛 `https://dev-bestow.github.io` 등록과 조직 루트 저장소 `dev-bestow.github.io` 는 2026-12-01 삭제 끝(루트 주소는 404, 옛 `/BestOW-UI/…` 는 BestOW-UI 저장소 Pages 가 계속 301). (Search Console·네이버 소유확인·sitemap 제출은 2026-11-14 끝남)
 - [ ] velog 게시 · 요즘IT 기고 제안 · 발표 지원(CFP 공고 때) · 접근성 커뮤니티 글 — 초안: 알리기 준비물 Artifact https://claude.ai/artifact/LvPgoSsmGKHjLd34FP789u
 - [ ] 1월 초 GEO 기록: Search Console·Cloudflare AI 유입 숫자 알려 주기(AI 답변은 1/1 에 끝 — Claude 가 `docs/GEO-CHECK.md` 표에 적음).
-- [ ] **Bing Webmaster Tools 등록**(1/14 전): Search Console 에서 사이트를 가져오고 색인된 쪽 수 알려 주기 — ChatGPT 에 안 나오는 원인 확인용(`GEO-CHECK.md` "진단").
 - [ ] Figma: 요금제 올릴지(다크 모드·라이브러리 게시·페이지 제한), Community 공개 여부 — `docs/FIGMA.md`.
 - [ ] 스크린리더·기기: ResidentNumberInput NVDA, (가능하면) iOS VoiceOver·센스리더, (선택) Android Chrome 가상 키보드 — `SCREEN-READER-CHECKLIST.md`.
 - [ ] 이 라이브러리로 만든 실제 서비스가 생기면 알려 주기 — README "사용 사례".
@@ -135,4 +134,4 @@
 | 2027-01-01 | 점검 W10 변이 테스트 시범(브랜치 `ci/mutation-test-trial`, korean-utils 테스트만 — changeset 없음): Stryker 로 못 잡는 변이 64 → 16(남은 것은 바꿔도 결과가 같은 것), 점수 88.1 → 97.0%. 은행 이름 20개·자릿수 초과·미완성 번호 마스킹 등 빈틈 48개를 테스트로 막음, 코드 버그는 없었음. 도구는 넣지 않음. 상세는 [`archive/2027-01-01-mutation-test.md`](archive/2027-01-01-mutation-test.md) |
 | 2027-01-01 | GA4 수집 확인: `/components/` 를 열어 `page_view` 전송(응답 204)과 "BestOW UI" 속성 실시간 보고서(사용자 1, 첫 화면·`/components/` 조회)를 봄. Storybook·playground 는 측정 ID 가 들어 있는 것만 확인. 확인하느라 생긴 방문이 1/1 통계에 조금 섞임. |
 | 2027-01-01 | 1월 GEO 기록(AI 답변 15개, Claude 가 사용자 Chrome 의 임시 대화로 물음): Perplexity 5/5 인용(12/1 은 3/5, 문서 쪽 첫 인용), ChatGPT·Gemini 0/5. 상세는 `GEO-CHECK.md`. Search Console·Cloudflare 칸은 숫자를 기다림. |
-| 2027-01-02 | ChatGPT·Gemini 가 인용하지 않는 원인 진단(문서만): 크롤러 차단 없음, Google 첫 쪽에는 Q1 1위·Q2 2위·Q3 4위·Q5 5위로 나오고 Q4 만 없음(KWCAG 근거가 `noindex` 인 Storybook 에만 있음), Bing 색인은 확인 못 함. 할 일 5개는 `GEO-CHECK.md` "진단". |
+| 2027-01-02 | ChatGPT·Gemini 가 인용하지 않는 원인 진단(문서만): 크롤러 차단 없음, Google 첫 쪽에는 Q1 1위·Q2 2위·Q3 4위·Q5 5위로 나오고 Q4 만 없음(KWCAG 근거가 `noindex` 인 Storybook 에만 있음), Bing 색인은 확인 못 함. 할 일 5개는 `GEO-CHECK.md` "진단". 같은 날 사용자가 Bing Webmaster Tools 에 사이트맵 등록. |

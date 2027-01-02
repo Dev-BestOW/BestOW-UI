@@ -67,7 +67,7 @@ AI 앱은 referrer 를 보내지 않을 때가 많아 실제보다 적게 잡힌
 
 - **Q4 는 색인되는 쪽이 없다.** KWCAG 2.2 항목별 대응 근거는 Storybook 문서에만 있고, 그 본문이 들어 있는 `iframe.html` 은 `noindex` 다. sitemap 에도 KWCAG 를 주제로 한 쪽이 없다.
 - **ChatGPT 는 질문마다 출처를 쓰는 정도가 다르다**(1/1 답): Q5 는 출처 0개, Q2 는 공공데이터포털, Q3·Q4 는 TDS·HANUI·KRDS·GitHub 저장소. [OpenAI 도움말](https://help.openai.com/en/articles/9237897-chatgpt-search): 필요할 때만 검색하고, 질문을 바꿔 외부 검색 업체에도 보내며, 노출 위치는 보장하지 않는다.
-- **Bing 쪽은 모른다.** `site:bestow-ui.com` 을 열자 사람 확인(CAPTCHA)이 떠서 못 봤다. Bing Webmaster Tools 등록 기록도 없다. IndexNow 는 11/24 도입 뒤 **바뀐 쪽만** 보내므로 그 뒤로 안 바뀐 쪽은 보낸 적이 없다.
+- **Bing 쪽은 모른다.** `site:bestow-ui.com` 을 열자 사람 확인(CAPTCHA)이 떠서 못 봤다. Bing Webmaster Tools 는 이때까지 등록하지 않았다(1/2 진단 뒤 등록). IndexNow 는 11/24 도입 뒤 **바뀐 쪽만** 보내므로 그 뒤로 안 바뀐 쪽은 보낸 적이 없다.
 
 ### 추정 (확인 안 됨)
 
@@ -79,8 +79,8 @@ AI 앱은 referrer 를 보내지 않을 때가 많아 실제보다 적게 잡힌
 
 | # | 할 일 | 누가·언제 | 끝났다고 보는 기준 |
 |---|---|---|---|
-| 1 | Bing Webmaster Tools 등록(Search Console 에서 가져오기) | 사용자, 1/14 전 | 색인된 쪽 수를 이 문서에 적음 |
-| 2 | 1번 숫자를 보고 판단: sitemap 30여 쪽 중 빠진 쪽이 많으면 IndexNow 로 전체를 한 번 보낼지 정함 | Claude, 숫자를 받은 뒤 | 보냈거나 안 보내는 이유를 적음 |
+| 1 | Bing Webmaster Tools 등록 — **사이트맵까지 등록 끝(1/2, 사용자)**. 남은 것: 색인된 쪽 수 읽기(sitemap 32쪽과 비교) | Claude 가 사용자 Chrome 으로, 1/4 이후 | 색인된 쪽 수를 이 문서에 적음 |
+| 2 | 1번 숫자를 보고 판단: sitemap 32쪽 중 빠진 쪽이 많으면 IndexNow 로 전체를 한 번 보낼지 정함 | Claude, 숫자를 받은 뒤 | 보냈거나 안 보내는 이유를 적음 |
 | 3 | 사이트에 KWCAG 2.2 대응 쪽 만들기(Q4) — Storybook 의 표를 그대로 복사하지 않고 33개 항목 요약·검사 방법·한계를 담고 원문으로 링크 | Claude, 1/14~1/28 스프린트 후보 | 색인되고 Q4 로 Google 첫 쪽에 나오는지 배포 4주 뒤 확인 |
 | 4 | 외부 글에서 언급 늘리기(다른 사람이 쓴 소개·비교) | 사용자, 기회가 될 때 | Q3 출처에 우리가 쓰지 않은 글이 생김 |
 | 5 | 2월 초 같은 질문 5개로 다시 재기 + 위 Google 순서 표도 함께 | Claude, 2월 초 | 기록 표에 2월 줄 |
